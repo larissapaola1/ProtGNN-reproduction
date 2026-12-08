@@ -6,6 +6,10 @@ This README first lists the settings reported in the paper, then explains how th
 
 Paper: [ProtGNN: Towards Self-Explaining Graph Neural Networks](https://arxiv.org/pdf/2112.00911)
 
+## Extension experiments
+
+Can ProtGNN recognise a bridge, classify a photograph from its colour regions, or detect a change in answers under review? The executed notebook follows all three experiments. The results index links the predictions, checkpoints and commands to reproduce each one. [Open the notebook](notebooks/protgnn_extensions.ipynb) · [Results and reproduction commands](Results/Extension-Summary/README.md)
+
 ## 1. Experimental settings reported in the paper
 
 ### Shared settings

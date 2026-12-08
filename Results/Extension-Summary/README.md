@@ -11,7 +11,7 @@ Open the [executed investigation](../../notebooks/protgnn_extensions.ipynb) for 
 
 ## Environment and Git provenance
 
-The local feature branch is `atlas-baseline-notebook`. The group Atlas snapshot is `70c133ae6c039efe27ffe1e0c46912459b8755e6`. The original notebook audit is `4a6fe59`, the bridge study is `a038428`, the CIFAR pilot is `a197074` and the monitoring pilot is `c5e1293`. The other group lines of work are `main` at `02571fb` and `sensitivity-analysis` at `8b81d50`. The final investigation reads from the feature worktree.
+The submission branch is `rag`. The experiments ran under its earlier local name, `atlas-baseline-notebook`, from the group's Atlas snapshot `70c133ae6c039efe27ffe1e0c46912459b8755e6`. The notebook audit is `4a6fe59`, the bridge study is `a038428`, the CIFAR pilot is `a197074` and the monitoring pilot is `c5e1293`. The group also recorded results on `main` at `02571fb` and `sensitivity-analysis` at `8b81d50`.
 
 Windows 11, Intel Core Ultra 9 386H, NVIDIA GeForce RTX 5090 Laptop GPU. The runs used Python 3.13.18, PyTorch 2.13.0+cu130, PyG 2.8.1, torchvision 0.28.0+cu130, NumPy 2.5.4, pandas 2.3.3, NetworkX 3.7, scikit-image 0.26.0, scikit-learn 1.7.1 and Matplotlib 3.10.9. The notebook launcher used nbconvert 7.16.4 with the model environment as its Python kernel. [Image environment](../CIFAR10-Superpixels/settings.json) · [Monitor environment](../Behaviour-Monitor/evaluation.json)
 
