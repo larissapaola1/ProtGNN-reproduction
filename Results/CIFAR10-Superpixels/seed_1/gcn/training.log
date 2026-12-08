@@ -1,0 +1,103 @@
+0.1
+0.05
+start loading data====================
+start training model==================
+graphs 7000, avg_nodes54.9651, avg_edge_index_130.4714
+The total num of dataset is 7000
+Train Epoch:0  |Loss: 2.103 | Ld: 0.000 | Acc: 0.222
+Eval Epoch: 0 | Loss: 2.048 | Acc: 0.243
+saving....
+Train Epoch:1  |Loss: 1.955 | Ld: 0.000 | Acc: 0.295
+Eval Epoch: 1 | Loss: 1.917 | Acc: 0.322
+saving....
+Train Epoch:2  |Loss: 1.910 | Ld: 0.000 | Acc: 0.299
+Eval Epoch: 2 | Loss: 1.934 | Acc: 0.309
+Train Epoch:3  |Loss: 1.877 | Ld: 0.000 | Acc: 0.315
+Eval Epoch: 3 | Loss: 1.906 | Acc: 0.322
+Train Epoch:4  |Loss: 1.864 | Ld: 0.000 | Acc: 0.320
+Eval Epoch: 4 | Loss: 1.876 | Acc: 0.321
+Train Epoch:5  |Loss: 1.848 | Ld: 0.000 | Acc: 0.332
+Eval Epoch: 5 | Loss: 1.851 | Acc: 0.354
+saving....
+Train Epoch:6  |Loss: 1.799 | Ld: 0.000 | Acc: 0.354
+Eval Epoch: 6 | Loss: 1.832 | Acc: 0.361
+saving....
+Train Epoch:7  |Loss: 1.798 | Ld: 0.000 | Acc: 0.356
+Eval Epoch: 7 | Loss: 1.858 | Acc: 0.340
+Train Epoch:8  |Loss: 1.768 | Ld: 0.000 | Acc: 0.358
+Eval Epoch: 8 | Loss: 1.794 | Acc: 0.368
+saving....
+Train Epoch:9  |Loss: 1.711 | Ld: 0.000 | Acc: 0.389
+Eval Epoch: 9 | Loss: 1.808 | Acc: 0.357
+Train Epoch:10  |Loss: 1.711 | Ld: 0.000 | Acc: 0.381
+Eval Epoch: 10 | Loss: 1.793 | Acc: 0.363
+saving....
+Train Epoch:11  |Loss: 1.693 | Ld: 0.000 | Acc: 0.392
+Eval Epoch: 11 | Loss: 1.766 | Acc: 0.375
+saving....
+Train Epoch:12  |Loss: 1.661 | Ld: 0.000 | Acc: 0.403
+Eval Epoch: 12 | Loss: 1.747 | Acc: 0.384
+saving....
+Train Epoch:13  |Loss: 1.637 | Ld: 0.000 | Acc: 0.406
+Eval Epoch: 13 | Loss: 1.771 | Acc: 0.384
+Train Epoch:14  |Loss: 1.625 | Ld: 0.000 | Acc: 0.420
+Eval Epoch: 14 | Loss: 1.798 | Acc: 0.361
+Train Epoch:15  |Loss: 1.639 | Ld: 0.000 | Acc: 0.412
+Eval Epoch: 15 | Loss: 1.781 | Acc: 0.370
+Train Epoch:16  |Loss: 1.630 | Ld: 0.000 | Acc: 0.425
+Eval Epoch: 16 | Loss: 1.765 | Acc: 0.384
+Train Epoch:17  |Loss: 1.641 | Ld: 0.000 | Acc: 0.411
+Eval Epoch: 17 | Loss: 1.690 | Acc: 0.405
+saving....
+Train Epoch:18  |Loss: 1.561 | Ld: 0.000 | Acc: 0.439
+Eval Epoch: 18 | Loss: 1.720 | Acc: 0.398
+Train Epoch:19  |Loss: 1.529 | Ld: 0.000 | Acc: 0.446
+Eval Epoch: 19 | Loss: 1.706 | Acc: 0.413
+saving....
+Train Epoch:20  |Loss: 1.526 | Ld: 0.000 | Acc: 0.452
+Eval Epoch: 20 | Loss: 1.728 | Acc: 0.390
+saving....
+Train Epoch:21  |Loss: 1.536 | Ld: 0.000 | Acc: 0.451
+Eval Epoch: 21 | Loss: 1.717 | Acc: 0.396
+Train Epoch:22  |Loss: 1.488 | Ld: 0.000 | Acc: 0.463
+Eval Epoch: 22 | Loss: 1.655 | Acc: 0.428
+saving....
+Train Epoch:23  |Loss: 1.462 | Ld: 0.000 | Acc: 0.475
+Eval Epoch: 23 | Loss: 1.690 | Acc: 0.435
+saving....
+Train Epoch:24  |Loss: 1.463 | Ld: 0.000 | Acc: 0.476
+Eval Epoch: 24 | Loss: 1.708 | Acc: 0.409
+Train Epoch:25  |Loss: 1.463 | Ld: 0.000 | Acc: 0.478
+Eval Epoch: 25 | Loss: 1.663 | Acc: 0.412
+Train Epoch:26  |Loss: 1.447 | Ld: 0.000 | Acc: 0.477
+Eval Epoch: 26 | Loss: 1.742 | Acc: 0.417
+Train Epoch:27  |Loss: 1.428 | Ld: 0.000 | Acc: 0.497
+Eval Epoch: 27 | Loss: 1.698 | Acc: 0.408
+Train Epoch:28  |Loss: 1.451 | Ld: 0.000 | Acc: 0.484
+Eval Epoch: 28 | Loss: 1.730 | Acc: 0.404
+Train Epoch:29  |Loss: 1.448 | Ld: 0.000 | Acc: 0.476
+Eval Epoch: 29 | Loss: 1.764 | Acc: 0.390
+Train Epoch:30  |Loss: 1.432 | Ld: 0.000 | Acc: 0.486
+Eval Epoch: 30 | Loss: 1.688 | Acc: 0.403
+saving....
+Train Epoch:31  |Loss: 1.411 | Ld: 0.000 | Acc: 0.491
+Eval Epoch: 31 | Loss: 1.695 | Acc: 0.415
+Train Epoch:32  |Loss: 1.357 | Ld: 0.000 | Acc: 0.517
+Eval Epoch: 32 | Loss: 1.669 | Acc: 0.434
+Train Epoch:33  |Loss: 1.337 | Ld: 0.000 | Acc: 0.515
+Eval Epoch: 33 | Loss: 1.752 | Acc: 0.427
+Train Epoch:34  |Loss: 1.326 | Ld: 0.000 | Acc: 0.534
+Eval Epoch: 34 | Loss: 1.809 | Acc: 0.391
+Train Epoch:35  |Loss: 1.365 | Ld: 0.000 | Acc: 0.510
+Eval Epoch: 35 | Loss: 1.688 | Acc: 0.437
+saving....
+Train Epoch:36  |Loss: 1.307 | Ld: 0.000 | Acc: 0.533
+Eval Epoch: 36 | Loss: 1.743 | Acc: 0.432
+Train Epoch:37  |Loss: 1.307 | Ld: 0.000 | Acc: 0.528
+Eval Epoch: 37 | Loss: 1.787 | Acc: 0.401
+Train Epoch:38  |Loss: 1.342 | Ld: 0.000 | Acc: 0.523
+Eval Epoch: 38 | Loss: 1.878 | Acc: 0.381
+Train Epoch:39  |Loss: 1.318 | Ld: 0.000 | Acc: 0.530
+Eval Epoch: 39 | Loss: 1.778 | Acc: 0.399
+The best validation accuracy is 0.437.
+Test: | Loss: 1.661 | Acc: 0.416

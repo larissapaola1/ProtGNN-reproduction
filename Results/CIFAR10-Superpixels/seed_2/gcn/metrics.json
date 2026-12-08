@@ -1,0 +1,15 @@
+{
+  "seed": 2,
+  "model": "GCN",
+  "epochs": 40,
+  "batch_size": 128,
+  "device": "cuda",
+  "n_test": 1000,
+  "best_epoch": 20,
+  "val_accuracy": 0.429,
+  "accuracy": 0.413,
+  "macro_f1": 0.41340584440999706,
+  "train_val_test_seconds": 12.792686400003731,
+  "replay_seconds": 0.04063639999367297,
+  "encoder_hash": "e943a4c6ef307eeed02ffa3061fde95810f3436d81c2a10da2de80293a52a7a3"
+}
