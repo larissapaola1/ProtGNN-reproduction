@@ -1,0 +1,13 @@
+case,seed,model,pair_id,member,topology,drawn_graph6,target,target_in_catalogue,p_bridge,oracle_route,focus
+frozen_GCN_success,1,GCN,P0038,positive,G0043,Hn_GGCH,0-4,0-4,0.693024218082,,h8
+frozen_GCN_success,1,GCN,P0038,negative,G0044,Hl`GGCH,0-4,0-4,0.418807566166,0 1 5 4,h8
+frozen_ProtGNN_failure,1,ProtGNN,P0002,positive,G0002,G{CGWc,0-3,0-3,0.503318548203,,P7
+frozen_ProtGNN_failure,1,ProtGNN,P0002,negative,G0003,G{SGGc,0-3,0-3,0.502263724804,0 1 4 3,P7
+query_cycle_success,1,ProtGNN,P0021,positive,G0025,J{CGWC@?G__,0-3,0-3,0.793964862823,,P6
+query_cycle_success,1,ProtGNN,P0021,negative,G0026,J{SGGC@?G__,0-3,0-3,0.472725093365,0 1 4 3,P6
+query_cycle_failure,1,ProtGNN,P0011,positive,G0015,I{CGWC@CG,0-3,0-3,0.82897824049,,P6
+query_cycle_failure,1,ProtGNN,P0011,negative,G0016,I{SGGC@CG,0-3,0-3,0.56009054184,0 1 4 3,P6
+query_swap_success,1,ProtGNN,A318:1-2:2-5,positive,A318,FhG`G,1-2,1-2,0.867592990398,,P3
+query_swap_success,1,ProtGNN,A318:1-2:2-5,negative,A318,FhG`G,2-5,2-5,0.0692617371678,2 6 5,P3
+query_swap_failure,1,ProtGNN,G0015:0-3:3-4,positive,G0015,I{CGWC@CG,0-3,0-3,0.82897824049,,P6
+query_swap_failure,1,ProtGNN,G0015:0-3:3-4,negative,G0015,I{CGWC@CG,3-4,3-4,0.840715110302,3 9 8 7 6 4,P6

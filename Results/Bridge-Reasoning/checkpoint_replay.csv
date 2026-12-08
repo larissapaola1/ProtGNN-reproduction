@@ -1,0 +1,7 @@
+model,seed,epoch,n,archived_views,native_max_error,graph6_clean_max_error
+GCN,1,19,86,4,0,0
+ProtGNN,1,9,86,4,0,0
+GCN,2,14,86,4,0,0
+ProtGNN,2,10,86,4,0,0
+GCN,3,31,86,4,0,0
+ProtGNN,3,9,86,4,0,0
