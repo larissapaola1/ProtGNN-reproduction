@@ -1,0 +1,9 @@
+split,view,template_pairs,identical_sibling_pairs,ambiguous_episodes,minimum_errors_on_identical_inputs
+test,checked,32,2,4,2
+test,observable,32,2,4,2
+train,checked,80,8,16,8
+train,observable,80,8,16,8
+transfer,checked,24,2,4,2
+transfer,observable,24,2,4,2
+validation,checked,32,2,4,2
+validation,observable,32,2,4,2
