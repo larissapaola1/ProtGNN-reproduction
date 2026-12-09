@@ -162,7 +162,7 @@ def main():
 
     #before: output = args.output or run_dir / f"embedding_{args.checkpoint}_epoch_{epoch}_tsne.png"
     #after: organize figures by dataset, backbone, and seed under Results/charts.
-    chart_dir = results_dir / "charts" / dataset_name / config.model_name.upper() / f"seed_{args.seed}"
+    chart_dir = results_dir / "tsne_charts" / dataset_name / config.model_name.upper() / f"seed_{args.seed}"
     output = args.output or chart_dir / f"embedding_{args.checkpoint}_epoch_{epoch}_tsne.png"
     if args.output is None and len(graphs_to_plot) < len(dataset):
         output = output.with_name(f"{output.stem.removesuffix('_tsne')}_sample_{len(graphs_to_plot)}_tsne.png")
