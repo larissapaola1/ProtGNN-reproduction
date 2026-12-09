@@ -18,22 +18,20 @@ if str(PROJECT_ROOT) not in sys.path:
 from Configures import data_args, model_args, train_args
 from models.train_gnns import train_GC, train_NC
 
-DATASET = "MUTAG" #MUTAG, bbbp, Graph-SST2, BA_2Motifs??
-MODEL = "GCN" #GCN, GAT, GIN
-SEEDS = [1, 2, 3] #random seeds
+DATASET = "Graph-SST2" #MUTAG, bbbp, Graph-SST2
+MODEL = "GIN" #GCN, GAT, GIN
+SEEDS = [1] #random seeds
 
 # Run one by one by keeping a single item in RUN_STEPS, or run all three in order:
 # ["Original", "ProtGNN", "ProtGNN+"]
-RUN_STEPS = ["ProtGNN"]
+RUN_STEPS = ["ProtGNN+"]
 
 
 def configure_variant(variant: str) -> None:
     # Reset sampling flags first so state never leaks from one run to the next
-    for attr in ("enable_prot_plus", "prot_plus", "subgraph_sampling"):
-        if hasattr(model_args, attr):
-            setattr(model_args, attr, False)
-        if hasattr(train_args, attr):
-            setattr(train_args, attr, False)
+    model_args.enable_prot_plus = False
+    train_args.sampling_epochs = 100          # unused unless ProtGNN+
+
 
     if variant == "Original":
         model_args.enable_prot = False
@@ -43,12 +41,9 @@ def configure_variant(variant: str) -> None:
         train_args.warm_epochs = 10
     elif variant == "ProtGNN+":
         model_args.enable_prot = True
-        train_args.warm_epochs = 200
-        for attr in ("enable_prot_plus", "prot_plus", "subgraph_sampling"):
-            if hasattr(model_args, attr):
-                setattr(model_args, attr, True)
-            if hasattr(train_args, attr):
-                setattr(train_args, attr, True)
+        model_args.enable_prot_plus = True
+        train_args.warm_epochs = 10          # leave ProtGNN's warm-up alone
+        train_args.sampling_epochs = 200     # T_w from the paper
     else:
         raise ValueError(f"Unknown variant: {variant}")
 

@@ -72,7 +72,10 @@ class GCNNet(nn.Module):
         for j in range(self.num_prototypes):
             self.prototype_class_identity[j, j // model_args.num_prototypes_per_class] = 1
         # initialize the last layer
-        self.set_last_layer_incorrect_connection(incorrect_strength=-0.5)
+        #before: self.set_last_layer_incorrect_connection(incorrect_strength=-0.5)
+        #after: use the paper's 1/0 initialization for new ProtGNN+ runs.
+        use_protgnn_plus = self.enable_prot and getattr(model_args, "enable_prot_plus", False)
+        self.set_last_layer_incorrect_connection(incorrect_strength=0.0 if use_protgnn_plus else -0.5)
 
     def set_last_layer_incorrect_connection(self, incorrect_strength):
         '''
@@ -99,19 +102,21 @@ class GCNNet(nn.Module):
         similarity = torch.log((distance + 1) / (distance + self.epsilon))
         return similarity, distance
 
-    def forward(self, data, protgnn_plus=False, similarity=None):
+    #before: def forward(self, data, protgnn_plus=False, similarity=None):
+    def forward(self, data, protgnn_plus=False, similarity=None, *, edge_weight=None):  #after
         if protgnn_plus:
             logits = self.last_layer(similarity)
             probs = self.Softmax(logits)
             return logits, probs, None, None, None
 
         x, edge_index, batch = data.x, data.edge_index, data.batch
-        for i in range(self.num_gnn_layers):
-            if not self.gnn_layers[i].normalize:
-                edge_weight = torch.ones(edge_index.shape[1]).to(self.device)
-                x = self.gnn_layers[i](x, edge_index, edge_weight)
-            else:
-                x = self.gnn_layers[i](x, edge_index)
+        #before: convolutions used the original adjacency for degree normalization.
+        #after: normalize with the sampler's edge weights when provided.
+        for layer in self.gnn_layers:
+            weights = edge_weight
+            if weights is None and not layer.normalize:
+                weights = x.new_ones(edge_index.size(1))
+            x = layer(x, edge_index, edge_weight=weights)
             if self.emb_normlize:
                 x = F.normalize(x, p=2, dim=-1)
             x = self.gnn_non_linear(x)

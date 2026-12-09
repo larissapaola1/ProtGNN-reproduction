@@ -46,7 +46,12 @@ class ModelParser():
         self.gat_hidden = 10  # the hidden units for each head
         self.gat_concate = True  # the concatenation of the multi-head feature
         self.num_gat_layer = 3
-
+        self.enable_prot_plus = False    #addition for protgnn+: change turn the sampler on/off
+        self.budget = 10                 #addition for protgnn+: B in Eq. 14
+        self.lambda_b = 0.01             #addition for protgnn+: λ_b in Eq. 14
+        self.budget_undirected = True     # count each undirected edge once in the budget
+        
+            
 
     def process_args(self) -> None:
         # self.device = torch.device('cpu')
@@ -96,6 +101,8 @@ class TrainParser():
         self.proj_epochs = 100                         # the epoch to start mcts
         self.sampling_epochs = 100                     # the epoch to start sampling edges
         self.nearest_graphs = 10                       # number of graphs in projection
+        self.sampler_lr = 0.005                        # my choice; the paper only says "SGD"
+        
 
 
 data_args = DataParser()

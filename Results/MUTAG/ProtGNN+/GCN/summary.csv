@@ -1,0 +1,4 @@
+seed,test_acc,test_loss,runtime_seconds,log_file
+1,0.5,0.695,1890.140225124982,/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/MUTAG/ProtGNN+/GCN/seed_1/train.log
+2,0.25,0.717,1035.364699458005,/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/MUTAG/ProtGNN+/GCN/seed_2/train.log
+3,0.65,0.691,2028.675838791998,/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/MUTAG/ProtGNN+/GCN/seed_3/train.log
