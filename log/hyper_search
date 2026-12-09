@@ -47973,3 +47973,17 @@ Epoch 285, loss: -362156562.090, acc: 0.473
 Eval epoch 285, loss: 0.693, acc: 0.468
 Epoch 286, loss: -365907790.859, acc: 0.473
 Eval epoch 286, loss: 0.693, acc: 0.473
+Epoch 287, loss: -369545233.925, acc: 0.475
+Eval epoch 287, loss: 0.693, acc: 0.465
+Epoch 288, loss: -372825144.555, acc: 0.473
+Eval epoch 288, loss: 0.693, acc: 0.467
+Epoch 289, loss: -377599087.959, acc: 0.472
+Eval epoch 289, loss: 0.693, acc: 0.467
+Epoch 290, loss: -381578115.097, acc: 0.472
+Eval epoch 290, loss: 0.693, acc: 0.477
+Epoch 291, loss: -384366858.265, acc: 0.472
+Eval epoch 291, loss: 0.693, acc: 0.466
+Epoch 292, loss: -389157955.543, acc: 0.473
+Eval epoch 292, loss: 0.693, acc: 0.465
+Epoch 293, loss: -391895429.173, acc: 0.469
+Eval epoch 293, loss: 0.693, acc: 0.466
