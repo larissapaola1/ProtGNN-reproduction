@@ -1,203 +1,166 @@
-import os
+"""Batched Monte Carlo search for prototype projection (equations 7-11)."""
+
+from collections import defaultdict
+from dataclasses import dataclass
+from functools import lru_cache
 import math
-import torch
-import torch.nn as nn
+
 import networkx as nx
-import tqdm
-from torch.utils.data import Dataset, DataLoader
+import torch
+from torch_geometric.data import Batch, Data
+
 from Configures import mcts_args
-from torch_geometric.data import Data, Batch
-from torch_geometric.utils import to_networkx
-from functools import partial
-from collections import Counter
-from multiprocessing import Pool
-from utils import PlotUtils
+from models.prototype_math import similarity, squared_distances
 
 
-class MCTSNode():
+@dataclass
+class Action:
+    nodes: tuple
+    visits: int = 0
+    total: float = 0.0
 
-    def __init__(self, coalition: list, data: Data,
-                 ori_graph: nx.Graph, c_puct: float = 10.0,
-                 W: float = 0, N: int = 0, P: float = 0):
-        self.data = data
-        self.coalition = coalition
-        self.ori_graph = ori_graph
-        self.c_puct = c_puct
-        self.children = []
-        self.W = W  # sum of node value
-        self.N = N  # times of arrival
-        self.P = P  # property score (reward)
-
-    def Q(self):
-        return self.W / self.N if self.N > 0 else 0
-
-    def U(self, n):
-        return self.c_puct * self.P * math.sqrt(n) / (1 + self.N)
+    def priority(self, reward, total_visits, exploration):
+        mean = self.total / self.visits if self.visits else 0.0
+        return mean + exploration * reward * math.sqrt(total_visits) / (1 + self.visits)
 
 
-def mcts_rollout(tree_node, state_map, data, graph, score_func):
-    cur_graph_coalition = tree_node.coalition
-    if len(cur_graph_coalition) <= mcts_args.min_atoms:
-        return tree_node.P
+class GraphSearch:
+    def __init__(self, graph):
+        self.graph = graph
+        self.root = tuple(range(graph.num_nodes))
+        self.topology = nx.Graph()
+        self.topology.add_nodes_from(self.root)
+        self.topology.add_edges_from(graph.edge_index.T.tolist())
+        # before: rejected disconnected molecules before prototype projection.
+        if not self.root:
+            raise ValueError("MCTS requires a nonempty input graph")
+        self.component_roots = [
+            tuple(sorted(component)) for component in nx.connected_components(self.topology)
+        ]  # after: search from each connected component
+        # Cache per input graph. The cache is released after its graph block.
+        self.children = lru_cache(maxsize=None)(self._children)
 
-    # Expand if this node has never been visited
-    if len(tree_node.children) == 0:
-        node_degree_list = list(graph.subgraph(cur_graph_coalition).degree)
-        node_degree_list = sorted(node_degree_list, key=lambda x: x[1], reverse=mcts_args.high2low)
-        all_nodes = [x[0] for x in node_degree_list]
+    def _children(self, nodes):
+        subgraph = self.topology.subgraph(nodes)
+        order = sorted(subgraph.degree, key=lambda pair: (pair[1], pair[0]))
+        if mcts_args.high2low:
+            order = sorted(order, key=lambda pair: -pair[1])
+        candidates = []
+        for node, _ in order[:mcts_args.expand_atoms]:
+            remaining = subgraph.subgraph(set(nodes) - {node})
+            components = nx.connected_components(remaining)
+            largest = min(components, key=lambda part: (-len(part), min(part)))
+            child = tuple(sorted(largest))
+            if child not in candidates:
+                candidates.append(child)
+        return candidates
 
-        if len(all_nodes) < mcts_args.expand_atoms:
-            expand_nodes = all_nodes
-        else:
-            expand_nodes = all_nodes[:mcts_args.expand_atoms]
-
-        for each_node in expand_nodes:
-            # for each node, pruning it and get the remaining sub-graph
-            # here we check the resulting sub-graphs and only keep the largest one
-            subgraph_coalition = [node for node in all_nodes if node != each_node]
-
-            subgraphs = [graph.subgraph(c)
-                         for c in nx.connected_components(graph.subgraph(subgraph_coalition))]
-            main_sub = subgraphs[0]
-            for sub in subgraphs:
-                if sub.number_of_nodes() > main_sub.number_of_nodes():
-                    main_sub = sub
-
-            new_graph_coalition = sorted(list(main_sub.nodes()))
-
-            # check the state map and merge the same sub-graph
-            Find_same = False
-            for old_graph_node in state_map.values():
-                if Counter(old_graph_node.coalition) == Counter(new_graph_coalition):
-                    new_node = old_graph_node
-                    Find_same = True
-
-            if Find_same == False:
-                new_node = MCTSNode(new_graph_coalition, data=data, ori_graph=graph)
-                state_map[str(new_graph_coalition)] = new_node
-
-            Find_same_child = False
-            for cur_child in tree_node.children:
-                if Counter(cur_child.coalition) == Counter(new_graph_coalition):
-                    Find_same_child = True
-
-            if Find_same_child == False:
-                tree_node.children.append(new_node)
-
-        scores = compute_scores(score_func, tree_node.children)
-        for child, score in zip(tree_node.children, scores):
-            child.P = score
-
-    sum_count = sum([c.N for c in tree_node.children])
-    selected_node = max(tree_node.children, key=lambda x: x.Q() + x.U(sum_count))
-    v = mcts_rollout(selected_node, state_map, data, graph, score_func)
-    selected_node.W += v
-    selected_node.N += 1
-    return v
+    def induced(self, nodes):
+        if nodes == self.root:
+            return Data(x=self.graph.x, edge_index=self.graph.edge_index)
+        keep = torch.tensor(nodes, dtype=torch.long)
+        return Data(x=self.graph.x, edge_index=self.graph.edge_index).subgraph(keep)
 
 
+def search_tree(graph, root, rollout_count, exploration):
+    """Request scores in groups so different trees can share encoder passes."""
+    scores = {root: (yield [root])[0]}
+    actions = {}
+    for _ in range(rollout_count):
+        current = root
+        path = []
+        while len(current) > mcts_args.min_atoms:
+            if current not in actions:
+                children = graph.children(current)
+                missing = [child for child in children if child not in scores]
+                if missing:
+                    scores.update(zip(missing, (yield missing)))
+                actions[current] = [Action(child) for child in children]
+            choices = actions[current]
+            total = sum(action.visits for action in choices)
+            choice = max(choices, key=lambda a: (a.priority(scores[a.nodes], total, exploration), scores[a.nodes]))
+            path.append(choice)
+            current = choice.nodes
+        reward = scores[current]
+        for action in path:
+            action.visits += 1
+            action.total += reward
+    return max(scores, key=lambda nodes: (scores[nodes], -len(nodes)))
+
+
+@torch.no_grad()
+def search_block(model, prototypes, graphs, prototype_ids):
+    """Search every eligible graph and prototype in this block, caching shared subgraphs."""
+    trees = [GraphSearch(graph) for graph in graphs]
+    pending = []
+    cache = {}
+    for graph_no, ids in enumerate(prototype_ids):
+        for prototype_id in ids:
+            # before: started one search for the entire molecule.
+            tree = trees[graph_no]
+            for root in tree.component_roots:
+                job = search_tree(tree, root, mcts_args.rollout, mcts_args.c_puct)
+                pending.append((graph_no, prototype_id, job, next(job)))  # after
+    while pending:
+        requested = dict.fromkeys((g, nodes) for g, _, _, requests in pending for nodes in requests
+                                  if (g, nodes) not in cache)
+        keys = list(requested)
+        for start in range(0, len(keys), 256):
+            part = keys[start:start + 256]
+            batch = Batch.from_data_list([trees[g].induced(nodes) for g, nodes in part])
+            embeddings = model(batch)[3]
+            scores = similarity(squared_distances(embeddings, prototypes))
+            embeddings = embeddings.cpu()
+            cache.update((key, (values, embedding)) for key, values, embedding
+                         in zip(part, scores.cpu().tolist(), embeddings.unbind()))
+        next_pending = []
+        for graph_no, pid, job, requests in pending:
+            try:
+                values = [cache[graph_no, nodes][0][pid] for nodes in requests]
+                more = job.send(values)
+                next_pending.append((graph_no, pid, job, more))
+            except StopIteration as finished:
+                nodes = finished.value
+                values, embedding = cache[graph_no, nodes]
+                yield graph_no, pid, nodes, values[pid], embedding
+        pending = next_pending
+
+
+@torch.no_grad()
+def project_prototypes(training_set, model):
+    """Eq. (7) searches training graphs of the matching class using a frozen encoder."""
+    model.eval()
+    vectors = model.model.prototype_vectors
+    reference = vectors.detach().clone()
+    class_ids = model.model.prototype_class_identity.argmax(dim=1).cpu().tolist()
+    by_class = defaultdict(list)
+    for pid, label in enumerate(class_ids):
+        by_class[label].append(pid)
+    best = {}
+    for start in range(0, len(training_set), 24):
+        graphs = [training_set[i] for i in range(start, min(start + 24, len(training_set)))]
+        ids = [by_class[int(graph.y)] for graph in graphs]
+        for graph_no, pid, nodes, score, embedding in search_block(model, reference, graphs, ids):
+            if not math.isfinite(score):
+                raise FloatingPointError("Non-finite MCTS reward")
+            if pid not in best or score > best[pid][0]:
+                row_id = int(training_set.indices[start + graph_no])
+                best[pid] = (score, embedding.clone(), row_id, nodes)
+        if start and start % 4800 == 0:
+            print(f"Projection searched {start}/{len(training_set)} training graphs", flush=True)
+    if len(best) != len(vectors):
+        raise ValueError("A prototype has no training graph of its class")
+    vectors.copy_(torch.stack([best[i][1] for i in range(len(vectors))]).to(vectors))
+    return [{"prototype": i, "class": class_ids[i], "graph_id": best[i][2],
+             "nodes": list(best[i][3]), "similarity": best[i][0]} for i in range(len(vectors))]
+
+
+@torch.no_grad()
 def mcts(data, gnnNet, prototype):
-    data = Data(x=data.x, edge_index=data.edge_index)
-    graph = to_networkx(data, to_undirected=True)
-    data = Batch.from_data_list([data])
-    num_nodes = graph.number_of_nodes()
-    root_coalition = sorted([i for i in range(num_nodes)])
-    root = MCTSNode(root_coalition, data=data, ori_graph=graph)
-    state_map = {str(root.coalition): root}
-    score_func = partial(gnn_prot_score, data=data, gnnNet=gnnNet, prototype=prototype)
-    for rollout_id in range(mcts_args.rollout):
-        mcts_rollout(root, state_map, data, graph, score_func)
-
-    explanations = [node for _, node in state_map.items()]
-    explanations = sorted(explanations, key=lambda x: x.P, reverse=True)
-    explanations = sorted(explanations, key=lambda x: len(x.coalition))
-
-    result_node = explanations[0]
-    for result_idx in range(len(explanations)):
-        x = explanations[result_idx]
-        if len(x.coalition) <= mcts_args.max_atoms and x.P > result_node.P:
-            result_node = x
-
-    # compute the projected prototype to return
-    mask = torch.zeros(data.num_nodes).type(torch.float32)
-    mask[result_node.coalition] = 1.0
-    ret_x = data.x * mask.unsqueeze(1)
-    ret_edge_index = data.edge_index
-    mask_data = Data(x=ret_x, edge_index=ret_edge_index)
-    mask_data = Batch.from_data_list([mask_data])
-    _, _, _, emb, _ = gnnNet(mask_data, protgnn_plus=False)
-    return result_node.coalition, result_node.P, emb
-
-
-def compute_scores(score_func, children):
-    results = []
-    for child in children:
-        if child.P == 0:
-            score = score_func(child.coalition)
-        else:
-            score = child.P
-        results.append(score)
-    return results
-
-
-def gnn_prot_score(coalition, data, gnnNet, prototype):
-    """ the similarity value of subgraph with selected nodes """
-    epsilon = 1e-4
-    mask = torch.zeros(data.num_nodes).type(torch.float32)
-    mask[coalition] = 1.0
-    ret_x = data.x * mask.unsqueeze(1)
-    ret_edge_index = data.edge_index
-    #row, col = data.edge_index
-    #edge_mask = (mask[row] == 1) & (mask[col] == 1)
-    #ret_edge_index = data.edge_index[:, edge_mask]
-
-    mask_data = Data(x=ret_x, edge_index=ret_edge_index)
-    mask_data = Batch.from_data_list([mask_data])
-    _, _, _, emb, _ = gnnNet(mask_data, protgnn_plus=False)
-    distance = torch.norm(emb-prototype)**2
-    similarity = torch.log((distance+1) / (distance + epsilon))
-    return similarity.item()
-
-
-if __name__ == '__main__':
-    from models import GnnNets, GnnNets_NC
-    from load_dataset import get_dataset, get_dataloader
-    from Configures import data_args, train_args, model_args
-    import numpy as np
-
-    print('start loading data====================')
-    dataset = get_dataset(data_args.dataset_dir, data_args.dataset_name)
-    input_dim = dataset.num_node_features
-    output_dim = int(dataset.num_classes)
-    dataloader = get_dataloader(dataset, train_args.batch_size, data_split_ratio=data_args.data_split_ratio)
-    data_indices = dataloader['train'].dataset.indices
-    print('start training model==================')
-    gnnNets = GnnNets(input_dim, output_dim, model_args)
-    prototype_shape = (output_dim * model_args.num_prototypes_per_class, 128)
-    prototype_vectors = nn.Parameter(torch.rand(prototype_shape),
-                 requires_grad=False).to(model_args.device)
-    checkpoint = torch.load('./checkpoint/bbbp/gcn_best.pth')
-    gnnNets.update_state_dict(checkpoint['net'])
-    gnnNets.to_device()
-    gnnNets.eval()
-
-    save_dir = os.path.join('./results',
-                            f"{mcts_args.dataset_name}_"
-                            f"{model_args.model_name}_")
-    if not os.path.isdir(save_dir):
-        os.mkdir(save_dir)
-    plotutils = PlotUtils(dataset_name=data_args.dataset_name)
-
-    batch_indices = np.random.choice(data_indices, 64, replace=False)
-    for i in batch_indices:
-        data = dataset[i.item()]
-        for j in range(10):
-            coalition, _, _ = mcts(data, gnnNets, prototype_vectors[j])
-            print(coalition)
-            graph = to_networkx(data, to_undirected=True)
-            plotutils.plot(graph, coalition, x=data.x,
-                           figname=os.path.join(save_dir, f"example_{i*10+j}.png"))
-    '''
-    func = partial(mcts, gnnNet=gnnNets, prototype=prototype_vectors[0])
-    pool = Pool(4)
-    results = pool.map(mcts, dataset)'''
+    """Single-graph interface retained for the project's explanation scripts."""
+    # before: returned the first result from the single search tree.
+    candidates = search_block(gnnNet, prototype.reshape(1, -1), [data], [[0]])
+    _, _, nodes, score, embedding = max(
+        candidates, key=lambda candidate: (candidate[3], -len(candidate[2]))
+    )  # after: select the highest-scoring connected result
+    return list(nodes), score, embedding.reshape(1, -1).to(prototype)

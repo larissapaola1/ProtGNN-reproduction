@@ -1,38 +1,45 @@
 {
-  "dataset": "BA_shapes",
+  "dataset": "BA_Shapes",
   "variant": "ProtGNN",
   "model": "GCN",
-  "num_seeds": 3,
   "seeds": [
     1,
     2,
     3
   ],
+  "requested_seeds": [
+    1,
+    2,
+    3
+  ],
+  "complete": true,
   "runs": [
     {
+      "test_acc": 0.4,
+      "test_loss": 1.3843730688095093,
       "seed": 1,
-      "test_acc": 0.8,
-      "test_loss": 0.822,
-      "runtime_seconds": 4.366359708015807,
-      "log_file": "/Users/paolalarissahernandezllamas/Documents/Documentos - Paola\u2019s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/BA_shapes/ProtGNN/GCN/seed_1/train.log"
+      "run_id": "469de21c8cae40c08f6390ef5b529fe88f19d448873c7a4ce239f1801ab1ed8a",
+      "log_file": "seed_1/train.log",
+      "runtime_seconds": 2.2691402919590473
     },
     {
+      "test_acc": 0.4,
+      "test_loss": 1.3796534538269043,
       "seed": 2,
-      "test_acc": 0.371,
-      "test_loss": 1.3813,
-      "runtime_seconds": 1.920843750005588,
-      "log_file": "/Users/paolalarissahernandezllamas/Documents/Documentos - Paola\u2019s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/BA_shapes/ProtGNN/GCN/seed_2/train.log"
+      "run_id": "7fa0479fa9a90e11e87c76a428fde1bb803c9701fd2baf682609b08a55b5f093",
+      "log_file": "seed_2/train.log",
+      "runtime_seconds": 2.1915013329708017
     },
     {
+      "test_acc": 0.4,
+      "test_loss": 1.3830333948135376,
       "seed": 3,
-      "test_acc": 0.286,
-      "test_loss": 1.3853,
-      "runtime_seconds": 1.926532750017941,
-      "log_file": "/Users/paolalarissahernandezllamas/Documents/Documentos - Paola\u2019s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/BA_shapes/ProtGNN/GCN/seed_3/train.log"
+      "run_id": "50ebfaf47453880984a370c1f34218782970698eead3db9d800d6ab91004250d",
+      "log_file": "seed_3/train.log",
+      "runtime_seconds": 2.1825187079957686
     }
   ],
-  "mean_acc": 0.4856666666666667,
-  "std_acc": 0.27551829945274664,
-  "mean_runtime_seconds": 2.737912069346445,
-  "std_runtime_seconds": 1.4102798924667932
+  "mean_acc": 0.4000000000000001,
+  "std_acc": 6.798699777552591e-17,
+  "mean_runtime_seconds": 2.2143867776418724
 }

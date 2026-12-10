@@ -59,7 +59,22 @@ for summary_path in sorted(RESULTS_ROOT.rglob("summary.csv")):
             except (KeyError, TypeError, ValueError):
                 continue
 
-# Expected layout: Results/<dataset>/<variant>/<model>/seed_<n>/train.log
+# Completed paper runs have an exact test record for each seed.
+result_groups = set()
+for result_path in sorted(RESULTS_ROOT.glob("*/*/*/seed_*/result.json")):
+    record = json.loads(result_path.read_text(encoding="utf-8"))
+    if not isinstance(record, dict) or "run_id" not in record:
+        continue
+    dataset, variant, model, seed_folder, _ = result_path.relative_to(RESULTS_ROOT).parts
+    seed = record["seed"]
+    if seed_folder != f"seed_{seed}":
+        raise ValueError(f"Seed in {result_path} does not match its folder")
+    group = (dataset, variant, model)
+    rows_by_group.setdefault(group, []).append(record)
+    result_groups.add(group)
+    all_seeds.add(seed)
+
+# Older runs store their held-out score in the log.
 for log_path in sorted(RESULTS_ROOT.rglob("train.log")):
     rel = log_path.relative_to(RESULTS_ROOT)
     parts = rel.parts
@@ -72,9 +87,11 @@ for log_path in sorted(RESULTS_ROOT.rglob("train.log")):
     except ValueError:
         continue
 
+    group_key = (dataset, variant, model)
+    if group_key in result_groups or (log_path.parent / "protocol.json").is_file():
+        continue
     all_seeds.add(seed)
     test_loss, test_acc = parse_log(log_path)
-    group_key = (dataset, variant, model)
     rows_by_group.setdefault(group_key, []).append({
         "seed": seed,
         "test_acc": test_acc,
@@ -106,29 +123,31 @@ for (dataset, variant, model), runs in sorted(rows_by_group.items()):
     )
 
     out_dir = RESULTS_ROOT / dataset / variant / model
-    summary = {
-        "dataset": dataset,
-        "variant": variant,
-        "model": model,
-        "num_seeds": len(runs),
-        "seeds": [r["seed"] for r in runs],
-        "runs": runs,
-        "mean_acc": mean_acc,
-        "std_acc": std_acc,
-        "mean_runtime_seconds": mean_runtime,
-        "std_runtime_seconds": std_runtime,
-    }
-    (out_dir / "summary.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
-    )
-
-    with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as f_csv:
-        writer = csv.DictWriter(
-            f_csv,
-            fieldnames=["seed", "test_acc", "test_loss", "runtime_seconds", "log_file"],
+    # The paper runner owns its summaries, including completion and validation metadata.
+    if (dataset, variant, model) not in result_groups:
+        summary = {
+            "dataset": dataset,
+            "variant": variant,
+            "model": model,
+            "num_seeds": len(runs),
+            "seeds": [r["seed"] for r in runs],
+            "runs": runs,
+            "mean_acc": mean_acc,
+            "std_acc": std_acc,
+            "mean_runtime_seconds": mean_runtime,
+            "std_runtime_seconds": std_runtime,
+        }
+        (out_dir / "summary.json").write_text(
+            json.dumps(summary, indent=2), encoding="utf-8"
         )
-        writer.writeheader()
-        writer.writerows(runs)
+
+        with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as f_csv:
+            writer = csv.DictWriter(
+                f_csv,
+                fieldnames=["seed", "test_acc", "test_loss", "runtime_seconds", "log_file"],
+            )
+            writer.writeheader()
+            writer.writerows(runs)
 
     seed_acc_map = {r["seed"]: r["test_acc"] for r in runs}
     seed_cells = [
@@ -140,6 +159,9 @@ for (dataset, variant, model), runs in sorted(rows_by_group.items()):
         if mean_acc is not None and std_acc is not None
         else "incomplete"
     )
+
+    if (dataset, variant, model) in result_groups and len(accs) == 1:
+        mean_std_str = f"{mean_acc:.4f} (1 seed)"
 
     table_rows.append({
         "dataset": dataset,
@@ -160,6 +182,9 @@ for (dataset, variant, model), runs in sorted(rows_by_group.items()):
         if mean_runtime is not None and std_runtime is not None
         else "no timing data"
     )
+    if (dataset, variant, model) in result_groups and len(runtimes) == 1:
+        runtime_mean_std = f"{mean_runtime:.1f} (1 seed)"
+
     efficiency_rows.append({
         "dataset": dataset,
         "variant": variant,
@@ -170,7 +195,7 @@ for (dataset, variant, model), runs in sorted(rows_by_group.items()):
     })
 
 if not table_rows:
-    print("No completed train.log files found under Results/.")
+    print("No experiment scores found under Results/.")
 else:
     headers = (
         ["Dataset", "Variant", "Model", "Seeds Done"]

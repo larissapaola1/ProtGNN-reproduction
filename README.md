@@ -155,3 +155,162 @@ It saves prototype subgraph images and `projection_manifest.json` under `project
 - Check each ProtGNN log for “Projection of prototype completed.” If early stopping ends a run before epoch 100, its prototypes were not projected.
 - Runtime currently measures the full `train_GC` call, including data loading, training, projection, test evaluation, and checkpoint writing. Use the same timing method and machine for every method you compare.
 
+## ProtGNN projection for disconnected BBBP graphs
+
+At epoch 150, BBBP training reached its first scheduled prototype projection.
+Some BBBP molecules have multiple connected components, so MCTS raised
+`ValueError` before finishing projection. The training and evaluation splits
+continue to use the original molecule graphs. Projection searches every
+component using the existing per-tree rollout count and preserves node IDs
+from the original molecule.
+
+### `my_mcts.py`
+
+```diff
+- if not self.root or not nx.is_connected(self.topology):
+-     raise ValueError("MCTS requires a nonempty connected input graph")
++ if not self.root:
++     raise ValueError("MCTS requires a nonempty input graph")
++ self.component_roots = [
++     tuple(sorted(component)) for component in nx.connected_components(self.topology)
++ ]
+
+- def search_tree(graph, rollout_count, exploration):
+-     root = graph.root
++ def search_tree(graph, root, rollout_count, exploration):
+
+- job = search_tree(trees[graph_no], mcts_args.rollout, mcts_args.c_puct)
+- pending.append((graph_no, prototype_id, job, next(job)))
++ tree = trees[graph_no]
++ for root in tree.component_roots:
++     job = search_tree(tree, root, mcts_args.rollout, mcts_args.c_puct)
++     pending.append((graph_no, prototype_id, job, next(job)))
+
+- _, _, nodes, score, embedding = next(search_block(gnnNet, prototype.reshape(1, -1), [data], [[0]]))
++ candidates = search_block(gnnNet, prototype.reshape(1, -1), [data], [[0]])
++ _, _, nodes, score, embedding = max(
++     candidates, key=lambda candidate: (candidate[3], -len(candidate[2]))
++ )
+```
+
+## Run the experiment matrix on USI Rosa
+
+[`tools/run_rosa.sh`](tools/run_rosa.sh) adds a Slurm array for the datasets
+present in this checkout. Each task uses one dataset, backbone, and variant,
+then runs seeds 1, 2, and 3 sequentially under the runner's existing group lock.
+Each seed has a 500-epoch limit with early stopping disabled.
+
+| Dataset | Original | ProtGNN |
+| --- | --- | --- |
+| BBBP, MUTAG, Graph-SST2, HIV, BA-2Motifs | GCN, GIN, GAT | GCN, GIN, GAT |
+| BA-Shapes | GCN, GIN, GAT | GCN, GIN, GAT |
+
+This gives 36 array tasks and 108 seed runs. To submit only the three
+BA-Shapes ProtGNN groups, use `sbatch --array=31,33,35 tools/run_rosa.sh`.
+Graph-Twitter is absent from the local data and the array. The runner records whether the Graph-SST2 bytes match
+the verified author file in each run's protocol.
+
+Connect to the USI network or VPN and sign in at `rosa.usi.ch`. Transfer the
+current source, including local changes, and the processed dataset folders.
+Create a Linux Python environment on Rosa using a compatible Python and the
+packages in `requirements.txt`. For GPU jobs, install a PyTorch CUDA build
+compatible with the allocated GPU and driver. Keep CPU and GPU results in
+separate directories because the runner records the device and package versions
+in the checkpoint protocol. See the [USI Rosa guide](https://www.ci.inf.usi.ch/research/resources/).
+
+From the repository root on Rosa, with the environment active:
+
+```bash
+bash tools/run_rosa.sh --list
+sinfo
+PROTGNN_MAX_EPOCHS=1 PROTGNN_RESULTS_DIR="$PWD/Results_rosa_smoke" \
+    sbatch --array=1 tools/run_rosa.sh
+sbatch tools/run_rosa.sh
+squeue -u "$USER"
+```
+
+Wait for the smoke job before submitting the full array. The default asks
+for four CPUs and 16 GB per task, a 24-hour wall-time limit, and up to four
+concurrent tasks. Adjust these Slurm options to your allocation. To use a
+GPU, check the partition and resource names with `sinfo`, then use the
+appropriate flags, for example:
+
+```bash
+PROTGNN_REQUIRE_CUDA=1 PROTGNN_RESULTS_DIR="$PWD/Results_rosa_gpu" \
+    sbatch --partition=gpu --gres=gpu:1 --array=1%1 tools/run_rosa.sh
+```
+
+This runs one full BBBP ProtGNN group to validate CUDA, including projection.
+Use `--array=0-35%2` for the full GPU array after the pilot. ProtGNN's search
+also uses CPU time and can take much longer than a normal training epoch.
+
+Slurm output goes to `slurm-protgnn-<job>_<task>.out`. Per-seed logs and
+checkpoints go under `Results_rosa/<dataset>/<variant>/<model>/seed_<seed>`
+by default, with a summary CSV and JSON in each model folder. For interrupted
+graph-classification runs, resubmit the same task with the same environment
+and results directory to reuse completed seeds and resume from the last
+recovery checkpoint. BA-Shapes can reuse completed seeds, but interrupted
+node-classification seeds restart. A half-finished prototype projection is
+repeated on resume. Use `PROTGNN_DATA_DIR`, `PROTGNN_RESULTS_DIR`, or
+`PROTGNN_PYTHON` to select a different data path, output path, or interpreter.
+
+### BA-Shapes ProtGNN changes by file
+
+**`models/GIN.py` and `models/GAT.py`** add a prototype head to the node
+classifier. The old linear classifier still handles Original. GAT uses
+`heads_width = model_args.gat_heads if model_args.gat_concate else 1`
+and `self.dense_dim = model_args.gat_hidden * heads_width` to match the
+attention layer's output width.
+
+```python
+# In the node classifier constructor
+self.enable_prot = model_args.enable_prot
+if self.enable_prot:
+    initialize_node_prototypes(
+        self, self.dense_dim, output_dim, model_args.num_prototypes_per_class
+    )
+else:
+    self.gnn_layers.append(nn.Linear(self.dense_dim, output_dim))
+
+# In forward, before the Original classifier
+if self.enable_prot:
+    distances = squared_distances(emb, self.prototype_vectors)
+    logits = self.last_layer(prototype_similarity(distances))
+    return logits, self.Softmax(logits), emb, distances
+```
+
+**`models/prototype_math.py`** adds the shared initializer. It creates one
+row per prototype with the node embedding's width. It initializes each
+prototype's connection to its class to one and all other connections to zero.
+
+```python
+model.num_prototypes = num_classes * prototypes_per_class
+model.prototype_shape = (model.num_prototypes, embedding_dim)
+model.prototype_vectors = torch.nn.Parameter(torch.rand(model.prototype_shape))
+model.last_layer = torch.nn.Linear(model.num_prototypes, num_classes, bias=False)
+labels = torch.arange(num_classes).repeat_interleave(prototypes_per_class)
+identity = F.one_hot(labels, num_classes).to(model.prototype_vectors.dtype)
+model.register_buffer("prototype_class_identity", identity, persistent=False)
+with torch.no_grad():
+    model.last_layer.weight.copy_(identity.T)
+```
+
+**`models/train_gnns.py`** uses the existing prototype cost function for
+all three node backbones. Previously, multiplying by a zero mask could make
+an ineligible prototype win the minimum, and the cost used all node labels.
+The corrected loss retains the node training coefficients.
+
+```python
+cluster_cost, separation_cost, diversity = prototype_costs(
+    min_distances[data.train_mask],
+    data.y[data.train_mask],
+    node_model.prototype_vectors,
+    node_model.prototype_class_identity,
+)
+loss = loss + 0.1 * cluster_cost + 0.1 * separation_cost + 0.001 * diversity
+```
+
+**`tools/run_rosa.sh`** removes the GIN/GAT exclusion and extends
+`#SBATCH --array=0-33%4` to `#SBATCH --array=0-35%4`. The BA-Shapes jobs
+use its supplied node masks and learn node prototypes. MCTS graph projection
+runs in the graph-classification path only.

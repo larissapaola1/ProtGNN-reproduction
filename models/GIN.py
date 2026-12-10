@@ -1,3 +1,8 @@
+from models.prototype_math import (
+    initialize_node_prototypes,
+    similarity as prototype_similarity,
+    squared_distances,
+)
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -78,12 +83,15 @@ class GINNet(nn.Module):
                                     bias=False)  # do not use bias
         assert (self.num_prototypes % output_dim == 0)
         # a onehot indication matrix for each prototype's class identity
-        self.prototype_class_identity = torch.zeros(self.num_prototypes,
-                                                    output_dim)
+        self.register_buffer(
+            "prototype_class_identity",
+            torch.zeros(self.num_prototypes, output_dim),
+            persistent=False,
+        )
         for j in range(self.num_prototypes):
             self.prototype_class_identity[j, j // model_args.num_prototypes_per_class] = 1
         # initialize the last layer
-        self.set_last_layer_incorrect_connection(incorrect_strength=-0.5)
+        self.set_last_layer_incorrect_connection(incorrect_strength=0.0)
 
     def set_last_layer_incorrect_connection(self, incorrect_strength):
         '''
@@ -99,15 +107,13 @@ class GINNet(nn.Module):
             + incorrect_class_connection * negative_one_weights_locations)
 
     def prototype_distances(self, x):
-        xp = torch.mm(x, torch.t(self.prototype_vectors))
-        distance = -2 * xp + torch.sum(x ** 2, dim=1, keepdim=True) + torch.t(
-            torch.sum(self.prototype_vectors ** 2, dim=1, keepdim=True))
-        similarity = torch.log((distance + 1) / (distance + self.epsilon))
+        distance = squared_distances(x, self.prototype_vectors)
+        similarity = prototype_similarity(distance, self.epsilon)
         return similarity, distance
 
     def prototype_subgraph_distances(self, x, prototype):
         distance = torch.norm(x - prototype, p=2, dim=1, keepdim=True) ** 2
-        similarity = torch.log((distance + 1) / (distance + self.epsilon))
+        similarity = prototype_similarity(distance, self.epsilon)
         return similarity, distance
 
     def forward(self, data, protgnn_plus=False, similarity=None):
@@ -172,7 +178,14 @@ class GINNet_NC(nn.Module):
                 nn.ReLU()),
                 train_eps=True)
             )
-        self.gnn_layers.append(nn.Linear(self.latent_dim[-1], output_dim))
+        # before: every node prediction used a linear classifier.
+        self.enable_prot = model_args.enable_prot
+        if self.enable_prot:
+            initialize_node_prototypes(
+                self, self.dense_dim, output_dim, model_args.num_prototypes_per_class
+            )  # after: use class-specific prototype vectors for ProtGNN
+        else:
+            self.gnn_layers.append(nn.Linear(self.dense_dim, output_dim))
         self.gnn_non_linear = nn.ReLU()
         self.Softmax = nn.Softmax(dim=-1)
 
@@ -189,6 +202,11 @@ class GINNet_NC(nn.Module):
                 x = F.normalize(x, p=2, dim=-1)
             x = self.gnn_non_linear(x)
         emb = x
+        # before: computed logits directly from the node embedding.
+        if self.enable_prot:
+            distances = squared_distances(emb, self.prototype_vectors)
+            logits = self.last_layer(prototype_similarity(distances))
+            return logits, self.Softmax(logits), emb, distances  # after
         logits = self.gnn_layers[-1](x)
 
         probs = self.Softmax(logits)

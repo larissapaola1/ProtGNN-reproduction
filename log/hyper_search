@@ -41862,3 +41862,203 @@ Eval epoch 112, loss: 0.697, acc: 0.611
 Epoch 113, loss: -55.416, acc: 0.780
 Eval epoch 113, loss: 0.702, acc: 0.667
 loss: 0.668, acc: 0.550
+Epoch  0, loss: -510.677, acc: 0.963
+Eval epoch  0, loss: 0.693, acc: 0.966
+Epoch  1, loss: -3131.737, acc: 0.965
+Eval epoch  1, loss: 0.693, acc: 0.966
+Epoch  2, loss: -7274.046, acc: 0.965
+Eval epoch  2, loss: 0.693, acc: 0.966
+Epoch  3, loss: -13274.048, acc: 0.965
+Eval epoch  3, loss: 0.693, acc: 0.966
+Epoch  4, loss: -21297.286, acc: 0.965
+Eval epoch  4, loss: 0.693, acc: 0.966
+Epoch  5, loss: -31169.958, acc: 0.965
+Eval epoch  5, loss: 0.693, acc: 0.966
+Epoch  6, loss: -43136.780, acc: 0.965
+Eval epoch  6, loss: 0.693, acc: 0.966
+Epoch  7, loss: -57076.358, acc: 0.965
+Eval epoch  7, loss: 0.693, acc: 0.966
+Epoch  8, loss: -72916.468, acc: 0.965
+Eval epoch  8, loss: 0.693, acc: 0.966
+Epoch  9, loss: -90497.902, acc: 0.965
+Eval epoch  9, loss: 0.693, acc: 0.966
+Epoch 10, loss: -110016.779, acc: 0.965
+Eval epoch 10, loss: 0.693, acc: 0.966
+Epoch 11, loss: -131809.723, acc: 0.965
+Eval epoch 11, loss: 0.693, acc: 0.966
+Epoch 12, loss: -155071.350, acc: 0.965
+Eval epoch 12, loss: 0.693, acc: 0.966
+Epoch 13, loss: -179782.889, acc: 0.965
+Eval epoch 13, loss: 0.693, acc: 0.966
+Epoch 14, loss: -206510.217, acc: 0.965
+Eval epoch 14, loss: 0.693, acc: 0.966
+Epoch 15, loss: -234884.522, acc: 0.965
+Eval epoch 15, loss: 0.693, acc: 0.966
+Epoch 16, loss: -265431.691, acc: 0.965
+Eval epoch 16, loss: 0.693, acc: 0.966
+Epoch 17, loss: -297962.601, acc: 0.965
+Eval epoch 17, loss: 0.693, acc: 0.966
+Epoch 18, loss: -332124.820, acc: 0.965
+Eval epoch 18, loss: 0.693, acc: 0.966
+Epoch 19, loss: -367699.458, acc: 0.965
+Eval epoch 19, loss: 0.693, acc: 0.966
+Epoch 20, loss: -405093.491, acc: 0.965
+Eval epoch 20, loss: 0.693, acc: 0.966
+Epoch 21, loss: -444987.009, acc: 0.965
+Eval epoch 21, loss: 0.693, acc: 0.966
+Epoch 22, loss: -485923.930, acc: 0.965
+Eval epoch 22, loss: 0.693, acc: 0.966
+Epoch 23, loss: -528709.732, acc: 0.965
+Eval epoch 23, loss: 0.693, acc: 0.966
+Epoch 24, loss: -573627.385, acc: 0.965
+Eval epoch 24, loss: 0.693, acc: 0.966
+Epoch 25, loss: -621786.387, acc: 0.965
+Eval epoch 25, loss: 0.693, acc: 0.966
+Epoch 26, loss: -670770.351, acc: 0.965
+Eval epoch 26, loss: 0.693, acc: 0.966
+Epoch 27, loss: -722169.312, acc: 0.965
+Eval epoch 27, loss: 0.693, acc: 0.966
+Epoch 28, loss: -774858.195, acc: 0.965
+Eval epoch 28, loss: 0.693, acc: 0.966
+Epoch 29, loss: -827191.402, acc: 0.965
+Eval epoch 29, loss: 0.693, acc: 0.966
+Epoch 30, loss: -883638.606, acc: 0.965
+Eval epoch 30, loss: 0.693, acc: 0.966
+Epoch 31, loss: -940023.500, acc: 0.965
+Eval epoch 31, loss: 0.693, acc: 0.966
+Epoch 32, loss: -999545.503, acc: 0.965
+Eval epoch 32, loss: 0.693, acc: 0.966
+Epoch 33, loss: -1062173.887, acc: 0.965
+Eval epoch 33, loss: 0.693, acc: 0.966
+Epoch 34, loss: -1124952.752, acc: 0.965
+Eval epoch 34, loss: 0.693, acc: 0.966
+Epoch 35, loss: -1188768.277, acc: 0.965
+Eval epoch 35, loss: 0.693, acc: 0.966
+Epoch 36, loss: -1254569.618, acc: 0.965
+Eval epoch 36, loss: 0.693, acc: 0.966
+Epoch 37, loss: -1322901.587, acc: 0.965
+Eval epoch 37, loss: 0.693, acc: 0.966
+Epoch 38, loss: -1390915.252, acc: 0.965
+Eval epoch 38, loss: 0.693, acc: 0.966
+Epoch 39, loss: -1459820.043, acc: 0.965
+Eval epoch 39, loss: 0.693, acc: 0.966
+Epoch 40, loss: -1532380.873, acc: 0.965
+Eval epoch 40, loss: 0.693, acc: 0.966
+Epoch 41, loss: -1608860.056, acc: 0.965
+Eval epoch 41, loss: 0.693, acc: 0.966
+Epoch 42, loss: -1688429.733, acc: 0.965
+Eval epoch 42, loss: 0.693, acc: 0.966
+Epoch 43, loss: -1766788.258, acc: 0.965
+Eval epoch 43, loss: 0.693, acc: 0.966
+Epoch 44, loss: -1847777.054, acc: 0.965
+Eval epoch 44, loss: 0.693, acc: 0.966
+Epoch 45, loss: -1932318.438, acc: 0.965
+Eval epoch 45, loss: 0.693, acc: 0.966
+Epoch 46, loss: -2012609.699, acc: 0.965
+Eval epoch 46, loss: 0.693, acc: 0.966
+Epoch 47, loss: -2098921.789, acc: 0.965
+Eval epoch 47, loss: 0.693, acc: 0.966
+Epoch 48, loss: -2185296.935, acc: 0.965
+Eval epoch 48, loss: 0.693, acc: 0.966
+Epoch 49, loss: -2274571.075, acc: 0.965
+Eval epoch 49, loss: 0.693, acc: 0.966
+Epoch 50, loss: -2365600.933, acc: 0.965
+Eval epoch 50, loss: 0.693, acc: 0.966
+Epoch 51, loss: -2458194.951, acc: 0.965
+Eval epoch 51, loss: 0.693, acc: 0.966
+Epoch 52, loss: -2553863.246, acc: 0.965
+Eval epoch 52, loss: 0.693, acc: 0.966
+Epoch 53, loss: -2652806.864, acc: 0.965
+Eval epoch 53, loss: 0.693, acc: 0.966
+Epoch 54, loss: -2751261.318, acc: 0.965
+Eval epoch 54, loss: 0.693, acc: 0.966
+Epoch 55, loss: -2850699.116, acc: 0.965
+Eval epoch 55, loss: 0.693, acc: 0.966
+Epoch 56, loss: -2954114.127, acc: 0.965
+Eval epoch 56, loss: 0.693, acc: 0.966
+Epoch 57, loss: -3053584.472, acc: 0.965
+Eval epoch 57, loss: 0.693, acc: 0.966
+Epoch 58, loss: nan, acc: 0.965
+Eval epoch 58, loss: nan, acc: 0.966
+Epoch 59, loss: nan, acc: 0.965
+Eval epoch 59, loss: nan, acc: 0.966
+Epoch 60, loss: nan, acc: 0.965
+Eval epoch 60, loss: nan, acc: 0.966
+Epoch 61, loss: nan, acc: 0.965
+Eval epoch 61, loss: nan, acc: 0.966
+Epoch 62, loss: nan, acc: 0.965
+Eval epoch 62, loss: nan, acc: 0.966
+Epoch 63, loss: nan, acc: 0.965
+Eval epoch 63, loss: nan, acc: 0.966
+Epoch 64, loss: nan, acc: 0.965
+Eval epoch 64, loss: nan, acc: 0.966
+Epoch 65, loss: nan, acc: 0.965
+Eval epoch 65, loss: nan, acc: 0.966
+Epoch 66, loss: nan, acc: 0.965
+Eval epoch 66, loss: nan, acc: 0.966
+Epoch 67, loss: nan, acc: 0.965
+Eval epoch 67, loss: nan, acc: 0.966
+Epoch 68, loss: nan, acc: 0.965
+Eval epoch 68, loss: nan, acc: 0.966
+Epoch 69, loss: nan, acc: 0.965
+Eval epoch 69, loss: nan, acc: 0.966
+Epoch 70, loss: nan, acc: 0.965
+Eval epoch 70, loss: nan, acc: 0.966
+Epoch 71, loss: nan, acc: 0.965
+Eval epoch 71, loss: nan, acc: 0.966
+Epoch 72, loss: nan, acc: 0.965
+Eval epoch 72, loss: nan, acc: 0.966
+Epoch 73, loss: nan, acc: 0.965
+Eval epoch 73, loss: nan, acc: 0.966
+Epoch 74, loss: nan, acc: 0.965
+Eval epoch 74, loss: nan, acc: 0.966
+Epoch 75, loss: nan, acc: 0.965
+Eval epoch 75, loss: nan, acc: 0.966
+Epoch 76, loss: nan, acc: 0.965
+Eval epoch 76, loss: nan, acc: 0.966
+Epoch 77, loss: nan, acc: 0.965
+Eval epoch 77, loss: nan, acc: 0.966
+Epoch 78, loss: nan, acc: 0.965
+Eval epoch 78, loss: nan, acc: 0.966
+Epoch 79, loss: nan, acc: 0.965
+Eval epoch 79, loss: nan, acc: 0.966
+Epoch 80, loss: nan, acc: 0.965
+Eval epoch 80, loss: nan, acc: 0.966
+Epoch 81, loss: nan, acc: 0.965
+Eval epoch 81, loss: nan, acc: 0.966
+Epoch 82, loss: nan, acc: 0.965
+Eval epoch 82, loss: nan, acc: 0.966
+Epoch 83, loss: nan, acc: 0.965
+Eval epoch 83, loss: nan, acc: 0.966
+Epoch 84, loss: nan, acc: 0.965
+Eval epoch 84, loss: nan, acc: 0.966
+Epoch 85, loss: nan, acc: 0.965
+Eval epoch 85, loss: nan, acc: 0.966
+Epoch 86, loss: nan, acc: 0.965
+Eval epoch 86, loss: nan, acc: 0.966
+Epoch 87, loss: nan, acc: 0.965
+Eval epoch 87, loss: nan, acc: 0.966
+Epoch 88, loss: nan, acc: 0.965
+Eval epoch 88, loss: nan, acc: 0.966
+Epoch 89, loss: nan, acc: 0.965
+Eval epoch 89, loss: nan, acc: 0.966
+Epoch 90, loss: nan, acc: 0.965
+Eval epoch 90, loss: nan, acc: 0.966
+Epoch 91, loss: nan, acc: 0.965
+Eval epoch 91, loss: nan, acc: 0.966
+Epoch 92, loss: nan, acc: 0.965
+Eval epoch 92, loss: nan, acc: 0.966
+Epoch 93, loss: nan, acc: 0.965
+Eval epoch 93, loss: nan, acc: 0.966
+Epoch 94, loss: nan, acc: 0.965
+Eval epoch 94, loss: nan, acc: 0.966
+Epoch 95, loss: nan, acc: 0.965
+Eval epoch 95, loss: nan, acc: 0.966
+Epoch 96, loss: nan, acc: 0.965
+Eval epoch 96, loss: nan, acc: 0.966
+Epoch 97, loss: nan, acc: 0.965
+Eval epoch 97, loss: nan, acc: 0.966
+Epoch 98, loss: nan, acc: 0.965
+Eval epoch 98, loss: nan, acc: 0.966
+Epoch 99, loss: nan, acc: 0.965
+Eval epoch 99, loss: nan, acc: 0.966
