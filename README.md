@@ -314,3 +314,64 @@ loss = loss + 0.1 * cluster_cost + 0.1 * separation_cost + 0.001 * diversity
 `#SBATCH --array=0-33%4` to `#SBATCH --array=0-35%4`. The BA-Shapes jobs
 use its supplied node masks and learn node prototypes. MCTS graph projection
 runs in the graph-classification path only.
+
+
+## Corrected ProtGNN+ experiment
+
+The runner defaults to Graph-SST2, GIN, ProtGNN+, and seeds 1, 2, and 3.
+It uses a 500-epoch cap with early stopping disabled. Sampling starts at
+epoch 201 after the 200-epoch warm-up. Graph projection starts at epoch
+150 and repeats every 50 epochs.
+
+```bash
+python Results/run_experiments.py --dataset Graph-SST2 --model GIN \
+  --variants 'ProtGNN+' --seeds 1 2 3 --max-epochs 500 \
+  --results-dir Results_protgnn_plus_corrected
+python Results/collect_results.py --results-dir Results_protgnn_plus_corrected
+```
+
+The collector accepts the same results directory as the runner. The sampler
+implementation and BA-Shapes node training from main are included.
+
+
+## GAT width for ProtGNN+
+
+[Table 4 of the paper](https://arxiv.org/pdf/2112.00911#page=11) specifies
+two 128-dimensional node embeddings and a 128-dimensional prototype as
+the inputs to the sampler. The paper does not specify the GAT head layout.
+This branch uses eight heads with 16 dimensions each for graph classification
+with ProtGNN+, yielding 128 dimensions without an extra projection layer.
+
+**`models/GAT.py`** selects the wider encoder and prototypes only when
+ProtGNN+ is enabled with prototypes:
+
+```python
+# before: all graph-classification GAT variants used 10 heads of width 10.
+use_protgnn_plus = model_args.enable_prot and getattr(model_args, "enable_prot_plus", False)
+gat_heads = 8 if use_protgnn_plus else model_args.gat_heads
+gat_hidden = 16 if use_protgnn_plus else model_args.gat_hidden
+gat_concat = use_protgnn_plus or model_args.gat_concate
+self.dense_dim = gat_hidden * gat_heads
+prototype_dim = self.dense_dim if use_protgnn_plus else 100
+self.prototype_shape = (output_dim * model_args.num_prototypes_per_class, prototype_dim)  # after
+```
+
+The runner sizes the sampler from the prototypes, so its GAT ProtGNN+ input
+is now `128 + 128 + 128 = 384`. Original and regular ProtGNN retain the
+100-dimensional GAT architecture and checkpoint shapes.
+
+**`models/protgnn_plus.py`** documents the existing sampler's support for
+explicit input widths. **`projections/projections.py`** reads the prototype
+width from a saved checkpoint before rebuilding the model:
+
+```python
+prototype_dim = checkpoint["net"]["model.prototype_vectors"].size(1)
+model_args.enable_prot_plus = VARIANT == "ProtGNN+" and (
+    model_args.model_name != "gat" or prototype_dim == 128
+)
+```
+
+This supports visualization of earlier 100-dimensional GAT ProtGNN+
+checkpoints. Start new 128-dimensional GAT ProtGNN+ training in a separate
+results directory because the old optimizer and model state have different
+tensor shapes.

@@ -5,23 +5,29 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
-
+import math
 import torch
 from torch_geometric.utils import to_networkx
-
+import random, numpy as np
 from Configures import data_args, model_args, train_args
 from load_dataset import get_dataset, get_dataloader
 from models import GnnNets
 from my_mcts import mcts
 from utils import PlotUtils
 
+
+
 # Choose a completed ProtGNN graph-classification run
 DATASET = "MUTAG"       # e.g. "MUTAG", "bbbp", "BA_2Motifs"
 MODEL = "GCN"           # "GCN", "GAT", or "GIN"
-VARIANT = "ProtGNN"
+VARIANT = "ProtGNN+"
 SEED = 1
 
-if VARIANT != "ProtGNN":
+# stochastic, so the images change between runs
+random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
+
+
+if VARIANT not in ("ProtGNN", "ProtGNN+"):
     raise ValueError("This script needs a ProtGNN checkpoint with learned prototypes.")
 
 projection_records = []
@@ -31,13 +37,18 @@ model_args.model_name = MODEL.lower()
 model_args.enable_prot = True
 
 dataset = get_dataset(data_args.dataset_dir, DATASET, task=data_args.task)
-model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
 
 checkpoint_path = (
     PROJECT_ROOT / "Results" / DATASET / VARIANT / MODEL
     / f"seed_{SEED}" / f"{MODEL.lower()}_best.pth"
 )
 checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+# before: reconstructed every GAT checkpoint with the same encoder width.
+prototype_dim = checkpoint["net"]["model.prototype_vectors"].size(1)
+model_args.enable_prot_plus = VARIANT == "ProtGNN+" and (
+    model_args.model_name != "gat" or prototype_dim == 128
+)  # after: keep the original GAT architecture for older 100-dimensional checkpoints
+model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
 model.update_state_dict(checkpoint["net"])
 model.eval()
 
@@ -74,11 +85,11 @@ for proto_idx in range(int(dataset.num_classes) * model_args.num_prototypes_per_
             continue
 
         coalition, similarity, _ = mcts(
-            graph_data, model, model.model.prototype_vectors[proto_idx]
-        )
+            graph_data, model, model.model.prototype_vectors[proto_idx].detach())
+
         matching_graphs += 1
 
-        if best is None or similarity > best[0]:
+        if math.isfinite(similarity) and (best is None or similarity > best[0]):
             best = (similarity, graph_idx, graph_data, coalition)
 
         if matching_graphs == 10:
@@ -103,6 +114,7 @@ for proto_idx in range(int(dataset.num_classes) * model_args.num_prototypes_per_
         "selected_atom_indices": [int(i) for i in coalition],
         "image": str(image_path),
     })
+    (out_dir / "projection_manifest.json").write_text(json.dumps(projection_records, indent=2))
     print(f"Saved {image_path} — class: {class_name}, similarity={similarity:.4f}")
 
 manifest_path = out_dir / "projection_manifest.json"

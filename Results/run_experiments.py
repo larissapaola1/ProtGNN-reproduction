@@ -26,10 +26,11 @@ from experiment_recovery import read_checkpoint, write_json
 from models.train_gnns import train_GC, train_NC
 
 
-DATASET = "bbbp"
+# before: main defaults to the BBBP ProtGNN experiment.
+DATASET = "Graph-SST2"
 MODEL = "GIN"
-SEEDS = [1,2,3]
-RUN_STEPS = ["ProtGNN"]
+SEEDS = [1, 2, 3]
+RUN_STEPS = ["ProtGNN+"]  # after: use the handoff's experiment with all three seeds
 SOURCE_COMMIT = "786b6ddefe4976a7f6cfd165e54d99602c517947"
 PAPER_ID = "arXiv:2112.00911v1"
 REFERENCE_PROCESSED_SHA = "fbe59d535c5a31aac5a23c1b8cacf23a17ac2d155d744921808cc473f205f42c"

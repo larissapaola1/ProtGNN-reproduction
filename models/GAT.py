@@ -34,15 +34,20 @@ class GATNet(nn.Module):
         self.device = model_args.device
         self.num_gnn_layers = model_args.num_gat_layer
         self.num_mlp_layers = len(self.mlp_hidden) + 1
-        self.dense_dim = model_args.gat_hidden * model_args.gat_heads
+        # before: all GAT variants used the configured 10 heads of width 10.
+        use_protgnn_plus = model_args.enable_prot and getattr(model_args, "enable_prot_plus", False)
+        gat_heads = 8 if use_protgnn_plus else model_args.gat_heads
+        gat_hidden = 16 if use_protgnn_plus else model_args.gat_hidden
+        gat_concat = use_protgnn_plus or model_args.gat_concate
+        self.dense_dim = gat_hidden * gat_heads  # after: 128 for ProtGNN+
         self.readout_layers = get_readout_layers(model_args.readout)
 
         self.gnn_layers = nn.ModuleList()
-        self.gnn_layers.append(GATConv(input_dim, model_args.gat_hidden, heads=model_args.gat_heads,
-                                       dropout=model_args.gat_dropout, concat=model_args.gat_concate))
+        self.gnn_layers.append(GATConv(input_dim, gat_hidden, heads=gat_heads,
+                                       dropout=model_args.gat_dropout, concat=gat_concat))
         for i in range(1, self.num_gnn_layers):
-            self.gnn_layers.append(GATConv(self.dense_dim, model_args.gat_hidden, heads=model_args.gat_heads,
-                                           dropout=model_args.gat_dropout, concat=model_args.gat_concate))
+            self.gnn_layers.append(GATConv(self.dense_dim, gat_hidden, heads=gat_heads,
+                                           dropout=model_args.gat_dropout, concat=gat_concat))
         self.gnn_non_linear = nn.ReLU()
 
         self.mlps = nn.ModuleList()
@@ -62,7 +67,9 @@ class GATNet(nn.Module):
         # prototype layers
         self.enable_prot = model_args.enable_prot
         self.epsilon = 1e-4
-        self.prototype_shape = (output_dim * model_args.num_prototypes_per_class, 100)
+        # before: all graph-classification prototypes were 100-dimensional.
+        prototype_dim = self.dense_dim if use_protgnn_plus else 100
+        self.prototype_shape = (output_dim * model_args.num_prototypes_per_class, prototype_dim)  # after
         self.prototype_vectors = nn.Parameter(torch.rand(self.prototype_shape),
                                               requires_grad=True)
         self.num_prototypes = self.prototype_shape[0]
