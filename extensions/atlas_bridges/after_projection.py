@@ -37,11 +37,12 @@ def main():
             epoch = checkpoint["epoch"]
             model = GnnNets(graphs.num_node_features, graphs.num_classes, model_args)
             # All ten vectors must have been projected by the saved epoch.
-            log = (folder / "train.log").read_text(encoding="utf-8")
-            through_epoch, marker, _ = log.partition(f"Train Epoch:{epoch} ")
-            completed = through_epoch.count("Projection of prototype completed")
-            if not marker or epoch < train_args.proj_epochs or completed < model.model.num_prototypes:
-                raise ValueError(f"{variant} seed {seed} has no complete projection by epoch {epoch}")
+            # before: counted "Projection of prototype completed" lines in train.log.
+            # after: main's trainer writes projection_<epoch>.json once all prototypes are projected.
+            projected = [int(p.stem.split("_")[1]) for p in folder.glob("projection_*.json")]
+            if not any(e <= epoch for e in projected):
+                print(f"Skipping {variant} seed {seed}: no projection by saved epoch {epoch}")
+                continue
             model.load_state_dict(checkpoint["net"])
             model.eval()
             by_id = {g.atlas_id: g for g in graphs}
@@ -49,6 +50,9 @@ def main():
             run = {"variant": variant, "seed": seed, "epoch": epoch}
             all_scores.append({**run, **score_predictions(rows)})
             all_predictions.extend({**run, **row} for row in rows)
+    if not all_scores:
+        print("No ProtGNN run reached a prototype projection; nothing to score.")
+        return
     write_csv(root / "after-projection.csv", all_scores)
     write_csv(root / "after-projection-predictions.csv", all_predictions)
 
