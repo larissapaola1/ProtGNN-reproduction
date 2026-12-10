@@ -218,7 +218,7 @@ def train_GC(clst, sep):
                     matrix2 = torch.zeros(matrix1.shape).to(model_args.device)
                     ld += torch.sum(torch.where(matrix1 > 0, matrix1, matrix2))
 
-                loss = loss + clst*cluster_cost + sep*separation_cost + 5e-4 * l1 + 0.01 * ld # CHANGE: 0.0 to 0.01 to match experimental settings
+                loss = loss + clst*cluster_cost + sep*separation_cost + 0.01 * ld # CHANGE: 0.0 to 0.01 to match experimental settings; removed extra 5e-4 * l1 term (not in paper)
             else:
                 ld = torch.tensor(0.0, device=model_args.device)
 

@@ -72,7 +72,7 @@ def mcts_rollout(tree_node, state_map, data, graph, score_func):
                     Find_same = True
 
             if Find_same == False:
-                new_node = MCTSNode(new_graph_coalition, data=data, ori_graph=graph)
+                new_node = MCTSNode(new_graph_coalition, data=data, ori_graph=graph, c_puct=mcts_args.c_puct)
                 state_map[str(new_graph_coalition)] = new_node
 
             Find_same_child = False
@@ -101,7 +101,7 @@ def mcts(data, gnnNet, prototype):
     data = Batch.from_data_list([data])
     num_nodes = graph.number_of_nodes()
     root_coalition = sorted([i for i in range(num_nodes)])
-    root = MCTSNode(root_coalition, data=data, ori_graph=graph)
+    root = MCTSNode(root_coalition, data=data, ori_graph=graph, c_puct=mcts_args.c_puct)
     state_map = {str(root.coalition): root}
     score_func = partial(gnn_prot_score, data=data, gnnNet=gnnNet, prototype=prototype)
     for rollout_id in range(mcts_args.rollout):

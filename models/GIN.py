@@ -83,7 +83,7 @@ class GINNet(nn.Module):
         for j in range(self.num_prototypes):
             self.prototype_class_identity[j, j // model_args.num_prototypes_per_class] = 1
         # initialize the last layer
-        self.set_last_layer_incorrect_connection(incorrect_strength=-0.5)
+        self.set_last_layer_incorrect_connection(incorrect_strength=0.0)  # paper: 0 (original code used -0.5)
 
     def set_last_layer_incorrect_connection(self, incorrect_strength):
         '''
