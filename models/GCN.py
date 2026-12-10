@@ -79,7 +79,7 @@ class GCNNet(nn.Module):
 
         #after: use the paper's 1/0 initialization for new ProtGNN+ runs.
         use_protgnn_plus = self.enable_prot and getattr(model_args, "enable_prot_plus", False)
-        self.set_last_layer_incorrect_connection(incorrect_strength=0.0 if use_protgnn_plus else -0.5)
+        self.set_last_layer_incorrect_connection(incorrect_strength=0.0)
 
     def set_last_layer_incorrect_connection(self, incorrect_strength):
         '''
