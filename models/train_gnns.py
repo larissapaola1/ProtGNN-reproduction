@@ -16,7 +16,7 @@ from torch_geometric.nn import MessagePassing
 from models import GnnNets, GnnNets_NC
 from load_dataset import get_dataset, get_dataloader
 from Configures import data_args, train_args, model_args
-from my_mcts import mcts, project_prototypes
+from my_mcts import mcts, project_node_prototypes, project_prototypes
 from models.prototype_math import prototype_costs, similarity as stable_similarity
 from tqdm import tqdm
 from models.protgnn_plus import (ConditionalSubgraphSampler, train_sampler_epoch, ##change: add protgnn+
@@ -323,6 +323,8 @@ def predict_GC(test_dataloader, gnnNets):
 
 # train for node classification task
 def train_NC():
+    from experiment_recovery import write_json
+
     #before: entered node training with an incomplete ProtGNN+ sampler path.
     #after: reject the unsupported variant before writing checkpoints.
     if model_args.enable_prot and model_args.enable_prot_plus:
@@ -346,7 +348,24 @@ def train_NC():
     ckpt_dir = getattr(train_args, "save_dir", os.path.join("checkpoint", data_args.dataset_name))  #after
     os.makedirs(ckpt_dir, exist_ok=True)
 
+    # before: reused the node masks supplied with BA-Shapes for every seed.
     data = dataset[0]
+    num_train = int(data_args.data_split_ratio[0] * data.num_nodes)
+    num_eval = int(data_args.data_split_ratio[1] * data.num_nodes)
+    generator = torch.Generator().manual_seed(data_args.seed)
+    train_ids, eval_ids, test_ids = torch.randperm(data.num_nodes, generator=generator).split(
+        [num_train, num_eval, data.num_nodes - num_train - num_eval]
+    )
+    for name, ids in (("train_mask", train_ids), ("val_mask", eval_ids), ("test_mask", test_ids)):
+        mask = torch.zeros(data.num_nodes, dtype=torch.bool)
+        mask[ids] = True
+        data[name] = mask  # after: use an independent, reproducible node split for each seed
+    np.savez_compressed(
+        Path(ckpt_dir) / "split_indices.npz",
+        train=train_ids.numpy(), eval=eval_ids.numpy(), test=test_ids.numpy(),
+    )
+    print(f"Node split sizes: train={len(train_ids)}, eval={len(eval_ids)}, test={len(test_ids)}")
+
     gnnNets_NC = GnnNets_NC(input_dim, output_dim, model_args)
     gnnNets_NC.to_device()
     criterion = nn.CrossEntropyLoss()
@@ -373,12 +392,17 @@ def train_NC():
                 node_model.prototype_vectors,
                 node_model.prototype_class_identity,
             )  # after: exclude ineligible prototypes and use only training labels
-            loss = loss + 0.1 * cluster_cost + 0.1 * separation_cost + 0.001 * diversity
+            # before: node loss used coefficients 0.10, 0.10, and 0.001.
+            loss = loss + 0.10 * cluster_cost + 0.05 * separation_cost + 0.01 * diversity  # after
 
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
 
+        # before: evaluated the node model immediately after training.
+        if model_args.enable_prot and epoch > train_args.proj_epochs and epoch % train_args.projection_period == 0:
+            projected = project_node_prototypes(data, gnnNets_NC)
+            write_json(Path(ckpt_dir) / f"projection_{epoch}.json", projected)  # after
         eval_info = evaluate_NC(data, gnnNets_NC, criterion)
         eval_info['epoch'] = epoch
 

@@ -8,6 +8,7 @@ import math
 import networkx as nx
 import torch
 from torch_geometric.data import Batch, Data
+from torch_geometric.utils import k_hop_subgraph
 
 from Configures import mcts_args
 from models.prototype_math import similarity, squared_distances
@@ -25,8 +26,9 @@ class Action:
 
 
 class GraphSearch:
-    def __init__(self, graph):
+    def __init__(self, graph, target_node=None):
         self.graph = graph
+        self.target_node = target_node
         self.root = tuple(range(graph.num_nodes))
         self.topology = nx.Graph()
         self.topology.add_nodes_from(self.root)
@@ -35,12 +37,18 @@ class GraphSearch:
         if not self.root:
             raise ValueError("MCTS requires a nonempty input graph")
         self.component_roots = [
-            tuple(sorted(component)) for component in nx.connected_components(self.topology)
-        ]  # after: search from each connected component
+            tuple(sorted(component))
+            for component in nx.connected_components(self.topology)
+            if target_node is None or target_node in component
+        ]  # after: node searches start from the component containing the target
+        if target_node is not None:
+            self.adjacency = {node: set(neighbors) for node, neighbors in self.topology.adj.items()}
         # Cache per input graph. The cache is released after its graph block.
         self.children = lru_cache(maxsize=None)(self._children)
 
     def _children(self, nodes):
+        if self.target_node is not None:
+            return self._node_children(nodes)
         subgraph = self.topology.subgraph(nodes)
         order = sorted(subgraph.degree, key=lambda pair: (pair[1], pair[0]))
         if mcts_args.high2low:
@@ -51,6 +59,28 @@ class GraphSearch:
             components = nx.connected_components(remaining)
             largest = min(components, key=lambda part: (-len(part), min(part)))
             child = tuple(sorted(largest))
+            if child not in candidates:
+                candidates.append(child)
+        return candidates
+
+    def _node_children(self, nodes):
+        # before: computed connectivity using a filtered NetworkX view for each deletion.
+        retained = set(nodes)
+        degrees = {node: len(self.adjacency[node] & retained) + (node in self.adjacency[node])
+                   for node in nodes if node != self.target_node}
+        order = sorted(
+            degrees, key=lambda node: (-degrees[node] if mcts_args.high2low else degrees[node], node)
+        )
+        candidates = []
+        for removed in order[:mcts_args.expand_atoms]:
+            # after: find the same target component using cached adjacency sets.
+            unvisited = retained - {removed, self.target_node}
+            frontier = [self.target_node]
+            while frontier and unvisited:
+                neighbors = self.adjacency[frontier.pop()] & unvisited
+                frontier.extend(neighbors)
+                unvisited.difference_update(neighbors)
+            child = tuple(sorted(retained - unvisited - {removed}))
             if child not in candidates:
                 candidates.append(child)
         return candidates
@@ -89,9 +119,12 @@ def search_tree(graph, root, rollout_count, exploration):
 
 
 @torch.no_grad()
-def search_block(model, prototypes, graphs, prototype_ids):
-    """Search every eligible graph and prototype in this block, caching shared subgraphs."""
-    trees = [GraphSearch(graph) for graph in graphs]
+def search_block(model, prototypes, graphs, prototype_ids, target_nodes=None):
+    """Search a batch of graphs or target-node neighborhoods."""
+    score_target_nodes = target_nodes is not None
+    if target_nodes is None:
+        target_nodes = [None] * len(graphs)
+    trees = [GraphSearch(graph, target) for graph, target in zip(graphs, target_nodes, strict=True)]
     pending = []
     cache = {}
     for graph_no, ids in enumerate(prototype_ids):
@@ -108,8 +141,15 @@ def search_block(model, prototypes, graphs, prototype_ids):
         for start in range(0, len(keys), 256):
             part = keys[start:start + 256]
             batch = Batch.from_data_list([trees[g].induced(nodes) for g, nodes in part])
-            embeddings = model(batch)[3]
-            scores = similarity(squared_distances(embeddings, prototypes))
+            # before: scored only pooled embeddings for entire candidate graphs.
+            if score_target_nodes:
+                targets = [nodes.index(trees[g].target_node) for g, nodes in part]
+                target_rows = batch.ptr[:-1] + torch.tensor(targets)
+                node_embeddings = model(batch)[2]
+                embeddings = node_embeddings[target_rows.to(node_embeddings.device)]
+            else:
+                embeddings = model(batch)[3]
+            scores = similarity(squared_distances(embeddings, prototypes))  # after
             embeddings = embeddings.cpu()
             cache.update((key, (values, embedding)) for key, values, embedding
                          in zip(part, scores.cpu().tolist(), embeddings.unbind()))
@@ -153,6 +193,53 @@ def project_prototypes(training_set, model):
     vectors.copy_(torch.stack([best[i][1] for i in range(len(vectors))]).to(vectors))
     return [{"prototype": i, "class": class_ids[i], "graph_id": best[i][2],
              "nodes": list(best[i][3]), "similarity": best[i][0]} for i in range(len(vectors))]
+
+
+@torch.no_grad()
+def project_node_prototypes(data, model):
+    """Project class prototypes onto the computation graphs of training nodes."""
+    model.eval()
+    vectors = model.model.prototype_vectors
+    reference = vectors.detach().clone()
+    prototype_classes = model.model.prototype_class_identity.argmax(dim=1).cpu().tolist()
+    by_class = defaultdict(list)
+    for pid, label in enumerate(prototype_classes):
+        by_class[label].append(pid)
+
+    features = data.x.cpu()
+    edges = data.edge_index.cpu()
+    labels = data.y.cpu()
+    train_nodes = data.train_mask.cpu().nonzero(as_tuple=True)[0].tolist()
+    best = {}
+    for start in range(0, len(train_nodes), 24):
+        centers = train_nodes[start:start + 24]
+        graphs, targets, node_ids = [], [], []
+        for center in centers:
+            neighbors, neighborhood_edges, target, _ = k_hop_subgraph(
+                center, model.model.num_gnn_layers, edges,
+                relabel_nodes=True, num_nodes=data.num_nodes,
+            )
+            graphs.append(Data(x=features[neighbors], edge_index=neighborhood_edges))
+            targets.append(target.item())
+            node_ids.append(neighbors.tolist())
+        ids = [by_class[labels[center].item()] for center in centers]
+        for graph_no, pid, nodes, score, embedding in search_block(
+            model, reference, graphs, ids, target_nodes=targets
+        ):
+            if not math.isfinite(score):
+                raise FloatingPointError("Non-finite node MCTS reward")
+            if pid not in best or score > best[pid][0]:
+                original_ids = [node_ids[graph_no][node] for node in nodes]
+                best[pid] = (score, embedding.clone(), centers[graph_no], original_ids)
+
+    if len(best) != len(vectors):
+        raise ValueError("A prototype has no training node of its class")
+    vectors.copy_(torch.stack([best[pid][1] for pid in range(len(vectors))]).to(vectors))
+    return [
+        {"prototype": pid, "class": label, "node_id": best[pid][2],
+         "nodes": best[pid][3], "similarity": best[pid][0]}
+        for pid, label in enumerate(prototype_classes)
+    ]
 
 
 @torch.no_grad()

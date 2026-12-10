@@ -115,7 +115,8 @@ def main():
     if not 1 <= args.max_epochs <= 500:
         parser.error("--max-epochs must be between 1 and 500")
     train_args.max_epochs = args.max_epochs
-    train_args.early_stopping = None
+    # before: train_args.early_stopping = 250
+    train_args.early_stopping = None  # after: run to the configured epoch limit
     data_dir = args.data_dir.resolve()
     data_args.dataset_name, data_args.dataset_dir = args.dataset, str(data_dir)
     model_args.model_name = args.model.lower()
@@ -140,6 +141,10 @@ def main():
                 set_seed(seed)
                 device = str(model_args.device)
                 gpu = torch.cuda.get_device_name(model_args.device) if model_args.device.type == "cuda" else None
+                # before: the projection manifest described graph candidates for every dataset.
+                projection_candidates = "all matching-class training graphs"
+                if args.dataset.lower() == "ba_shapes":
+                    projection_candidates = "L-hop neighborhoods of matching-class training nodes"
                 protocol = {"paper": PAPER_ID, "branch_base": SOURCE_COMMIT, "source_sha256": fingerprint,
                             "dataset": args.dataset, "processed_sha256": data_hash, "seed": seed,
                             "matches_verified_graph_sst2_bytes": data_hash == REFERENCE_PROCESSED_SHA if args.dataset == "Graph-SST2" else None,
@@ -147,7 +152,7 @@ def main():
                             "batch_size": train_args.batch_size, "max_epochs": train_args.max_epochs,
                             "patience": train_args.early_stopping, "learning_rate": train_args.learning_rate,
                             "sampling_start": 201, "projection_first": 150, "projection_period": 50,
-                            "projection_candidates": "all matching-class training graphs",
+                            "projection_candidates": projection_candidates,  # after
                             "mcts_lambda": 5, "mcts_rollouts": 20, "mcts_max_children": 10, "mcts_min_nodes": 5,
                             "prototype_cost_weights": [0.10,0.05,0.01], "s_max": 0.3, "prototypes_per_class": 5,
                             "budget": 10, "budget_weight": 0.01, "sampler_sgd_lr": train_args.sampler_lr,
@@ -155,6 +160,9 @@ def main():
                             "torch": str(torch.__version__), "pyg": torch_geometric.__version__,
                             "numpy": np.__version__, "python": platform.python_version(),
                             "deterministic_algorithms": torch.are_deterministic_algorithms_enabled()}
+                # before: the protocol recorded the split ratios without the node split method.
+                if args.dataset.lower() == "ba_shapes":
+                    protocol["split_strategy"] = "seeded random node split"  # after
                 run_id = hashlib.sha256(json.dumps(protocol,sort_keys=True).encode()).hexdigest()
                 properties = seed_dir / "protocol.json"
                 if properties.exists() and json.loads(properties.read_text(encoding="utf-8")) != protocol:
