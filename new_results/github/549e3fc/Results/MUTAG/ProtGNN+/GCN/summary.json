@@ -1,0 +1,38 @@
+{
+  "dataset": "MUTAG",
+  "variant": "ProtGNN+",
+  "model": "GCN",
+  "num_seeds": 3,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "runs": [
+    {
+      "seed": 1,
+      "test_acc": 0.5,
+      "test_loss": 0.695,
+      "runtime_seconds": 1890.140225124982,
+      "log_file": "/Users/paolalarissahernandezllamas/Documents/Documentos - Paola\u2019s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/MUTAG/ProtGNN+/GCN/seed_1/train.log"
+    },
+    {
+      "seed": 2,
+      "test_acc": 0.25,
+      "test_loss": 0.717,
+      "runtime_seconds": 1035.364699458005,
+      "log_file": "/Users/paolalarissahernandezllamas/Documents/Documentos - Paola\u2019s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/MUTAG/ProtGNN+/GCN/seed_2/train.log"
+    },
+    {
+      "seed": 3,
+      "test_acc": 0.65,
+      "test_loss": 0.691,
+      "runtime_seconds": 2028.675838791998,
+      "log_file": "/Users/paolalarissahernandezllamas/Documents/Documentos - Paola\u2019s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results/MUTAG/ProtGNN+/GCN/seed_3/train.log"
+    }
+  ],
+  "mean_acc": 0.4666666666666666,
+  "std_acc": 0.20207259421636903,
+  "mean_runtime_seconds": 1651.3935877916617,
+  "std_runtime_seconds": 537.9746485753069
+}
