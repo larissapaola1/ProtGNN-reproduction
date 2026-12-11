@@ -1,0 +1,269 @@
+=== axis=lambda3_div param=div=0.001 data_seed=1 ===
+    num_prototypes=5
+    clst=0.1
+    sep=0.05
+    div=0.001
+    smax=0.3
+    proto_seed=42
+Ep   0 | Loss 1.857 | Tr 0.693
+          | Ev 0.556
+Ep   1 | Loss 1.077 | Tr 0.693
+          | Ev 0.556
+Ep   2 | Loss 1.077 | Tr 0.693
+          | Ev 0.556
+Ep   3 | Loss 0.911 | Tr 0.693
+          | Ev 0.556
+Ep   4 | Loss 0.764 | Tr 0.693
+          | Ev 0.556
+Ep   5 | Loss 0.740 | Tr 0.693
+          | Ev 0.556
+Ep   6 | Loss 0.690 | Tr 0.693
+          | Ev 0.556
+Ep   7 | Loss 0.673 | Tr 0.693
+          | Ev 0.556
+Ep   8 | Loss 0.453 | Tr 0.693
+          | Ev 0.556
+Ep   9 | Loss 0.342 | Tr 0.693
+          | Ev 0.556
+Ep  10 | Loss 0.384 | Tr 0.693
+          | Ev 0.556
+Ep  11 | Loss 0.023 | Tr 0.693
+          | Ev 0.556
+Ep  12 | Loss 0.198 | Tr 0.693
+          | Ev 0.556
+Ep  13 | Loss -0.094 | Tr 0.693
+          | Ev 0.611
+Ep  14 | Loss -0.170 | Tr 0.727
+          | Ev 0.611
+Ep  15 | Loss -0.192 | Tr 0.727
+          | Ev 0.611
+Ep  16 | Loss -0.454 | Tr 0.740
+          | Ev 0.611
+Ep  17 | Loss -0.931 | Tr 0.753
+          | Ev 0.611
+Ep  18 | Loss -0.529 | Tr 0.727
+          | Ev 0.611
+Ep  19 | Loss -0.380 | Tr 0.733
+          | Ev 0.611
+Ep  20 | Loss -0.940 | Tr 0.747
+          | Ev 0.611
+Ep  21 | Loss -1.399 | Tr 0.753
+          | Ev 0.611
+Ep  22 | Loss -1.377 | Tr 0.760
+          | Ev 0.611
+Ep  23 | Loss -1.697 | Tr 0.747
+          | Ev 0.722
+Ep  24 | Loss -1.301 | Tr 0.767
+          | Ev 0.667
+Ep  25 | Loss -1.948 | Tr 0.740
+          | Ev 0.611
+Ep  26 | Loss -2.047 | Tr 0.760
+          | Ev 0.667
+Ep  27 | Loss -2.835 | Tr 0.780
+          | Ev 0.722
+Ep  28 | Loss -2.411 | Tr 0.767
+          | Ev 0.611
+Ep  29 | Loss -2.833 | Tr 0.720
+          | Ev 0.611
+Ep  30 | Loss -2.904 | Tr 0.767
+          | Ev 0.722
+Ep  31 | Loss -3.620 | Tr 0.753
+          | Ev 0.611
+Ep  32 | Loss -2.540 | Tr 0.740
+          | Ev 0.667
+Ep  33 | Loss -4.674 | Tr 0.760
+          | Ev 0.611
+Ep  34 | Loss -5.196 | Tr 0.773
+          | Ev 0.667
+Ep  35 | Loss -2.346 | Tr 0.767
+          | Ev 0.667
+Ep  36 | Loss -5.274 | Tr 0.760
+          | Ev 0.722
+Ep  37 | Loss -4.765 | Tr 0.740
+          | Ev 0.611
+Ep  38 | Loss -5.839 | Tr 0.747
+          | Ev 0.667
+Ep  39 | Loss -6.257 | Tr 0.780
+          | Ev 0.667
+Ep  40 | Loss -7.836 | Tr 0.747
+          | Ev 0.667
+Ep  41 | Loss -6.489 | Tr 0.740
+          | Ev 0.667
+Ep  42 | Loss -9.286 | Tr 0.747
+          | Ev 0.667
+Ep  43 | Loss -9.965 | Tr 0.760
+          | Ev 0.667
+Ep  44 | Loss -7.927 | Tr 0.787
+          | Ev 0.667
+Ep  45 | Loss -8.331 | Tr 0.747
+          | Ev 0.611
+Ep  46 | Loss -8.550 | Tr 0.760
+          | Ev 0.667
+Ep  47 | Loss -6.622 | Tr 0.760
+          | Ev 0.611
+Ep  48 | Loss -9.293 | Tr 0.767
+          | Ev 0.611
+Ep  49 | Loss -9.743 | Tr 0.760
+          | Ev 0.667
+Ep  50 | Loss -12.147 | Tr 0.773
+          | Ev 0.722
+Ep  51 | Loss -10.283 | Tr 0.760
+          | Ev 0.667
+Ep  52 | Loss -14.247 | Tr 0.773
+          | Ev 0.722
+Ep  53 | Loss -11.725 | Tr 0.767
+          | Ev 0.611
+Ep  54 | Loss -16.592 | Tr 0.760
+          | Ev 0.722
+Ep  55 | Loss -12.944 | Tr 0.760
+          | Ev 0.722
+Ep  56 | Loss -13.795 | Tr 0.760
+          | Ev 0.667
+Ep  57 | Loss -13.928 | Tr 0.727
+          | Ev 0.611
+Ep  58 | Loss -16.380 | Tr 0.727
+          | Ev 0.611
+Ep  59 | Loss -18.100 | Tr 0.720
+          | Ev 0.611
+Ep  60 | Loss -20.626 | Tr 0.767
+          | Ev 0.667
+Ep  61 | Loss -19.664 | Tr 0.753
+          | Ev 0.611
+Ep  62 | Loss -16.315 | Tr 0.767
+          | Ev 0.667
+Ep  63 | Loss -17.807 | Tr 0.780
+          | Ev 0.667
+Ep  64 | Loss -20.796 | Tr 0.760
+          | Ev 0.667
+Ep  65 | Loss -24.448 | Tr 0.800
+          | Ev 0.667
+Ep  66 | Loss -24.968 | Tr 0.773
+          | Ev 0.667
+Ep  67 | Loss -30.006 | Tr 0.787
+          | Ev 0.667
+Ep  68 | Loss -20.438 | Tr 0.753
+          | Ev 0.667
+Ep  69 | Loss -24.073 | Tr 0.787
+          | Ev 0.667
+Ep  70 | Loss -32.906 | Tr 0.767
+          | Ev 0.667
+Ep  71 | Loss -30.179 | Tr 0.787
+          | Ev 0.667
+Ep  72 | Loss -23.899 | Tr 0.787
+          | Ev 0.667
+Ep  73 | Loss -23.876 | Tr 0.787
+          | Ev 0.667
+Ep  74 | Loss -29.266 | Tr 0.800
+          | Ev 0.611
+Ep  75 | Loss -24.514 | Tr 0.747
+          | Ev 0.667
+Ep  76 | Loss -27.843 | Tr 0.793
+          | Ev 0.667
+Ep  77 | Loss -29.849 | Tr 0.773
+          | Ev 0.667
+Ep  78 | Loss -39.717 | Tr 0.760
+          | Ev 0.667
+Ep  79 | Loss -43.451 | Tr 0.767
+          | Ev 0.667
+Ep  80 | Loss -35.809 | Tr 0.780
+          | Ev 0.722
+Ep  81 | Loss -41.602 | Tr 0.793
+          | Ev 0.667
+Ep  82 | Loss -26.842 | Tr 0.767
+          | Ev 0.667
+Ep  83 | Loss -40.584 | Tr 0.800
+          | Ev 0.667
+Ep  84 | Loss -46.840 | Tr 0.780
+          | Ev 0.667
+Ep  85 | Loss -49.778 | Tr 0.780
+          | Ev 0.667
+Ep  86 | Loss -44.935 | Tr 0.787
+          | Ev 0.667
+Ep  87 | Loss -52.134 | Tr 0.773
+          | Ev 0.667
+Ep  88 | Loss -52.982 | Tr 0.787
+          | Ev 0.667
+Ep  89 | Loss -45.102 | Tr 0.787
+          | Ev 0.667
+Ep  90 | Loss -50.900 | Tr 0.787
+          | Ev 0.667
+Ep  91 | Loss -65.415 | Tr 0.793
+          | Ev 0.667
+Ep  92 | Loss -51.048 | Tr 0.760
+          | Ev 0.667
+Ep  93 | Loss -50.245 | Tr 0.793
+          | Ev 0.667
+Ep  94 | Loss -48.626 | Tr 0.800
+          | Ev 0.667
+Ep  95 | Loss -55.545 | Tr 0.780
+          | Ev 0.667
+Ep  96 | Loss -60.721 | Tr 0.793
+          | Ev 0.667
+Ep  97 | Loss -67.329 | Tr 0.793
+          | Ev 0.667
+Ep  98 | Loss -61.164 | Tr 0.780
+          | Ev 0.667
+Ep  99 | Loss -61.324 | Tr 0.787
+          | Ev 0.667
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Ep 100 | Loss -45.073 | Tr 0.793
+          | Ev 0.667
+Ep 101 | Loss -23.313 | Tr 0.807
+          | Ev 0.667
+Ep 102 | Loss -41.529 | Tr 0.800
+          | Ev 0.667
+Ep 103 | Loss -31.691 | Tr 0.780
+          | Ev 0.667
+Ep 104 | Loss -40.091 | Tr 0.773
+          | Ev 0.667
+Ep 105 | Loss -52.232 | Tr 0.793
+          | Ev 0.667
+Ep 106 | Loss -52.847 | Tr 0.793
+          | Ev 0.667
+Ep 107 | Loss -49.822 | Tr 0.800
+          | Ev 0.667
+Ep 108 | Loss -49.169 | Tr 0.800
+          | Ev 0.667
+Ep 109 | Loss -42.972 | Tr 0.793
+          | Ev 0.722
+Ep 110 | Loss -41.655 | Tr 0.793
+          | Ev 0.667
+Ep 111 | Loss -46.529 | Tr 0.780
+          | Ev 0.667
+Ep 112 | Loss -47.066 | Tr 0.793
+          | Ev 0.667
+Ep 113 | Loss -50.724 | Tr 0.793
+          | Ev 0.667
+Ep 114 | Loss -47.066 | Tr 0.773
+          | Ev 0.667
+Ep 115 | Loss -57.508 | Tr 0.773
+          | Ev 0.667
+Ep 116 | Loss -64.231 | Tr 0.793
+          | Ev 0.667
+Ep 117 | Loss -64.772 | Tr 0.800
+          | Ev 0.667
+Ep 118 | Loss -66.692 | Tr 0.793
+          | Ev 0.667
+Ep 119 | Loss -66.982 | Tr 0.793
+          | Ev 0.667
+Ep 120 | Loss -66.734 | Tr 0.793
+          | Ev 0.667
+Ep 121 | Loss -74.588 | Tr 0.800
+          | Ev 0.667
+Ep 122 | Loss -47.658 | Tr 0.793
+          | Ev 0.667
+Ep 123 | Loss -55.874 | Tr 0.793
+          | Ev 0.667
+Ep 124 | Loss -69.435 | Tr 0.807
+          | Ev 0.611
+Early stop at epoch 124
+Test acc: 0.700

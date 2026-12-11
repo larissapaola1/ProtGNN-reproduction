@@ -1,0 +1,60 @@
+{
+  "param_label": "clst=0.5",
+  "data_seeds": [
+    1,
+    2,
+    3
+  ],
+  "runs": [
+    {
+      "axis": "lambda1_clst",
+      "param": "clst=0.5",
+      "data_seed": 1,
+      "test_acc": 0.75,
+      "runtime_s": 27.33,
+      "log": "/Users/cristinafernandez-simalbernard/ProtGNN-reproduction/Results/sensitivity/lambda1_clst/clst=0.5/seed_1/train.log",
+      "num_prototypes": 5,
+      "clst": 0.5,
+      "sep": 0.05,
+      "div": 0.01,
+      "smax": 0.3,
+      "proto_seed": 42
+    },
+    {
+      "axis": "lambda1_clst",
+      "param": "clst=0.5",
+      "data_seed": 2,
+      "test_acc": 0.6,
+      "runtime_s": 69.64,
+      "log": "/Users/cristinafernandez-simalbernard/ProtGNN-reproduction/Results/sensitivity/lambda1_clst/clst=0.5/seed_2/train.log",
+      "num_prototypes": 5,
+      "clst": 0.5,
+      "sep": 0.05,
+      "div": 0.01,
+      "smax": 0.3,
+      "proto_seed": 42
+    },
+    {
+      "axis": "lambda1_clst",
+      "param": "clst=0.5",
+      "data_seed": 3,
+      "test_acc": 0.6,
+      "runtime_s": 28.52,
+      "log": "/Users/cristinafernandez-simalbernard/ProtGNN-reproduction/Results/sensitivity/lambda1_clst/clst=0.5/seed_3/train.log",
+      "num_prototypes": 5,
+      "clst": 0.5,
+      "sep": 0.05,
+      "div": 0.01,
+      "smax": 0.3,
+      "proto_seed": 42
+    }
+  ],
+  "mean_acc": 0.65,
+  "std_acc": 0.08660254037844388,
+  "num_prototypes": 5,
+  "clst": 0.5,
+  "sep": 0.05,
+  "div": 0.01,
+  "smax": 0.3,
+  "proto_seed": 42
+}
