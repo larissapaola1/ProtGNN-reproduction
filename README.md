@@ -6,6 +6,10 @@ This README first lists the settings reported in the paper, then explains how th
 
 Paper: [ProtGNN: Towards Self-Explaining Graph Neural Networks](https://arxiv.org/pdf/2112.00911)
 
+## Extension experiments
+
+The [executed notebook](notebooks/protgnn_extensions.ipynb) tests bridge detection and marked edges, ten-class image classification on CIFAR-10 superpixel graphs, and a monitor for scripted answers under review. The [corrected results and reproduction commands](Results/Corrected-Extensions/README.md) cover all three seeds. The [historical results](Results/Extension-Summary/README.md) record the earlier protocol.
+
 ## 1. Experimental settings reported in the paper
 
 ### Shared settings

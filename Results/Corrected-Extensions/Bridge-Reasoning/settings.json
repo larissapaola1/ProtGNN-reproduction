@@ -1,0 +1,37 @@
+{
+  "atlas_commit": "398bf7eca53da2c9be3a5d7371e493b01d1faea8",
+  "atlas_results": "Atlas-Bridges-paper-faithful",
+  "notebook_start_commit": "4a6fe59169302708c187d018a84d1613aeab6e6a",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "archived_checkpoint_sha256": {
+    "Original/GCN/seed_1/gcn_best.pth": "3c95e229aa56941927af6ee62599e44b9d6112049fac27be2bc98f1d416eb34b",
+    "Original/GCN/seed_2/gcn_best.pth": "f89fec02400f6ad97cd5f515d913d08fd716922fde831d5be2ae0571f7585791",
+    "Original/GCN/seed_3/gcn_best.pth": "0a8e5380c775cbb5b16e769829cfba25783dfa17f8ed93c505b0024c0c6b41bf",
+    "ProtGNN/GCN/seed_1/gcn_best.pth": "ee12fbc45429778b057a0778e3ad507d0c70b1fa70de9980648e03f2242e7a93",
+    "ProtGNN/GCN/seed_2/gcn_best.pth": "a68c3695c2ebec7b1b767b622579d5d169796cdc917777bc034f2b498a9956ef",
+    "ProtGNN/GCN/seed_3/gcn_best.pth": "100b8d31014f00c49aa8018e765b6bf9afb675b4901d9d94ae50113b96a374b8"
+  },
+  "python": "3.13.18",
+  "torch": "2.13.0+cu130",
+  "torch_geometric": "2.8.1",
+  "numpy": "2.5.4",
+  "pandas": "2.3.3",
+  "networkx": "3.7",
+  "device": "cpu",
+  "torch_threads": 1,
+  "absolute_tolerance": 0.0001,
+  "raw_squared_distance_relative_tolerance": 1e-06,
+  "direction_tolerance": 1e-06,
+  "query_epochs": 36,
+  "steps_per_epoch": 24,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "objective": "balanced minibatch cross-entropy",
+  "query_checkpoint": "earliest highest validation balanced accuracy",
+  "cluster_bootstrap_draws": 2000,
+  "cluster_bootstrap_seed": 2026
+}

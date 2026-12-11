@@ -1,0 +1,13 @@
+split,view,seed,reference,n,both_right,protgnn_only_right,rule_only_right,both_wrong,ap_difference,paired_95_low,paired_95_high
+test,checked,1,Error-count likelihood,64,37,3,9,15,-0.0607158024039,-0.155568127093,0.0172261351126
+test,checked,2,Error-count likelihood,64,34,8,12,10,-0.0806320999383,,
+test,checked,3,Error-count likelihood,64,38,3,8,15,-0.0604963216043,,
+test,observable,1,Answer counts,64,31,4,1,28,-0.000620645083804,-0.15512630763,0.159775566606
+test,observable,2,Answer counts,64,31,1,1,31,-0.171258650826,,
+test,observable,3,Answer counts,64,31,2,1,30,-0.0820849257011,,
+transfer,checked,1,Error-count likelihood,48,30,3,5,10,-0.157176402555,-0.251705286071,-0.0544256733646
+transfer,checked,2,Error-count likelihood,48,28,4,7,9,-0.248374410344,,
+transfer,checked,3,Error-count likelihood,48,27,2,8,11,-0.206051601304,,
+transfer,observable,1,Answer counts,48,23,3,1,21,0.0192970955148,-0.184293538119,0.217623837901
+transfer,observable,2,Answer counts,48,23,2,1,22,-0.0519223095953,,
+transfer,observable,3,Answer counts,48,22,1,2,23,-0.0859427232733,,

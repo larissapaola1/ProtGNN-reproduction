@@ -1,0 +1,234 @@
+Atlas-Bridges | ProtGNN-Cue | GCN | seed 3
+0.1
+0.05
+start loading data====================
+start training model==================
+graphs 853, avg_nodes7.0000, avg_edge_index_11.1981
+The total num of dataset is 853
+Train Epoch:0  |Loss: 0.431 | Ld: 14.663 | Acc: 0.927
+Eval Epoch: 0 | Loss: 0.656 | Acc: 0.988
+saving....
+Train Epoch:1  |Loss: -1.114 | Ld: 9.169 | Acc: 0.953
+Eval Epoch: 1 | Loss: 0.659 | Acc: 0.988
+Train Epoch:2  |Loss: -2.615 | Ld: 5.530 | Acc: 0.953
+Eval Epoch: 2 | Loss: 0.660 | Acc: 0.988
+Train Epoch:3  |Loss: -4.570 | Ld: 3.860 | Acc: 0.953
+Eval Epoch: 3 | Loss: 0.681 | Acc: 0.988
+Train Epoch:4  |Loss: -7.148 | Ld: 3.142 | Acc: 0.953
+Eval Epoch: 4 | Loss: 0.684 | Acc: 0.988
+Train Epoch:5  |Loss: -10.490 | Ld: 2.794 | Acc: 0.953
+Eval Epoch: 5 | Loss: 0.685 | Acc: 0.988
+Train Epoch:6  |Loss: -14.903 | Ld: 2.628 | Acc: 0.953
+Eval Epoch: 6 | Loss: 0.689 | Acc: 0.988
+Train Epoch:7  |Loss: -19.878 | Ld: 2.572 | Acc: 0.953
+Eval Epoch: 7 | Loss: 0.688 | Acc: 0.988
+Train Epoch:8  |Loss: -25.967 | Ld: 2.586 | Acc: 0.953
+Eval Epoch: 8 | Loss: 0.691 | Acc: 0.988
+Train Epoch:9  |Loss: -32.917 | Ld: 2.630 | Acc: 0.953
+Eval Epoch: 9 | Loss: 0.691 | Acc: 0.988
+Train Epoch:10  |Loss: -40.782 | Ld: 2.701 | Acc: 0.953
+Eval Epoch: 10 | Loss: 0.691 | Acc: 0.988
+saving....
+Train Epoch:11  |Loss: -49.451 | Ld: 2.783 | Acc: 0.953
+Eval Epoch: 11 | Loss: 0.691 | Acc: 0.988
+Train Epoch:12  |Loss: -57.955 | Ld: 2.882 | Acc: 0.953
+Eval Epoch: 12 | Loss: 0.691 | Acc: 0.988
+Train Epoch:13  |Loss: -68.209 | Ld: 2.985 | Acc: 0.953
+Eval Epoch: 13 | Loss: 0.691 | Acc: 0.988
+Train Epoch:14  |Loss: -80.154 | Ld: 3.091 | Acc: 0.953
+Eval Epoch: 14 | Loss: 0.692 | Acc: 0.988
+Train Epoch:15  |Loss: -91.954 | Ld: 3.198 | Acc: 0.953
+Eval Epoch: 15 | Loss: 0.692 | Acc: 0.988
+Train Epoch:16  |Loss: -104.682 | Ld: 3.297 | Acc: 0.953
+Eval Epoch: 16 | Loss: 0.692 | Acc: 0.988
+Train Epoch:17  |Loss: -117.451 | Ld: 3.398 | Acc: 0.953
+Eval Epoch: 17 | Loss: 0.691 | Acc: 0.988
+Train Epoch:18  |Loss: -128.146 | Ld: 3.498 | Acc: 0.949
+Eval Epoch: 18 | Loss: 0.691 | Acc: 0.988
+Train Epoch:19  |Loss: -144.311 | Ld: 3.591 | Acc: 0.952
+Eval Epoch: 19 | Loss: 0.692 | Acc: 0.988
+Train Epoch:20  |Loss: -161.098 | Ld: 3.679 | Acc: 0.952
+Eval Epoch: 20 | Loss: 0.692 | Acc: 0.988
+saving....
+Train Epoch:21  |Loss: -176.976 | Ld: 3.761 | Acc: 0.952
+Eval Epoch: 21 | Loss: 0.692 | Acc: 0.988
+Train Epoch:22  |Loss: -195.849 | Ld: 3.840 | Acc: 0.946
+Eval Epoch: 22 | Loss: 0.692 | Acc: 0.953
+Train Epoch:23  |Loss: -211.563 | Ld: 3.917 | Acc: 0.933
+Eval Epoch: 23 | Loss: 0.692 | Acc: 0.988
+Train Epoch:24  |Loss: -231.317 | Ld: 3.994 | Acc: 0.943
+Eval Epoch: 24 | Loss: 0.692 | Acc: 0.988
+Train Epoch:25  |Loss: -248.762 | Ld: 4.071 | Acc: 0.938
+Eval Epoch: 25 | Loss: 0.692 | Acc: 0.988
+Train Epoch:26  |Loss: -270.150 | Ld: 4.145 | Acc: 0.933
+Eval Epoch: 26 | Loss: 0.692 | Acc: 0.988
+Train Epoch:27  |Loss: -292.358 | Ld: 4.214 | Acc: 0.912
+Eval Epoch: 27 | Loss: 0.692 | Acc: 0.988
+Train Epoch:28  |Loss: -313.095 | Ld: 4.277 | Acc: 0.922
+Eval Epoch: 28 | Loss: 0.693 | Acc: 0.953
+Train Epoch:29  |Loss: -335.204 | Ld: 4.334 | Acc: 0.915
+Eval Epoch: 29 | Loss: 0.692 | Acc: 0.988
+Train Epoch:30  |Loss: -353.691 | Ld: 4.393 | Acc: 0.930
+Eval Epoch: 30 | Loss: 0.692 | Acc: 0.988
+saving....
+Train Epoch:31  |Loss: -383.580 | Ld: 4.443 | Acc: 0.905
+Eval Epoch: 31 | Loss: 0.693 | Acc: 0.988
+Train Epoch:32  |Loss: -402.717 | Ld: 4.497 | Acc: 0.933
+Eval Epoch: 32 | Loss: 0.692 | Acc: 0.929
+Train Epoch:33  |Loss: -429.130 | Ld: 4.546 | Acc: 0.909
+Eval Epoch: 33 | Loss: 0.693 | Acc: 0.988
+Train Epoch:34  |Loss: -450.385 | Ld: 4.591 | Acc: 0.906
+Eval Epoch: 34 | Loss: 0.692 | Acc: 0.976
+Train Epoch:35  |Loss: -482.958 | Ld: 4.637 | Acc: 0.922
+Eval Epoch: 35 | Loss: 0.693 | Acc: 0.988
+Train Epoch:36  |Loss: -509.998 | Ld: 4.682 | Acc: 0.916
+Eval Epoch: 36 | Loss: 0.692 | Acc: 0.988
+Train Epoch:37  |Loss: -536.325 | Ld: 4.727 | Acc: 0.894
+Eval Epoch: 37 | Loss: 0.693 | Acc: 0.953
+Train Epoch:38  |Loss: -554.402 | Ld: 4.770 | Acc: 0.903
+Eval Epoch: 38 | Loss: 0.693 | Acc: 0.953
+Train Epoch:39  |Loss: -596.072 | Ld: 4.808 | Acc: 0.912
+Eval Epoch: 39 | Loss: 0.693 | Acc: 0.988
+Train Epoch:40  |Loss: -624.881 | Ld: 4.849 | Acc: 0.918
+Eval Epoch: 40 | Loss: 0.693 | Acc: 0.941
+saving....
+Train Epoch:41  |Loss: -652.612 | Ld: 4.887 | Acc: 0.918
+Eval Epoch: 41 | Loss: 0.693 | Acc: 0.988
+Train Epoch:42  |Loss: -683.543 | Ld: 4.926 | Acc: 0.913
+Eval Epoch: 42 | Loss: 0.693 | Acc: 0.988
+Train Epoch:43  |Loss: -704.307 | Ld: 4.963 | Acc: 0.906
+Eval Epoch: 43 | Loss: 0.693 | Acc: 0.941
+Train Epoch:44  |Loss: -746.803 | Ld: 4.997 | Acc: 0.899
+Eval Epoch: 44 | Loss: 0.693 | Acc: 0.988
+Train Epoch:45  |Loss: -772.665 | Ld: 5.033 | Acc: 0.903
+Eval Epoch: 45 | Loss: 0.693 | Acc: 0.988
+Train Epoch:46  |Loss: -810.790 | Ld: 5.067 | Acc: 0.915
+Eval Epoch: 46 | Loss: 0.693 | Acc: 0.988
+Train Epoch:47  |Loss: -830.591 | Ld: 5.097 | Acc: 0.903
+Eval Epoch: 47 | Loss: 0.693 | Acc: 0.988
+Train Epoch:48  |Loss: -870.668 | Ld: 5.127 | Acc: 0.913
+Eval Epoch: 48 | Loss: 0.693 | Acc: 0.988
+Train Epoch:49  |Loss: -914.953 | Ld: 5.153 | Acc: 0.918
+Eval Epoch: 49 | Loss: 0.693 | Acc: 0.988
+Train Epoch:50  |Loss: -940.989 | Ld: 5.185 | Acc: 0.906
+Eval Epoch: 50 | Loss: 0.693 | Acc: 0.988
+saving....
+Train Epoch:51  |Loss: -968.798 | Ld: 5.211 | Acc: 0.922
+Eval Epoch: 51 | Loss: 0.693 | Acc: 0.988
+Train Epoch:52  |Loss: -1005.857 | Ld: 5.235 | Acc: 0.921
+Eval Epoch: 52 | Loss: 0.693 | Acc: 0.988
+Train Epoch:53  |Loss: -1055.197 | Ld: 5.261 | Acc: 0.916
+Eval Epoch: 53 | Loss: 0.693 | Acc: 0.988
+Train Epoch:54  |Loss: -1080.725 | Ld: 5.285 | Acc: 0.922
+Eval Epoch: 54 | Loss: 0.693 | Acc: 0.929
+Train Epoch:55  |Loss: -1127.425 | Ld: 5.307 | Acc: 0.919
+Eval Epoch: 55 | Loss: 0.693 | Acc: 0.988
+Train Epoch:56  |Loss: -1162.939 | Ld: 5.327 | Acc: 0.915
+Eval Epoch: 56 | Loss: 0.693 | Acc: 0.976
+Train Epoch:57  |Loss: -1215.543 | Ld: 5.349 | Acc: 0.927
+Eval Epoch: 57 | Loss: 0.693 | Acc: 0.976
+Train Epoch:58  |Loss: -1238.083 | Ld: 5.369 | Acc: 0.911
+Eval Epoch: 58 | Loss: 0.693 | Acc: 0.988
+Train Epoch:59  |Loss: -1284.468 | Ld: 5.391 | Acc: 0.909
+Eval Epoch: 59 | Loss: 0.693 | Acc: 0.988
+Train Epoch:60  |Loss: -1326.804 | Ld: 5.411 | Acc: 0.921
+Eval Epoch: 60 | Loss: 0.693 | Acc: 0.929
+saving....
+Train Epoch:61  |Loss: -1363.060 | Ld: 5.431 | Acc: 0.927
+Eval Epoch: 61 | Loss: 0.693 | Acc: 0.965
+Train Epoch:62  |Loss: -1414.825 | Ld: 5.447 | Acc: 0.919
+Eval Epoch: 62 | Loss: 0.693 | Acc: 0.988
+Train Epoch:63  |Loss: -1453.796 | Ld: 5.468 | Acc: 0.916
+Eval Epoch: 63 | Loss: 0.693 | Acc: 0.965
+Train Epoch:64  |Loss: -1475.380 | Ld: 5.485 | Acc: 0.909
+Eval Epoch: 64 | Loss: 0.693 | Acc: 0.953
+Train Epoch:65  |Loss: -1527.396 | Ld: 5.499 | Acc: 0.918
+Eval Epoch: 65 | Loss: 0.693 | Acc: 0.788
+Train Epoch:66  |Loss: -1574.982 | Ld: 5.515 | Acc: 0.909
+Eval Epoch: 66 | Loss: 0.693 | Acc: 0.988
+Train Epoch:67  |Loss: -1598.706 | Ld: 5.531 | Acc: 0.909
+Eval Epoch: 67 | Loss: 0.693 | Acc: 0.988
+Train Epoch:68  |Loss: -1645.910 | Ld: 5.545 | Acc: 0.925
+Eval Epoch: 68 | Loss: 0.693 | Acc: 0.988
+Train Epoch:69  |Loss: -1687.078 | Ld: 5.562 | Acc: 0.909
+Eval Epoch: 69 | Loss: 0.693 | Acc: 0.918
+Train Epoch:70  |Loss: -1705.516 | Ld: 5.582 | Acc: 0.886
+Eval Epoch: 70 | Loss: 0.693 | Acc: 0.988
+saving....
+Train Epoch:71  |Loss: -1778.549 | Ld: 5.594 | Acc: 0.925
+Eval Epoch: 71 | Loss: 0.693 | Acc: 0.941
+Train Epoch:72  |Loss: -1823.733 | Ld: 5.607 | Acc: 0.900
+Eval Epoch: 72 | Loss: 0.693 | Acc: 0.941
+Train Epoch:73  |Loss: -1882.722 | Ld: 5.616 | Acc: 0.908
+Eval Epoch: 73 | Loss: 0.693 | Acc: 0.988
+Train Epoch:74  |Loss: -1905.013 | Ld: 5.631 | Acc: 0.916
+Eval Epoch: 74 | Loss: 0.693 | Acc: 0.988
+Train Epoch:75  |Loss: -1940.853 | Ld: 5.642 | Acc: 0.900
+Eval Epoch: 75 | Loss: 0.693 | Acc: 0.953
+Train Epoch:76  |Loss: -1995.756 | Ld: 5.654 | Acc: 0.912
+Eval Epoch: 76 | Loss: 0.693 | Acc: 0.941
+Train Epoch:77  |Loss: -2050.696 | Ld: 5.667 | Acc: 0.909
+Eval Epoch: 77 | Loss: 0.693 | Acc: 0.953
+Train Epoch:78  |Loss: -2069.305 | Ld: 5.680 | Acc: 0.915
+Eval Epoch: 78 | Loss: 0.693 | Acc: 0.988
+Train Epoch:79  |Loss: -2154.605 | Ld: 5.689 | Acc: 0.911
+Eval Epoch: 79 | Loss: 0.693 | Acc: 0.988
+Train Epoch:80  |Loss: -2177.589 | Ld: 5.704 | Acc: 0.919
+Eval Epoch: 80 | Loss: 0.693 | Acc: 0.976
+saving....
+Train Epoch:81  |Loss: -2196.158 | Ld: 5.718 | Acc: 0.891
+Eval Epoch: 81 | Loss: 0.693 | Acc: 0.988
+Train Epoch:82  |Loss: -2243.476 | Ld: 5.725 | Acc: 0.893
+Eval Epoch: 82 | Loss: 0.693 | Acc: 0.988
+Train Epoch:83  |Loss: -2332.989 | Ld: 5.735 | Acc: 0.916
+Eval Epoch: 83 | Loss: 0.693 | Acc: 0.953
+Train Epoch:84  |Loss: -2391.649 | Ld: 5.743 | Acc: 0.912
+Eval Epoch: 84 | Loss: 0.693 | Acc: 0.976
+Train Epoch:85  |Loss: -2449.111 | Ld: 5.754 | Acc: 0.916
+Eval Epoch: 85 | Loss: 0.693 | Acc: 0.965
+Train Epoch:86  |Loss: -2487.369 | Ld: 5.767 | Acc: 0.905
+Eval Epoch: 86 | Loss: 0.693 | Acc: 0.953
+Train Epoch:87  |Loss: -2520.171 | Ld: 5.779 | Acc: 0.925
+Eval Epoch: 87 | Loss: 0.693 | Acc: 0.976
+Train Epoch:88  |Loss: -2590.323 | Ld: 5.786 | Acc: 0.903
+Eval Epoch: 88 | Loss: 0.693 | Acc: 0.988
+Train Epoch:89  |Loss: -2598.145 | Ld: 5.799 | Acc: 0.911
+Eval Epoch: 89 | Loss: 0.693 | Acc: 0.988
+Train Epoch:90  |Loss: -2689.001 | Ld: 5.808 | Acc: 0.909
+Eval Epoch: 90 | Loss: 0.693 | Acc: 0.988
+saving....
+Train Epoch:91  |Loss: -2745.520 | Ld: 5.815 | Acc: 0.916
+Eval Epoch: 91 | Loss: 0.693 | Acc: 0.976
+Train Epoch:92  |Loss: -2784.831 | Ld: 5.825 | Acc: 0.903
+Eval Epoch: 92 | Loss: 0.693 | Acc: 0.988
+Train Epoch:93  |Loss: -2802.891 | Ld: 5.836 | Acc: 0.896
+Eval Epoch: 93 | Loss: 0.693 | Acc: 0.988
+Train Epoch:94  |Loss: -2891.689 | Ld: 5.841 | Acc: 0.899
+Eval Epoch: 94 | Loss: 0.693 | Acc: 0.953
+Train Epoch:95  |Loss: -2924.671 | Ld: 5.850 | Acc: 0.903
+Eval Epoch: 95 | Loss: 0.693 | Acc: 0.929
+Train Epoch:96  |Loss: -2993.201 | Ld: 5.859 | Acc: 0.899
+Eval Epoch: 96 | Loss: 0.693 | Acc: 0.988
+Train Epoch:97  |Loss: -3044.716 | Ld: 5.867 | Acc: 0.916
+Eval Epoch: 97 | Loss: 0.693 | Acc: 0.988
+Train Epoch:98  |Loss: -3068.964 | Ld: 5.875 | Acc: 0.897
+Eval Epoch: 98 | Loss: 0.693 | Acc: 0.894
+Train Epoch:99  |Loss: -3154.231 | Ld: 5.886 | Acc: 0.919
+Eval Epoch: 99 | Loss: 0.693 | Acc: 0.988
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Projection of prototype completed
+Train Epoch:100  |Loss: -1777.355 | Ld: 19.728 | Acc: 0.953
+Eval Epoch: 100 | Loss: 0.693 | Acc: 0.988
+saving....
+Train Epoch:101  |Loss: -1909.794 | Ld: 19.720 | Acc: 0.952
+Eval Epoch: 101 | Loss: 0.692 | Acc: 0.988
+The best validation accuracy is 0.9882352941176471.
+Test: | Loss: 0.657 | Acc: 0.965

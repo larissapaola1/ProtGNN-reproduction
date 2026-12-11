@@ -1,0 +1,11 @@
+{
+  "oracle_checked_presentations": 7200,
+  "oracle_checked_source_edges": 5372,
+  "public_feature_dimension": 4,
+  "checked_feature_dimension": 5,
+  "nodes": 40,
+  "undirected_links": 49,
+  "validated_cutoffs": 15,
+  "shuffle_template_masks": 2560,
+  "cuda_device": "NVIDIA GeForce RTX 5090 Laptop GPU"
+}

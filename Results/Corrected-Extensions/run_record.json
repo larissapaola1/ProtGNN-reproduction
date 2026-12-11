@@ -1,0 +1,58 @@
+{
+  "branch": "new-datasets",
+  "protocol_base": "398bf7eca53da2c9be3a5d7371e493b01d1faea8",
+  "historical_extensions": "ba37b7e82abc6093b22bd48b0da7fcaca4b435f2",
+  "cpu": "Intel Core Ultra 9 386H",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "python": "3.13.18",
+  "packages": {
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "torch-geometric": "2.8.1",
+    "scikit-image": "0.26.0",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9",
+    "scikit-learn": "1.7.1",
+    "networkx": "3.7"
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "wall_times": [
+    {
+      "study": "Atlas repeat (12 fits and training exemplar retrieval)",
+      "seconds": 254.27144569996744,
+      "device": "CPU, one thread"
+    },
+    {
+      "study": "Bridge reasoning (6 replays and 6 marked-edge fits)",
+      "seconds": 74.92563060001703,
+      "device": "CPU, one thread"
+    },
+    {
+      "study": "CIFAR primary (profile, 6 fits, retrieval and pixel checks)",
+      "seconds": 155.16127650003182,
+      "device": "RTX 5090 Laptop, two host threads"
+    },
+    {
+      "study": "Monitor (12 fits, evaluation, shuffles and CUDA replay)",
+      "seconds": 123.7679124000133,
+      "device": "CPU, one thread; CUDA replay"
+    },
+    {
+      "study": "CIFAR independent repeat (6 fits and verification)",
+      "seconds": 151.20006409997586,
+      "device": "RTX 5090 Laptop, two host threads"
+    }
+  ],
+  "timing_scope": "Elapsed wall seconds per successful command. Some independent jobs ran concurrently. The notebook reads the published outputs.",
+  "protocol_test_count": 3,
+  "notebook_code_cells": 24,
+  "notebook_fresh_kernel_seconds": 28.9549663,
+  "tests_passed": 5,
+  "primary_image_device": "CUDA",
+  "independent_image_repeat": true
+}

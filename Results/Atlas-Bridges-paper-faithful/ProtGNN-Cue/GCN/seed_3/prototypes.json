@@ -1,0 +1,164 @@
+[
+  {
+    "prototype": 0,
+    "class": 0,
+    "atlas_id": 673,
+    "nodes": [
+      0,
+      5
+    ],
+    "similarity": 0.024234985932707787,
+    "cue": -1,
+    "source_bridges": []
+  },
+  {
+    "prototype": 1,
+    "class": 0,
+    "atlas_id": 698,
+    "nodes": [
+      0,
+      1,
+      5,
+      6
+    ],
+    "similarity": 0.1502104252576828,
+    "cue": -1,
+    "source_bridges": []
+  },
+  {
+    "prototype": 2,
+    "class": 0,
+    "atlas_id": 724,
+    "nodes": [
+      0,
+      1,
+      5
+    ],
+    "similarity": 0.021004799753427505,
+    "cue": -1,
+    "source_bridges": []
+  },
+  {
+    "prototype": 3,
+    "class": 0,
+    "atlas_id": 724,
+    "nodes": [
+      0,
+      1,
+      5
+    ],
+    "similarity": 0.021237457171082497,
+    "cue": -1,
+    "source_bridges": []
+  },
+  {
+    "prototype": 4,
+    "class": 0,
+    "atlas_id": 710,
+    "nodes": [
+      0,
+      1,
+      4
+    ],
+    "similarity": 0.02510860189795494,
+    "cue": -1,
+    "source_bridges": []
+  },
+  {
+    "prototype": 5,
+    "class": 1,
+    "atlas_id": 1109,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "similarity": 0.02223038859665394,
+    "cue": 1,
+    "source_bridges": [
+      [
+        0,
+        6
+      ]
+    ]
+  },
+  {
+    "prototype": 6,
+    "class": 1,
+    "atlas_id": 1109,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "similarity": 0.020435838028788567,
+    "cue": 1,
+    "source_bridges": [
+      [
+        0,
+        6
+      ]
+    ]
+  },
+  {
+    "prototype": 7,
+    "class": 1,
+    "atlas_id": 1109,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "similarity": 0.023514090105891228,
+    "cue": 1,
+    "source_bridges": [
+      [
+        0,
+        6
+      ]
+    ]
+  },
+  {
+    "prototype": 8,
+    "class": 1,
+    "atlas_id": 888,
+    "nodes": [
+      1,
+      2,
+      3
+    ],
+    "similarity": 0.10049667954444885,
+    "cue": 1,
+    "source_bridges": [
+      [
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "prototype": 9,
+    "class": 1,
+    "atlas_id": 891,
+    "nodes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "similarity": 0.02246125042438507,
+    "cue": 1,
+    "source_bridges": [
+      [
+        0,
+        6
+      ]
+    ]
+  }
+]

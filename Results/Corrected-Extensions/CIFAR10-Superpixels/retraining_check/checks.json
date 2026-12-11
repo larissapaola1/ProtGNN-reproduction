@@ -1,0 +1,8 @@
+{
+  "same_manifest": true,
+  "same_graph_arrays": true,
+  "same_initial_encoder_by_seed": true,
+  "same_ordered_batches": true,
+  "reference_fits": 6,
+  "repeated_fits": 6
+}

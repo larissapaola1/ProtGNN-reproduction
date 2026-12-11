@@ -1,0 +1,5 @@
+split,used_graphs,templates,episodes,responses,available_graphs,distinct_questions
+test,67,44,76,1520,67,261
+train,199,80,160,3200,201,571
+transfer,136,36,60,1200,150,273
+validation,66,32,64,1280,67,217

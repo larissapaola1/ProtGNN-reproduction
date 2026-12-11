@@ -1,0 +1,6 @@
+{
+  "seconds": 6.156271400002879,
+  "mcts_seconds": 2.8955036999977892,
+  "runs": 4,
+  "selection": "lowest official test index per ProtGNN correctness outcome, seed 1"
+}

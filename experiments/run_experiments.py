@@ -128,12 +128,17 @@ def main():
         raise FileNotFoundError("Supply the authors' processed Graph-SST2 data.pt with --data-dir")
     fingerprint = code_hash()
     aliases_file = Path(__file__).with_name("source_fingerprint_aliases.json")
-    compatible_fingerprints = ()
+    aliases = {}
     if aliases_file.is_file():
-        compatible_fingerprints = json.loads(aliases_file.read_text(encoding="utf-8")).get(fingerprint, ())
+        aliases = json.loads(aliases_file.read_text(encoding="utf-8"))
+    # The optional development loaders leave the benchmark training path unchanged.
+    predecessor = aliases.get("same_benchmark_protocol", {}).get(fingerprint)
+    compatible_fingerprints = aliases.get(predecessor or fingerprint, ())
     for variant in args.variants:
         # Earlier GAT ProtGNN+ checkpoints used a different tensor shape.
-        legacy_fingerprints = () if variant == "ProtGNN+" and args.model == "GAT" else compatible_fingerprints
+        legacy_fingerprints = [predecessor] if predecessor else []
+        if variant != "ProtGNN+" or args.model != "GAT":
+            legacy_fingerprints.extend(compatible_fingerprints)
         configure_variant(variant)
         folder = args.results_dir.resolve() / args.dataset / variant / args.model
         folder.mkdir(parents=True, exist_ok=True)

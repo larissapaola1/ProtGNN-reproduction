@@ -1,0 +1,169 @@
+task,model,seed,size,subset,pairs,parents,member_topologies,correct,directional,ties,both_correct,expected_direction,delta,both_correct_lo,both_correct_hi,expected_direction_lo,expected_direction_hi,delta_lo,delta_hi
+frozen cycles,GCN,1,seven,all,1,1,2,0,1,0,0,1,0.017130494118,,,,,,
+frozen cycles,GCN,1,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,GCN,1,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,GCN,1,larger,all,511,19,247,71,387,4,0.138943248532,0.757338551859,0.058920745018,0.0861336604128,0.215576502732,0.590545835992,0.88975446001,-0.00757226461911,0.109640965093
+frozen cycles,GCN,1,larger,both outside train,511,19,247,71,387,4,0.138943248532,0.757338551859,0.058920745018,0.0861336604128,0.215576502732,0.590545835992,0.88975446001,-0.00757226461911,0.109640965093
+frozen cycles,GCN,1,larger,strictly unseen trio,511,19,247,71,387,4,0.138943248532,0.757338551859,0.058920745018,0.0861336604128,0.215576502732,0.590545835992,0.88975446001,-0.00757226461911,0.109640965093
+frozen cycles,GCN,2,seven,all,1,1,2,1,1,0,1,1,0.120197355748,,,,,,
+frozen cycles,GCN,2,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,GCN,2,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,GCN,2,larger,all,511,19,247,2,338,11,0.00391389432485,0.6614481409,0.000325169348591,0,0.0153080847724,0.496406511041,0.793469823827,-0.0179017892224,0.0173909742352
+frozen cycles,GCN,2,larger,both outside train,511,19,247,2,338,11,0.00391389432485,0.6614481409,0.000325169348591,0,0.0153080847724,0.496406511041,0.793469823827,-0.0179017892224,0.0173909742352
+frozen cycles,GCN,2,larger,strictly unseen trio,511,19,247,2,338,11,0.00391389432485,0.6614481409,0.000325169348591,0,0.0153080847724,0.496406511041,0.793469823827,-0.0179017892224,0.0173909742352
+frozen cycles,GCN,3,seven,all,1,1,2,0,0,0,0,0,-0.00029851682484,,,,,,
+frozen cycles,GCN,3,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,GCN,3,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,GCN,3,larger,all,511,19,247,0,349,0,0,0.682974559687,0.0744019771821,0,0,0.532648872706,0.804350919471,0.0253662679479,0.113121514332
+frozen cycles,GCN,3,larger,both outside train,511,19,247,0,349,0,0,0.682974559687,0.0744019771821,0,0,0.532648872706,0.804350919471,0.0253662679479,0.113121514332
+frozen cycles,GCN,3,larger,strictly unseen trio,511,19,247,0,349,0,0,0.682974559687,0.0744019771821,0,0,0.532648872706,0.804350919471,0.0253662679479,0.113121514332
+frozen cycles,Leaf rule,1,seven,all,1,1,2,0,0,1,0,0,0,,,,,,
+frozen cycles,Leaf rule,1,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Leaf rule,1,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Leaf rule,1,larger,all,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Leaf rule,1,larger,both outside train,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Leaf rule,1,larger,strictly unseen trio,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Leaf rule,2,seven,all,1,1,2,0,0,1,0,0,0,,,,,,
+frozen cycles,Leaf rule,2,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Leaf rule,2,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Leaf rule,2,larger,all,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Leaf rule,2,larger,both outside train,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Leaf rule,2,larger,strictly unseen trio,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Leaf rule,3,seven,all,1,1,2,0,0,1,0,0,0,,,,,,
+frozen cycles,Leaf rule,3,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Leaf rule,3,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Leaf rule,3,larger,all,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Leaf rule,3,larger,both outside train,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Leaf rule,3,larger,strictly unseen trio,511,19,247,0,0,511,0,0,0,0,0,0,0,0,0
+frozen cycles,Oracle,1,seven,all,1,1,2,1,1,0,1,1,1,,,,,,
+frozen cycles,Oracle,1,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Oracle,1,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Oracle,1,larger,all,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,Oracle,1,larger,both outside train,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,Oracle,1,larger,strictly unseen trio,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,Oracle,2,seven,all,1,1,2,1,1,0,1,1,1,,,,,,
+frozen cycles,Oracle,2,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Oracle,2,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Oracle,2,larger,all,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,Oracle,2,larger,both outside train,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,Oracle,2,larger,strictly unseen trio,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,Oracle,3,seven,all,1,1,2,1,1,0,1,1,1,,,,,,
+frozen cycles,Oracle,3,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Oracle,3,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,Oracle,3,larger,all,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,Oracle,3,larger,both outside train,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,Oracle,3,larger,strictly unseen trio,511,19,247,511,511,0,1,1,1,1,1,1,1,1,1
+frozen cycles,ProtGNN,1,seven,all,1,1,2,0,0,0,0,0,-0.004609882832,,,,,,
+frozen cycles,ProtGNN,1,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,ProtGNN,1,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,ProtGNN,1,larger,all,511,19,247,0,115,71,0,0.225048923679,-0.000162227512984,0,0,0.103989095866,0.376682614773,-0.000313408990805,-7.98999984968e-06
+frozen cycles,ProtGNN,1,larger,both outside train,511,19,247,0,115,71,0,0.225048923679,-0.000162227512984,0,0,0.103989095866,0.376682614773,-0.000313408990805,-7.98999984968e-06
+frozen cycles,ProtGNN,1,larger,strictly unseen trio,511,19,247,0,115,71,0,0.225048923679,-0.000162227512984,0,0,0.103989095866,0.376682614773,-0.000313408990805,-7.98999984968e-06
+frozen cycles,ProtGNN,2,seven,all,1,1,2,0,0,0,0,0,-0.124986886978,,,,,,
+frozen cycles,ProtGNN,2,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,ProtGNN,2,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,ProtGNN,2,larger,all,511,19,247,0,125,33,0,0.244618395303,-0.00170107177083,0,0,0.113123025995,0.41118844106,-0.00552510229057,0.000493518955003
+frozen cycles,ProtGNN,2,larger,both outside train,511,19,247,0,125,33,0,0.244618395303,-0.00170107177083,0,0,0.113123025995,0.41118844106,-0.00552510229057,0.000493518955003
+frozen cycles,ProtGNN,2,larger,strictly unseen trio,511,19,247,0,125,33,0,0.244618395303,-0.00170107177083,0,0,0.113123025995,0.41118844106,-0.00552510229057,0.000493518955003
+frozen cycles,ProtGNN,3,seven,all,1,1,2,0,0,0,0,0,-0.003245353698,,,,,,
+frozen cycles,ProtGNN,3,seven,both outside train,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,ProtGNN,3,seven,strictly unseen trio,0,0,0,0,0,0,,,,,,,,,
+frozen cycles,ProtGNN,3,larger,all,511,19,247,0,115,71,0,0.225048923679,-8.24717160313e-05,0,0,0.103989095866,0.376682614773,-0.000167718970494,6.39090646294e-06
+frozen cycles,ProtGNN,3,larger,both outside train,511,19,247,0,115,71,0,0.225048923679,-8.24717160313e-05,0,0,0.103989095866,0.376682614773,-0.000167718970494,6.39090646294e-06
+frozen cycles,ProtGNN,3,larger,strictly unseen trio,511,19,247,0,115,71,0,0.225048923679,-8.24717160313e-05,0,0,0.103989095866,0.376682614773,-0.000167718970494,6.39090646294e-06
+query cycles,GCN,1,seven,all,1,1,2,0,1,0,0,1,0.055365636945,,,,,,
+query cycles,GCN,1,larger,all,150,5,73,43,88,0,0.286666666667,0.586666666667,0.0192898707589,0.027397260274,0.420634920635,0.109589041096,0.747663551402,-0.18260829416,0.0887461573021
+query cycles,GCN,2,seven,all,1,1,2,0,1,0,0,1,0.081984996796,,,,,,
+query cycles,GCN,2,larger,all,91,5,54,17,47,0,0.186813186813,0.516483516484,0.0254203570741,0.0467101729509,0.308641975309,0.242950370609,0.774193548387,-0.0773528037554,0.120438520318
+query cycles,GCN,3,seven,all,1,1,2,1,1,0,1,1,0.371288523078,,,,,,
+query cycles,GCN,3,larger,all,98,5,55,33,92,0,0.336734693878,0.938775510204,0.134672697253,0.21,0.526315789474,0.928571428571,0.957214285714,0.106408526897,0.194597844473
+query cycles,Leaf rule,1,seven,all,1,1,2,0,0,1,0,0,0,,,,,,
+query cycles,Leaf rule,1,larger,all,150,5,73,0,0,150,0,0,0,0,0,0,0,0,0
+query cycles,Leaf rule,2,seven,all,1,1,2,0,0,1,0,0,0,,,,,,
+query cycles,Leaf rule,2,larger,all,91,5,54,0,0,91,0,0,0,0,0,0,0,0,0
+query cycles,Leaf rule,3,seven,all,1,1,2,0,0,1,0,0,0,,,,,,
+query cycles,Leaf rule,3,larger,all,98,5,55,0,0,98,0,0,0,0,0,0,0,0,0
+query cycles,Oracle,1,seven,all,1,1,2,1,1,0,1,1,1,,,,,,
+query cycles,Oracle,1,larger,all,150,5,73,150,150,0,1,1,1,1,1,1,1,1,1
+query cycles,Oracle,2,seven,all,1,1,2,1,1,0,1,1,1,,,,,,
+query cycles,Oracle,2,larger,all,91,5,54,91,91,0,1,1,1,1,1,1,1,1,1
+query cycles,Oracle,3,seven,all,1,1,2,1,1,0,1,1,1,,,,,,
+query cycles,Oracle,3,larger,all,98,5,55,98,98,0,1,1,1,1,1,1,1,1,1
+query cycles,ProtGNN,1,seven,all,1,1,2,1,1,0,1,1,0.28675737977,,,,,,
+query cycles,ProtGNN,1,larger,all,150,5,73,5,117,0,0.0333333333333,0.78,0.0457186235983,0,0.164880952381,0.534246575342,0.890909090909,0.0312417932634,0.0538219721877
+query cycles,ProtGNN,2,seven,all,1,1,2,1,1,0,1,1,0.531435735524,,,,,,
+query cycles,ProtGNN,2,larger,all,91,5,54,3,88,0,0.032967032967,0.967032967033,0.0659789901513,0,0.176470588235,0.935483870968,1,0.0464971891539,0.133975336365
+query cycles,ProtGNN,3,seven,all,1,1,2,0,1,0,0,1,0.33842690289,,,,,,
+query cycles,ProtGNN,3,larger,all,98,5,55,6,76,0,0.0612244897959,0.775510204082,0.0552374735779,0,0.3,0.738095238095,0.846153846154,0.0305543669633,0.135573115448
+query swaps,GCN,1,seven,all,92,53,54,51,88,0,0.554347826087,0.95652173913,0.575027898409,0.403846153846,0.724189244663,0.911385372714,0.989690721649,0.458791473251,0.704394889847
+query swaps,GCN,1,seven,degree matched,7,6,6,0,6,0,0,0.857142857143,0.0390357545444,0,0,0.5,1,0.0100287690754,0.0623809610097
+query swaps,GCN,1,seven,degree unmatched,85,53,53,51,82,0,0.6,0.964705882353,0.619168427904,0.442302631579,0.769230769231,0.922218614719,1,0.505616123823,0.737905918206
+query swaps,GCN,1,larger,all,46,5,46,3,23,0,0.0652173913043,0.5,-0.00347239103007,0,0.134681372549,0.36170212766,0.647058823529,-0.032940402627,0.0235399529338
+query swaps,GCN,1,larger,degree matched,41,5,41,3,19,0,0.0731707317073,0.463414634146,-0.00757087367339,0,0.149017113784,0.333333333333,0.608695652174,-0.0398838092119,0.0217362073964
+query swaps,GCN,1,larger,degree unmatched,5,5,5,0,4,0,0,0.8,0.0301351666452,0,0,0.4,1,0.0046800017358,0.0548352837562
+query swaps,GCN,2,seven,all,101,59,60,76,99,0,0.752475247525,0.980198019802,0.68068679477,0.611650485437,0.888914373089,0.950482673267,1,0.588870452684,0.782263553075
+query swaps,GCN,2,seven,degree matched,10,10,10,5,9,0,0.5,0.9,0.206612547487,0.2,0.8,0.7,1,0.116878789291,0.296803143267
+query swaps,GCN,2,seven,degree unmatched,91,59,59,71,90,0,0.78021978022,0.989010989011,0.7327828659,0.640438202247,0.913580246914,0.96511627907,1,0.644153360564,0.827662679461
+query swaps,GCN,2,larger,all,33,5,33,19,31,0,0.575757575758,0.939393939394,0.218273751776,0.346153846154,0.805555555556,0.891891891892,1,0.178954870515,0.268439220971
+query swaps,GCN,2,larger,degree matched,28,5,28,14,26,0,0.5,0.928571428571,0.182945237229,0.190476190476,0.774193548387,0.875,1,0.13126382375,0.232646408801
+query swaps,GCN,2,larger,degree unmatched,5,5,5,5,5,0,1,1,0.416113433242,1,1,1,1,0.336400347948,0.508406367898
+query swaps,GCN,3,seven,all,99,58,59,88,99,0,0.888888888889,1,0.833806703301,0.814432989691,0.95099229012,1,1,0.786615221592,0.879887498306
+query swaps,GCN,3,seven,degree matched,11,10,10,8,11,0,0.727272727273,1,0.515946253134,0.4,1,1,1,0.452181528411,0.590213619297
+query swaps,GCN,3,seven,degree unmatched,88,58,58,80,88,0,0.909090909091,1,0.873539259572,0.837209302326,0.965909090909,1,1,0.826598645878,0.915383726038
+query swaps,GCN,3,larger,all,33,5,33,31,33,0,0.939393939394,1,0.439392555844,0.885714285714,1,1,1,0.406742199205,0.484134563693
+query swaps,GCN,3,larger,degree matched,28,5,28,26,28,0,0.928571428571,1,0.416964010203,0.866666666667,1,1,1,0.385855205706,0.458442416197
+query swaps,GCN,3,larger,degree unmatched,5,5,5,5,5,0,1,1,0.564992411434,1,1,1,1,0.485228544473,0.669773314893
+query swaps,Leaf rule,1,seven,all,92,53,54,79,79,13,0.858695652174,0.858695652174,0.858695652174,0.79045112782,0.925925925926,0.79045112782,0.925925925926,0.79045112782,0.925925925926
+query swaps,Leaf rule,1,seven,degree matched,7,6,6,0,0,7,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,1,seven,degree unmatched,85,53,53,79,79,6,0.929411764706,0.929411764706,0.929411764706,0.875,0.976197478992,0.875,0.976197478992,0.875,0.976197478992
+query swaps,Leaf rule,1,larger,all,46,5,46,0,0,46,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,1,larger,degree matched,41,5,41,0,0,41,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,1,larger,degree unmatched,5,5,5,0,0,5,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,2,seven,all,101,59,60,87,87,14,0.861386138614,0.861386138614,0.861386138614,0.801756756757,0.920805985093,0.801756756757,0.920805985093,0.801756756757,0.920805985093
+query swaps,Leaf rule,2,seven,degree matched,10,10,10,0,0,10,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,2,seven,degree unmatched,91,59,59,87,87,4,0.956043956044,0.956043956044,0.956043956044,0.915089321558,0.989361702128,0.915089321558,0.989361702128,0.915089321558,0.989361702128
+query swaps,Leaf rule,2,larger,all,33,5,33,0,0,33,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,2,larger,degree matched,28,5,28,0,0,28,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,2,larger,degree unmatched,5,5,5,0,0,5,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,3,seven,all,99,58,59,78,78,21,0.787878787879,0.787878787879,0.787878787879,0.71568627451,0.863636363636,0.71568627451,0.863636363636,0.71568627451,0.863636363636
+query swaps,Leaf rule,3,seven,degree matched,11,10,10,0,0,11,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,3,seven,degree unmatched,88,58,58,78,78,10,0.886363636364,0.886363636364,0.886363636364,0.823514093137,0.948734177215,0.823514093137,0.948734177215,0.823514093137,0.948734177215
+query swaps,Leaf rule,3,larger,all,33,5,33,0,0,33,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,3,larger,degree matched,28,5,28,0,0,28,0,0,0,0,0,0,0,0,0
+query swaps,Leaf rule,3,larger,degree unmatched,5,5,5,0,0,5,0,0,0,0,0,0,0,0,0
+query swaps,Oracle,1,seven,all,92,53,54,92,92,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,1,seven,degree matched,7,6,6,7,7,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,1,seven,degree unmatched,85,53,53,85,85,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,1,larger,all,46,5,46,46,46,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,1,larger,degree matched,41,5,41,41,41,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,1,larger,degree unmatched,5,5,5,5,5,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,2,seven,all,101,59,60,101,101,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,2,seven,degree matched,10,10,10,10,10,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,2,seven,degree unmatched,91,59,59,91,91,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,2,larger,all,33,5,33,33,33,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,2,larger,degree matched,28,5,28,28,28,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,2,larger,degree unmatched,5,5,5,5,5,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,3,seven,all,99,58,59,99,99,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,3,seven,degree matched,11,10,10,11,11,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,3,seven,degree unmatched,88,58,58,88,88,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,3,larger,all,33,5,33,33,33,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,3,larger,degree matched,28,5,28,28,28,0,1,1,1,1,1,1,1,1,1
+query swaps,Oracle,3,larger,degree unmatched,5,5,5,5,5,0,1,1,1,1,1,1,1,1,1
+query swaps,ProtGNN,1,seven,all,92,53,54,86,92,0,0.934782608696,1,0.92504514405,0.828571428571,1,1,1,0.866157708614,0.967800390048
+query swaps,ProtGNN,1,seven,degree matched,7,6,6,7,7,0,1,1,0.845870079107,1,1,1,1,0.793438418442,0.886310071891
+query swaps,ProtGNN,1,seven,degree unmatched,85,53,53,79,85,0,0.929411764706,1,0.931565443516,0.818181818182,1,1,1,0.868655830144,0.97851187236
+query swaps,ProtGNN,1,larger,all,46,5,46,20,38,0,0.434782608696,0.826086956522,0.359846908595,0.404255319149,0.466666666667,0.607843137255,1,0.267405112296,0.442300092584
+query swaps,ProtGNN,1,larger,degree matched,41,5,41,15,33,0,0.365853658537,0.80487804878,0.297564866448,0.333333333333,0.4,0.565217391304,1,0.194422796924,0.389996084709
+query swaps,ProtGNN,1,larger,degree unmatched,5,5,5,5,5,0,1,1,0.870559654199,1,1,1,1,0.832683731243,0.906281073578
+query swaps,ProtGNN,2,seven,all,101,59,60,89,101,0,0.881188118812,1,0.870515851704,0.777777777778,0.978494623656,1,1,0.800262708734,0.938023589701
+query swaps,ProtGNN,2,seven,degree matched,10,10,10,9,10,0,0.9,1,0.804376966271,0.7,1,1,1,0.636730556038,0.92364672895
+query swaps,ProtGNN,2,seven,degree unmatched,91,59,59,80,91,0,0.879120879121,1,0.877783861093,0.771739130435,0.976744186047,1,1,0.804303398206,0.948702161462
+query swaps,ProtGNN,2,larger,all,33,5,33,21,33,0,0.636363636364,1,0.614239582097,0.55,0.769230769231,1,1,0.560611856708,0.682661162765
+query swaps,ProtGNN,2,larger,degree matched,28,5,28,16,28,0,0.571428571429,1,0.566131793673,0.483870967742,0.714285714286,1,1,0.510462793823,0.640357126807
+query swaps,ProtGNN,2,larger,degree unmatched,5,5,5,5,5,0,1,1,0.883643197269,1,1,1,1,0.860526606441,0.907059022785
+query swaps,ProtGNN,3,seven,all,99,58,59,96,99,0,0.969696969697,1,0.930561162193,0.916647196262,1,1,1,0.894902624773,0.958216726964
+query swaps,ProtGNN,3,seven,degree matched,11,10,10,10,11,0,0.909090909091,1,0.816625526546,0.7,1,1,1,0.708825654403,0.894928935047
+query swaps,ProtGNN,3,seven,degree unmatched,88,58,58,86,88,0,0.977272727273,1,0.944803116649,0.927710843373,1,1,1,0.906685616735,0.971997492047
+query swaps,ProtGNN,3,larger,all,33,5,33,22,33,0,0.666666666667,1,0.551914349766,0.589743589744,0.777777777778,1,1,0.497886298027,0.619937255993
+query swaps,ProtGNN,3,larger,degree matched,28,5,28,17,28,0,0.607142857143,1,0.488957919175,0.529411764706,0.727272727273,1,1,0.42673452433,0.56002223834
+query swaps,ProtGNN,3,larger,degree unmatched,5,5,5,5,5,0,1,1,0.904470361071,1,1,1,1,0.892140506348,0.913244834542

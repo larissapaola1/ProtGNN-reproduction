@@ -1,0 +1,4 @@
+seed,total,both_correct,gcn_only,protgnn_only,neither_correct
+1,1000,265,147,94,494
+2,1000,253,174,114,459
+3,1000,272,140,125,463

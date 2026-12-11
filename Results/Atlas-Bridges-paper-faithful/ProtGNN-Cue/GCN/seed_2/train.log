@@ -1,0 +1,205 @@
+Atlas-Bridges | ProtGNN-Cue | GCN | seed 2
+Loaded 853 graphs. Split sizes: {'train': 682, 'eval': 85, 'test': 86}
+Train Epoch:1 | Loss: 0.49875187 | Div: 14.462 | Acc: 0.897361
+Eval Epoch: 1 | Loss: 0.65913988 | Acc: 0.952941 | Ties: 0
+Train Epoch:2 | Loss: -1.03252 | Div: 9.0983 | Acc: 0.953079
+Eval Epoch: 2 | Loss: 0.64358573 | Acc: 0.952941 | Ties: 0
+Train Epoch:3 | Loss: -2.4663648 | Div: 5.4607 | Acc: 0.953079
+Eval Epoch: 3 | Loss: 0.66897028 | Acc: 0.952941 | Ties: 0
+Train Epoch:4 | Loss: -4.2968595 | Div: 3.493 | Acc: 0.951613
+Eval Epoch: 4 | Loss: 0.66110072 | Acc: 0.952941 | Ties: 0
+Train Epoch:5 | Loss: -6.7378203 | Div: 2.593 | Acc: 0.951613
+Eval Epoch: 5 | Loss: 0.67372219 | Acc: 0.952941 | Ties: 0
+Train Epoch:6 | Loss: -9.8237209 | Div: 2.2124 | Acc: 0.951613
+Eval Epoch: 6 | Loss: 0.67803108 | Acc: 0.952941 | Ties: 0
+Train Epoch:7 | Loss: -13.76941 | Div: 2.0098 | Acc: 0.951613
+Eval Epoch: 7 | Loss: 0.68625897 | Acc: 0.952941 | Ties: 0
+Train Epoch:8 | Loss: -18.236591 | Div: 1.9175 | Acc: 0.947214
+Eval Epoch: 8 | Loss: 0.68006218 | Acc: 0.952941 | Ties: 0
+Train Epoch:9 | Loss: -23.527647 | Div: 1.8934 | Acc: 0.942815
+Eval Epoch: 9 | Loss: 0.68584791 | Acc: 0.952941 | Ties: 0
+Train Epoch:10 | Loss: -29.464875 | Div: 1.9066 | Acc: 0.941349
+Eval Epoch: 10 | Loss: 0.68959264 | Acc: 0.952941 | Ties: 0
+Train Epoch:11 | Loss: -35.584938 | Div: 1.9496 | Acc: 0.904692
+Eval Epoch: 11 | Loss: 0.6879343 | Acc: 0.952941 | Ties: 0
+Train Epoch:12 | Loss: -44.341059 | Div: 2.0142 | Acc: 0.945748
+Eval Epoch: 12 | Loss: 0.69006053 | Acc: 0.952941 | Ties: 0
+Train Epoch:13 | Loss: -52.819124 | Div: 2.0961 | Acc: 0.939883
+Eval Epoch: 13 | Loss: 0.69029533 | Acc: 0.952941 | Ties: 0
+Train Epoch:14 | Loss: -61.879728 | Div: 2.1873 | Acc: 0.929619
+Eval Epoch: 14 | Loss: 0.69068874 | Acc: 0.952941 | Ties: 0
+Train Epoch:15 | Loss: -71.497248 | Div: 2.2859 | Acc: 0.931085
+Eval Epoch: 15 | Loss: 0.69079619 | Acc: 0.952941 | Ties: 0
+Train Epoch:16 | Loss: -81.818028 | Div: 2.3873 | Acc: 0.939883
+Eval Epoch: 16 | Loss: 0.69152216 | Acc: 0.952941 | Ties: 0
+Train Epoch:17 | Loss: -93.797266 | Div: 2.4897 | Acc: 0.934018
+Eval Epoch: 17 | Loss: 0.69190339 | Acc: 0.894118 | Ties: 0
+Train Epoch:18 | Loss: -105.6196 | Div: 2.5964 | Acc: 0.925220
+Eval Epoch: 18 | Loss: 0.69167584 | Acc: 0.952941 | Ties: 0
+Train Epoch:19 | Loss: -117.51689 | Div: 2.6884 | Acc: 0.919355
+Eval Epoch: 19 | Loss: 0.69157483 | Acc: 0.952941 | Ties: 0
+Train Epoch:20 | Loss: -132.12792 | Div: 2.7697 | Acc: 0.935484
+Eval Epoch: 20 | Loss: 0.6919186 | Acc: 0.952941 | Ties: 0
+Train Epoch:21 | Loss: -146.62652 | Div: 2.8628 | Acc: 0.934018
+Eval Epoch: 21 | Loss: 0.69204927 | Acc: 0.941176 | Ties: 0
+Train Epoch:22 | Loss: -161.91639 | Div: 2.9513 | Acc: 0.906158
+Eval Epoch: 22 | Loss: 0.69234189 | Acc: 0.952941 | Ties: 0
+Train Epoch:23 | Loss: -176.56378 | Div: 3.0386 | Acc: 0.928152
+Eval Epoch: 23 | Loss: 0.69241792 | Acc: 0.917647 | Ties: 0
+Train Epoch:24 | Loss: -193.41517 | Div: 3.1166 | Acc: 0.907625
+Eval Epoch: 24 | Loss: 0.69197657 | Acc: 0.917647 | Ties: 0
+Train Epoch:25 | Loss: -209.04488 | Div: 3.1892 | Acc: 0.912023
+Eval Epoch: 25 | Loss: 0.69245903 | Acc: 0.917647 | Ties: 0
+Train Epoch:26 | Loss: -228.52414 | Div: 3.2567 | Acc: 0.925220
+Eval Epoch: 26 | Loss: 0.69253962 | Acc: 0.952941 | Ties: 0
+Train Epoch:27 | Loss: -246.588 | Div: 3.3291 | Acc: 0.929619
+Eval Epoch: 27 | Loss: 0.69253091 | Acc: 0.952941 | Ties: 0
+Train Epoch:28 | Loss: -266.58205 | Div: 3.3941 | Acc: 0.922287
+Eval Epoch: 28 | Loss: 0.69261843 | Acc: 0.917647 | Ties: 0
+Train Epoch:29 | Loss: -285.55321 | Div: 3.4546 | Acc: 0.925220
+Eval Epoch: 29 | Loss: 0.69268415 | Acc: 0.952941 | Ties: 0
+Train Epoch:30 | Loss: -306.47753 | Div: 3.513 | Acc: 0.929619
+Eval Epoch: 30 | Loss: 0.69269453 | Acc: 0.952941 | Ties: 0
+Train Epoch:31 | Loss: -327.519 | Div: 3.5697 | Acc: 0.926686
+Eval Epoch: 31 | Loss: 0.69276491 | Acc: 0.929412 | Ties: 0
+Train Epoch:32 | Loss: -350.59912 | Div: 3.622 | Acc: 0.919355
+Eval Epoch: 32 | Loss: 0.69276997 | Acc: 0.894118 | Ties: 0
+Train Epoch:33 | Loss: -371.56596 | Div: 3.6813 | Acc: 0.926686
+Eval Epoch: 33 | Loss: 0.69263954 | Acc: 0.952941 | Ties: 0
+Train Epoch:34 | Loss: -393.27488 | Div: 3.7282 | Acc: 0.907625
+Eval Epoch: 34 | Loss: 0.69269676 | Acc: 0.835294 | Ties: 0
+Train Epoch:35 | Loss: -419.38083 | Div: 3.7799 | Acc: 0.916422
+Eval Epoch: 35 | Loss: 0.69260389 | Acc: 0.952941 | Ties: 0
+Train Epoch:36 | Loss: -440.4665 | Div: 3.824 | Acc: 0.925220
+Eval Epoch: 36 | Loss: 0.69272755 | Acc: 0.894118 | Ties: 0
+Train Epoch:37 | Loss: -464.21678 | Div: 3.869 | Acc: 0.901760
+Eval Epoch: 37 | Loss: 0.69288 | Acc: 0.952941 | Ties: 0
+Train Epoch:38 | Loss: -493.7517 | Div: 3.9083 | Acc: 0.929619
+Eval Epoch: 38 | Loss: 0.69291361 | Acc: 0.894118 | Ties: 0
+Train Epoch:39 | Loss: -518.50976 | Div: 3.949 | Acc: 0.903226
+Eval Epoch: 39 | Loss: 0.69286247 | Acc: 0.952941 | Ties: 0
+Train Epoch:40 | Loss: -545.92187 | Div: 3.9876 | Acc: 0.931085
+Eval Epoch: 40 | Loss: 0.69296908 | Acc: 0.905882 | Ties: 0
+Train Epoch:41 | Loss: -566.69273 | Div: 4.0258 | Acc: 0.907625
+Eval Epoch: 41 | Loss: 0.69288934 | Acc: 0.823529 | Ties: 0
+Train Epoch:42 | Loss: -598.70322 | Div: 4.057 | Acc: 0.897361
+Eval Epoch: 42 | Loss: 0.69289634 | Acc: 0.952941 | Ties: 0
+Train Epoch:43 | Loss: -629.95714 | Div: 4.0917 | Acc: 0.916422
+Eval Epoch: 43 | Loss: 0.69291189 | Acc: 0.905882 | Ties: 0
+Train Epoch:44 | Loss: -657.42362 | Div: 4.1233 | Acc: 0.920821
+Eval Epoch: 44 | Loss: 0.69286153 | Acc: 0.929412 | Ties: 0
+Train Epoch:45 | Loss: -689.64372 | Div: 4.1493 | Acc: 0.913490
+Eval Epoch: 45 | Loss: 0.69294653 | Acc: 0.894118 | Ties: 0
+Train Epoch:46 | Loss: -718.28661 | Div: 4.183 | Acc: 0.907625
+Eval Epoch: 46 | Loss: 0.69294051 | Acc: 0.858824 | Ties: 0
+Train Epoch:47 | Loss: -749.72228 | Div: 4.2103 | Acc: 0.916422
+Eval Epoch: 47 | Loss: 0.69298925 | Acc: 0.858824 | Ties: 0
+Train Epoch:48 | Loss: -771.46546 | Div: 4.2394 | Acc: 0.907625
+Eval Epoch: 48 | Loss: 0.69277918 | Acc: 0.894118 | Ties: 0
+Train Epoch:49 | Loss: -807.79653 | Div: 4.2671 | Acc: 0.919355
+Eval Epoch: 49 | Loss: 0.6929341 | Acc: 0.952941 | Ties: 0
+Train Epoch:50 | Loss: -843.19708 | Div: 4.2867 | Acc: 0.895894
+Eval Epoch: 50 | Loss: 0.69297575 | Acc: 0.847059 | Ties: 0
+Train Epoch:51 | Loss: -875.88911 | Div: 4.313 | Acc: 0.916422
+Eval Epoch: 51 | Loss: 0.69294611 | Acc: 0.952941 | Ties: 0
+Train Epoch:52 | Loss: -904.66343 | Div: 4.3388 | Acc: 0.906158
+Eval Epoch: 52 | Loss: 0.69295666 | Acc: 0.952941 | Ties: 0
+Train Epoch:53 | Loss: -939.9814 | Div: 4.3614 | Acc: 0.906158
+Eval Epoch: 53 | Loss: 0.69295177 | Acc: 0.917647 | Ties: 0
+Train Epoch:54 | Loss: -981.44779 | Div: 4.3836 | Acc: 0.919355
+Eval Epoch: 54 | Loss: 0.69295729 | Acc: 0.894118 | Ties: 0
+Train Epoch:55 | Loss: -1016.6978 | Div: 4.4086 | Acc: 0.913490
+Eval Epoch: 55 | Loss: 0.69298901 | Acc: 0.905882 | Ties: 0
+Train Epoch:56 | Loss: -1048.7241 | Div: 4.4304 | Acc: 0.913490
+Eval Epoch: 56 | Loss: 0.69302221 | Acc: 0.882353 | Ties: 0
+Train Epoch:57 | Loss: -1082.8651 | Div: 4.45 | Acc: 0.909091
+Eval Epoch: 57 | Loss: 0.69297913 | Acc: 0.823529 | Ties: 0
+Train Epoch:58 | Loss: -1123.0907 | Div: 4.4699 | Acc: 0.907625
+Eval Epoch: 58 | Loss: 0.69303164 | Acc: 0.894118 | Ties: 0
+Train Epoch:59 | Loss: -1158.5179 | Div: 4.4897 | Acc: 0.898827
+Eval Epoch: 59 | Loss: 0.69300379 | Acc: 0.929412 | Ties: 0
+Train Epoch:60 | Loss: -1199.2838 | Div: 4.5066 | Acc: 0.926686
+Eval Epoch: 60 | Loss: 0.69301046 | Acc: 0.894118 | Ties: 0
+Train Epoch:61 | Loss: -1229.9309 | Div: 4.5254 | Acc: 0.890029
+Eval Epoch: 61 | Loss: 0.69301088 | Acc: 0.905882 | Ties: 0
+Train Epoch:62 | Loss: -1277.164 | Div: 4.5403 | Acc: 0.909091
+Eval Epoch: 62 | Loss: 0.6930501 | Acc: 0.929412 | Ties: 0
+Train Epoch:63 | Loss: -1305.1968 | Div: 4.5593 | Acc: 0.888563
+Eval Epoch: 63 | Loss: 0.69301982 | Acc: 0.905882 | Ties: 0
+Train Epoch:64 | Loss: -1354.0836 | Div: 4.5728 | Acc: 0.923754
+Eval Epoch: 64 | Loss: 0.69299334 | Acc: 0.894118 | Ties: 0
+Train Epoch:65 | Loss: -1400.1079 | Div: 4.5881 | Acc: 0.917889
+Eval Epoch: 65 | Loss: 0.6930294 | Acc: 0.952941 | Ties: 0
+Train Epoch:66 | Loss: -1423.2642 | Div: 4.6064 | Acc: 0.912023
+Eval Epoch: 66 | Loss: 0.69297815 | Acc: 0.882353 | Ties: 0
+Train Epoch:67 | Loss: -1487.6324 | Div: 4.6181 | Acc: 0.907625
+Eval Epoch: 67 | Loss: 0.69306693 | Acc: 0.929412 | Ties: 0
+Train Epoch:68 | Loss: -1525.0867 | Div: 4.6342 | Acc: 0.906158
+Eval Epoch: 68 | Loss: 0.69298657 | Acc: 0.882353 | Ties: 0
+Train Epoch:69 | Loss: -1550.4189 | Div: 4.6469 | Acc: 0.920821
+Eval Epoch: 69 | Loss: 0.69307204 | Acc: 0.823529 | Ties: 0
+Train Epoch:70 | Loss: -1606.3338 | Div: 4.6612 | Acc: 0.900293
+Eval Epoch: 70 | Loss: 0.69300307 | Acc: 0.905882 | Ties: 0
+Train Epoch:71 | Loss: -1640.9128 | Div: 4.6739 | Acc: 0.914956
+Eval Epoch: 71 | Loss: 0.69305505 | Acc: 0.917647 | Ties: 0
+Train Epoch:72 | Loss: -1691.1139 | Div: 4.6843 | Acc: 0.916422
+Eval Epoch: 72 | Loss: 0.69305895 | Acc: 0.882353 | Ties: 0
+Train Epoch:73 | Loss: -1740.8933 | Div: 4.6987 | Acc: 0.912023
+Eval Epoch: 73 | Loss: 0.69304357 | Acc: 0.905882 | Ties: 0
+Train Epoch:74 | Loss: -1768.0682 | Div: 4.7131 | Acc: 0.912023
+Eval Epoch: 74 | Loss: 0.69305045 | Acc: 0.882353 | Ties: 0
+Train Epoch:75 | Loss: -1820.7074 | Div: 4.7229 | Acc: 0.900293
+Eval Epoch: 75 | Loss: 0.6930623 | Acc: 0.882353 | Ties: 0
+Train Epoch:76 | Loss: -1878.0645 | Div: 4.7337 | Acc: 0.912023
+Eval Epoch: 76 | Loss: 0.69306329 | Acc: 0.917647 | Ties: 0
+Train Epoch:77 | Loss: -1922.8541 | Div: 4.7438 | Acc: 0.907625
+Eval Epoch: 77 | Loss: 0.69307085 | Acc: 0.905882 | Ties: 0
+Train Epoch:78 | Loss: -1966.7721 | Div: 4.7553 | Acc: 0.917889
+Eval Epoch: 78 | Loss: 0.69306021 | Acc: 0.894118 | Ties: 0
+Train Epoch:79 | Loss: -2020.9164 | Div: 4.7682 | Acc: 0.923754
+Eval Epoch: 79 | Loss: 0.69305963 | Acc: 0.894118 | Ties: 0
+Train Epoch:80 | Loss: -2068.2532 | Div: 4.7776 | Acc: 0.917889
+Eval Epoch: 80 | Loss: 0.69306672 | Acc: 0.823529 | Ties: 0
+Train Epoch:81 | Loss: -2066.8409 | Div: 4.789 | Acc: 0.904692
+Eval Epoch: 81 | Loss: 0.69308264 | Acc: 0.858824 | Ties: 0
+Train Epoch:82 | Loss: -2165.0267 | Div: 4.7988 | Acc: 0.913490
+Eval Epoch: 82 | Loss: 0.69306485 | Acc: 0.847059 | Ties: 0
+Train Epoch:83 | Loss: -2203.5944 | Div: 4.8072 | Acc: 0.906158
+Eval Epoch: 83 | Loss: 0.69307379 | Acc: 0.894118 | Ties: 0
+Train Epoch:84 | Loss: -2256.7485 | Div: 4.8174 | Acc: 0.895894
+Eval Epoch: 84 | Loss: 0.6930831 | Acc: 0.941176 | Ties: 0
+Train Epoch:85 | Loss: -2319.2603 | Div: 4.8243 | Acc: 0.910557
+Eval Epoch: 85 | Loss: 0.69306919 | Acc: 0.870588 | Ties: 0
+Train Epoch:86 | Loss: -2338.372 | Div: 4.8365 | Acc: 0.895894
+Eval Epoch: 86 | Loss: 0.69306239 | Acc: 0.894118 | Ties: 0
+Train Epoch:87 | Loss: -2370.3918 | Div: 4.8452 | Acc: 0.906158
+Eval Epoch: 87 | Loss: 0.69307445 | Acc: 0.858824 | Ties: 0
+Train Epoch:88 | Loss: -2431.3631 | Div: 4.8504 | Acc: 0.914956
+Eval Epoch: 88 | Loss: 0.69307726 | Acc: 0.823529 | Ties: 0
+Train Epoch:89 | Loss: -2502.2506 | Div: 4.8598 | Acc: 0.910557
+Eval Epoch: 89 | Loss: 0.69307659 | Acc: 0.882353 | Ties: 0
+Train Epoch:90 | Loss: -2559.1166 | Div: 4.8669 | Acc: 0.912023
+Eval Epoch: 90 | Loss: 0.69308707 | Acc: 0.835294 | Ties: 0
+Train Epoch:91 | Loss: -2615.0057 | Div: 4.8765 | Acc: 0.904692
+Eval Epoch: 91 | Loss: 0.69308039 | Acc: 0.882353 | Ties: 0
+Train Epoch:92 | Loss: -2677.6307 | Div: 4.8848 | Acc: 0.901760
+Eval Epoch: 92 | Loss: 0.69308993 | Acc: 0.905882 | Ties: 0
+Train Epoch:93 | Loss: -2736.3209 | Div: 4.892 | Acc: 0.920821
+Eval Epoch: 93 | Loss: 0.69309259 | Acc: 0.858824 | Ties: 0
+Train Epoch:94 | Loss: -2754.2632 | Div: 4.8998 | Acc: 0.895894
+Eval Epoch: 94 | Loss: 0.69309934 | Acc: 0.952941 | Ties: 0
+Train Epoch:95 | Loss: -2807.9806 | Div: 4.9069 | Acc: 0.897361
+Eval Epoch: 95 | Loss: 0.6930958 | Acc: 0.929412 | Ties: 0
+Train Epoch:96 | Loss: -2880.7097 | Div: 4.9133 | Acc: 0.903226
+Eval Epoch: 96 | Loss: 0.69309244 | Acc: 0.788235 | Ties: 0
+Train Epoch:97 | Loss: -2942.9647 | Div: 4.9173 | Acc: 0.914956
+Eval Epoch: 97 | Loss: 0.69309413 | Acc: 0.823529 | Ties: 0
+Train Epoch:98 | Loss: -2995.9681 | Div: 4.926 | Acc: 0.904692
+Eval Epoch: 98 | Loss: 0.6930876 | Acc: 0.905882 | Ties: 0
+Train Epoch:99 | Loss: -3040.4776 | Div: 4.9316 | Acc: 0.906158
+Eval Epoch: 99 | Loss: 0.69310262 | Acc: 0.870588 | Ties: 0
+Train Epoch:100 | Loss: -3111.9383 | Div: 4.9395 | Acc: 0.903226
+Eval Epoch: 100 | Loss: 0.69309934 | Acc: 0.882353 | Ties: 0
+Train Epoch:101 | Loss: -3182.0299 | Div: 4.946 | Acc: 0.912023
+Eval Epoch: 101 | Loss: 0.69309709 | Acc: 0.882353 | Ties: 0
+Best validation epoch: 1, test: 81/86 = 0.941860

@@ -13,3 +13,10 @@ add-ons/
 /experiments/HIV/
 /experiments/hiv/
 /experiments/MUTAG/
+
+# Local notebook runs and optional Atlas training-resume snapshots
+/Results/rebuild/
+/notebooks/protgnn_extensions.replay.ipynb
+.ipynb_checkpoints/
+.pytest_cache/
+/Results/Corrected-Extensions/Atlas-Repeat/*/GCN/seed_*/recovery.pth

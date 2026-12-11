@@ -1,0 +1,3 @@
+case,seed,epoch,uid,image_id,truth,winner,runner,gcn,p_winner,p_runner,margin,margin_residual,exemplar_prototype,exemplar_uid
+correct,1,29,50011,11,truck,truck,automobile,truck,0.5333434343338013,0.2552211284637451,0.7370352745056152,5.378387868404388e-07,48,41391
+error,1,29,50052,52,airplane,frog,deer,frog,0.16246812045574188,0.14766734838485718,0.09551966190338135,7.939524948596954e-08,31,9788

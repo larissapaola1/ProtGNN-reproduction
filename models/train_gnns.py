@@ -156,21 +156,28 @@ def graph_scores(model, loader, sampler=None):
             "tied_logits": int(ties), "graphs": seen}
 
 
-def train_GC(clst, sep, recovery=None, run_id=None, segment_start=None, elapsed_before=0.0):
-    """Train on the random training split; select on validation; test the selected model once."""
+def train_GC(clst, sep, recovery=None, run_id=None, segment_start=None, elapsed_before=0.0, *, development=None):
+    """Fit and select on validation. An explicit development set leaves testing to the caller."""
     from experiment_recovery import atomic_save, cpu_weights, restore_rng, rng_state, write_json
     folder = Path(train_args.save_dir)
     folder.mkdir(parents=True, exist_ok=True)
-    dataset = get_dataset(data_args.dataset_dir, data_args.dataset_name, task=data_args.task)
-    loaders = get_dataloader(dataset, train_args.batch_size, data_split_ratio=data_args.data_split_ratio,
-                             seed=data_args.seed)
+    if development is None:
+        dataset = get_dataset(data_args.dataset_dir, data_args.dataset_name, task=data_args.task)
+        loaders = get_dataloader(dataset, train_args.batch_size, data_split_ratio=data_args.data_split_ratio,
+                                 seed=data_args.seed)
+    else:
+        dataset, loaders, model = development
+        if set(loaders) != {"train", "eval"} or any(loader.dataset.dataset is not dataset for loader in loaders.values()):
+            raise ValueError("Explicit development loaders must index the shared training and validation data")
     split_ids = {role: np.asarray(loader.dataset.indices, dtype=np.int64) for role, loader in loaders.items()}
     if not np.array_equal(np.sort(np.concatenate(list(split_ids.values()))), np.arange(len(dataset))):
         raise ValueError("The split must partition the dataset exactly once")
     np.savez_compressed(folder / "split_indices.npz", **split_ids)
     print(f"Loaded {len(dataset)} graphs. Split sizes: { {k: len(v) for k,v in split_ids.items()} }", flush=True)
-    model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
+    if development is None:
+        model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
     model.to_device()
+    history = []
     optimizer = Adam(model.parameters(), lr=train_args.learning_rate, weight_decay=train_args.weight_decay)
     plus = model_args.enable_prot and model_args.enable_prot_plus
     if plus and train_args.max_epochs <= train_args.sampling_epochs:
@@ -213,6 +220,9 @@ def train_GC(clst, sep, recovery=None, run_id=None, segment_start=None, elapsed_
         val = graph_scores(model, loaders["eval"], sampler if active else None)
         print(f"Train Epoch:{epoch} | Loss: {loss:.8g} | Div: {diversity:.5g} | Acc: {acc:.6f}")
         print(f"Eval Epoch: {epoch} | Loss: {val['loss']:.8g} | Acc: {val['acc']:.6f} | Ties: {val['tied_logits']}", flush=True)
+        if development is not None:
+            history.append(dict(epoch=epoch, train_objective=loss, diversity=diversity, train_acc=acc,
+                                val_ce=val["loss"], val_acc=val["acc"]))
         eligible = not plus or active
         if eligible and (best is None or val["acc"] > best["acc"]):
             best = {"epoch": epoch, "acc": val["acc"], "net": cpu_weights(model),
@@ -240,6 +250,8 @@ def train_GC(clst, sep, recovery=None, run_id=None, segment_start=None, elapsed_
     model.load_state_dict(best["net"])
     if plus:
         sampler.load_state_dict(best["sampler"])
+    if development is not None:
+        return {"best_epoch": best["epoch"], "validation_acc": best["acc"], "history": history}
     test = graph_scores(model, loaders["test"], sampler if plus else None)
     print(f"Best validation epoch: {best['epoch']}, test: {test['correct']}/{test['graphs']} = {test['acc']:.6f}")
     return {"test_acc": test["acc"], "test_loss": test["loss"], "test": test, "best_epoch": best["epoch"],

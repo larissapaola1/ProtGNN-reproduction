@@ -1,0 +1,36 @@
+{
+  "atlas_commit": "70c133ae6c039efe27ffe1e0c46912459b8755e6",
+  "notebook_start_commit": "4a6fe59169302708c187d018a84d1613aeab6e6a",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "archived_checkpoint_sha256": {
+    "Original/GCN/seed_1/gcn_best.pth": "1b72ba07309daa555d0f67caaffe014670e28ff4f42f39cdcd67f50ed525c1c9",
+    "Original/GCN/seed_2/gcn_best.pth": "541a3b28a051b81b4068658d99ad20946abc861453fb728cbd4658d9bc5d38cb",
+    "Original/GCN/seed_3/gcn_best.pth": "73445b863c80a077f97b427c21b506ba02e1233994e01dbf79d2b71bc532ddc5",
+    "ProtGNN/GCN/seed_1/gcn_best.pth": "5a969aa778be79960cdb61b46c613409db2ff284709ba5daede30ddab0be99f8",
+    "ProtGNN/GCN/seed_2/gcn_best.pth": "833efde2196e709d7fecfe3b6cc13ef9235b1700bfd852fd101d04b2a66c3ede",
+    "ProtGNN/GCN/seed_3/gcn_best.pth": "d34e1b89bc241e64c64cd550ae9ac8ba061f65fc19d3ff78e1805a606ba690dd"
+  },
+  "python": "3.13.18",
+  "torch": "2.13.0+cu130",
+  "torch_geometric": "2.8.1",
+  "numpy": "2.5.4",
+  "pandas": "2.3.3",
+  "networkx": "3.7",
+  "device": "cpu",
+  "torch_threads": 1,
+  "absolute_tolerance": 0.0001,
+  "raw_squared_distance_relative_tolerance": 1e-06,
+  "direction_tolerance": 1e-06,
+  "query_epochs": 36,
+  "steps_per_epoch": 24,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "objective": "balanced minibatch cross-entropy",
+  "query_checkpoint": "earliest highest validation balanced accuracy",
+  "cluster_bootstrap_draws": 2000,
+  "cluster_bootstrap_seed": 2026
+}
