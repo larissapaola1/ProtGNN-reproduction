@@ -7,6 +7,7 @@ edge weights during a masked forward pass.
 """
 
 from contextlib import contextmanager
+from models.prototype_math import similarity
 import warnings
 
 import torch
@@ -15,9 +16,10 @@ from torch import nn
 from torch_geometric.nn import MessagePassing
 from models.GCN import GCNNet  #after: select the weighted GCN path by backbone type.
 
-def per_graph_budget_penalty(edge_mask, edge_index, batch, budget, undirected=True):
+def per_graph_budget_penalty(edge_mask, edge_index, batch, budget, undirected=True, num_graphs=None):
     graph_id = batch[edge_index[0]]
-    num_graphs = int(batch.max()) + 1
+    if num_graphs is None:
+        num_graphs = int(batch.max()) + 1
     total = edge_mask.new_zeros(num_graphs).index_add(0, graph_id, edge_mask)
     if undirected:
         total = total / 2
@@ -49,33 +51,53 @@ def pruned_logits(gnnNets, sampler, batch):
     with torch.no_grad():
         node_emb = gnnNets(batch)[2]
         d, _ = pruned_distances(gnnNets, sampler, batch, node_emb)
-        logits = gnnNets.model.last_layer(torch.log((d + 1) / (d + 1e-4)))
+        logits = gnnNets.model.last_layer(similarity(d))
     return logits, F.softmax(logits, dim=-1)
 
 
 def train_sampler_epoch(gnnNets, sampler, optimizer, loader, budget, lambda_b, undirected):
     """Eq. 14: only the sampler's parameters are updated."""
     gnnNets.eval()
-    losses = []
-    for batch in loader:
-        with torch.no_grad():
-            node_emb = gnnNets(batch)[2]
-        d, masks = pruned_distances(gnnNets, sampler, batch, node_emb)
-        sim = torch.log((d + 1) / (d + 1e-4))
-        rb = torch.stack([per_graph_budget_penalty(m, batch.edge_index, batch.batch,
-                                                   budget, undirected) for m in masks]).mean()
-        loss = -sim.mean() + lambda_b * rb
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
-        losses.append(loss.item())
-    gnnNets.zero_grad()
-    gnnNets.train()
-    return sum(losses) / len(losses)
+    sampler.train()
+    parameters = list(gnnNets.parameters())
+    grad_flags = [p.requires_grad for p in parameters]
+    total = next(sampler.parameters()).new_zeros((), dtype=torch.float64)
+    seen = 0
+    try:
+        for p in parameters:
+            p.requires_grad_(False)
+        for batch in loader:
+            with torch.no_grad():
+                node_emb = gnnNets(batch)[2]
+            distances, masks = pruned_distances(gnnNets, sampler, batch, node_emb)
+            penalty = torch.stack([per_graph_budget_penalty(mask, batch.edge_index, batch.batch,
+                                   budget, undirected, batch.num_graphs) for mask in masks]).mean()
+            loss = -similarity(distances).mean() + lambda_b * penalty
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
+            total += loss.detach() * batch.num_graphs
+            seen += batch.num_graphs
+    finally:
+        for p, flag in zip(parameters, grad_flags):
+            p.requires_grad_(flag)
+    return total.item() / seen
 
 
 @torch.no_grad()
 def sanity_check_masking(gnnNets, batch):
+    if not next(gnnNets.parameters()).is_cuda:
+        return _check_masking_outputs(gnnNets, batch)
+    # Compare the two GPU passes with the same reduction order.
+    previous_mode = torch.get_deterministic_debug_mode()
+    try:
+        torch.use_deterministic_algorithms(True)
+        return _check_masking_outputs(gnnNets, batch)
+    finally:
+        torch.set_deterministic_debug_mode(previous_mode)
+
+
+def _check_masking_outputs(gnnNets, batch):
     gnnNets.eval()
     logits, _, node_emb, graph_emb, d = gnnNets(batch)
     assert node_emb.size(0) == batch.num_nodes, "3rd return value is not node embeddings"
@@ -101,7 +123,7 @@ def sanity_check_masking(gnnNets, batch):
             RuntimeWarning,
             stacklevel=2,
         )
-    rebuilt = gnnNets.model.last_layer(torch.log((d + 1) / (d + 1e-4)))
+    rebuilt = gnnNets.model.last_layer(similarity(d))
     assert torch.allclose(logits, rebuilt, atol=1e-4), "logits != last_layer(log-similarity)"
     
 

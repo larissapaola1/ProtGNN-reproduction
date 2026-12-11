@@ -1,4 +1,9 @@
 import os
+import random
+import time
+import math
+import sys
+from pathlib import Path
 import argparse
 import torch
 import torch.nn.functional as F
@@ -11,7 +16,8 @@ from torch_geometric.nn import MessagePassing
 from models import GnnNets, GnnNets_NC
 from load_dataset import get_dataset, get_dataloader
 from Configures import data_args, train_args, model_args
-from my_mcts import mcts
+from my_mcts import mcts, project_prototypes
+from models.prototype_math import prototype_costs, similarity as stable_similarity
 from tqdm import tqdm
 from models.protgnn_plus import (ConditionalSubgraphSampler, train_sampler_epoch, ##change: add protgnn+
                                 pruned_logits, sanity_check_masking)              ##change: add protgnn+
@@ -40,7 +46,7 @@ def append_record(info):
 
 
 def concrete_sample(log_alpha, beta=1.0, training=True):
-    """ Sample from the instantiation of concrete distribution when training
+    r""" Sample from the instantiation of concrete distribution when training
     \epsilon \sim  U(0,1), \hat{e}_{ij} = \sigma (\frac{\log \epsilon-\log (1-\epsilon)+\omega_{i j}}{\tau})
     """
     if training:
@@ -93,7 +99,7 @@ def set_masks(model, edgemask):
 
 def prototype_subgraph_similarity(x, prototype):
     distance = torch.norm(x - prototype, p=2, dim=1, keepdim=True) ** 2
-    similarity = torch.log((distance + 1) / (distance + 1e-4))
+    similarity = stable_similarity(distance)
     return distance, similarity
 
 
@@ -104,207 +110,141 @@ elayers.append(nn.Linear(8, 1))
 elayers.to(model_args.device)
 
 
-# train for graph classification
-def train_GC(clst, sep):
-    #before: ProtGNN+ could be requested without enough epochs to train its sampler.
-    #after: check the epoch limit before loading data or writing checkpoints.
-    if model_args.enable_prot and model_args.enable_prot_plus:
-        if train_args.max_epochs <= train_args.sampling_epochs:
-            raise ValueError("ProtGNN+ requires max_epochs > sampling_epochs.")
-    # attention the multi-task here
-    print(clst)
-    print(sep)
-    print('start loading data====================')
+def train_graph_epoch(model, loader, optimizer, clst, sep):
+    model.train()
+    totals = torch.zeros(3, dtype=torch.float64, device=model.device)
+    seen = 0
+    for batch in loader:
+        logits, _, _, _, distances = model(batch)
+        loss = F.cross_entropy(logits, batch.y)
+        diversity = loss.new_zeros(())
+        if model_args.enable_prot:
+            cluster, separation, diversity = prototype_costs(
+                distances, batch.y, model.model.prototype_vectors, model.model.prototype_class_identity)
+            loss = loss + clst * cluster + sep * separation + 0.01 * diversity
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        optimizer.step()
+        n = batch.y.numel()
+        totals += torch.stack((loss.detach() * n, diversity.detach() * n, (logits.argmax(1) == batch.y).sum()))
+        seen += n
+    loss, diversity, acc = (totals / seen).tolist()
+    if not all(math.isfinite(x) for x in (loss, diversity, acc)):
+        raise FloatingPointError("Nonfinite training statistic")
+    return loss, diversity, acc
+
+
+@torch.no_grad()
+def graph_scores(model, loader, sampler=None):
+    model.eval()
+    totals = torch.zeros(3, dtype=torch.float64, device=model.device)
+    seen = 0
+    for batch in loader:
+        if sampler is None:
+            logits = model(batch)[0]
+        else:
+            logits, _ = pruned_logits(model, sampler, batch)
+        loss = F.cross_entropy(logits, batch.y, reduction="sum")
+        predicted = logits.argmax(1)
+        ties = (logits == logits.max(dim=1, keepdim=True).values).sum(dim=1).gt(1).sum()
+        totals += torch.stack((loss, predicted.eq(batch.y).sum(), ties))
+        seen += batch.y.numel()
+    loss, correct, ties = totals.tolist()
+    if not math.isfinite(loss):
+        raise FloatingPointError("Nonfinite evaluation loss")
+    return {"loss": loss / seen, "acc": correct / seen, "correct": int(correct),
+            "tied_logits": int(ties), "graphs": seen}
+
+
+def train_GC(clst, sep, recovery=None, run_id=None, segment_start=None, elapsed_before=0.0):
+    """Train on the random training split; select on validation; test the selected model once."""
+    from experiment_recovery import atomic_save, cpu_weights, restore_rng, rng_state, write_json
+    folder = Path(train_args.save_dir)
+    folder.mkdir(parents=True, exist_ok=True)
     dataset = get_dataset(data_args.dataset_dir, data_args.dataset_name, task=data_args.task)
-    input_dim = dataset.num_node_features
-    output_dim = int(dataset.num_classes)
-    dataloader = get_dataloader(
-        dataset, 
-        train_args.batch_size, 
-        data_split_ratio=data_args.data_split_ratio, 
-        seed = data_args.seed)
-
-    print('start training model==================')
-    gnnNets = GnnNets(input_dim, output_dim, model_args)
-    # before ckpt_dir = f"./checkpoint/{data_args.dataset_name}/"
-    #after
-    ckpt_dir = getattr(
-        train_args,
-        "save_dir",
-        os.path.join("./checkpoint", data_args.dataset_name),
-    )
-    #checkpoint = torch.load(os.path.join(ckpt_dir, f'{model_args.model_name}_best.pth'))
-    #gnnNets.update_state_dict(checkpoint['net'])
-    gnnNets.to_device()
-    criterion = nn.CrossEntropyLoss()
-    optimizer = Adam(gnnNets.parameters(), lr=train_args.learning_rate, weight_decay=train_args.weight_decay)
-    plus = model_args.enable_prot and model_args.enable_prot_plus                           #protgnn addition
-    sampler = sampler_opt = None                                                            #protgnn addition
-    plus_started = False                                                                    #protgnn addition
-    if plus:                                                                                #protgnn addition
-        dim = gnnNets.model.prototype_vectors.size(1)                                       #protgnn addition
-        sampler = ConditionalSubgraphSampler(dim, dim).to(model_args.device)                #protgnn addition
-        sampler_opt = torch.optim.SGD(sampler.parameters(), lr=train_args.sampler_lr)       #protgnn addition
-
-    avg_nodes = 0.0
-    avg_edge_index = 0.0
-    for i in range(len(dataset)):
-        avg_nodes += dataset[i].x.shape[0]
-        avg_edge_index += dataset[i].edge_index.shape[1]
-    avg_nodes /= len(dataset)
-    avg_edge_index /= len(dataset)
-    print(f"graphs {len(dataset)}, avg_nodes{avg_nodes :.4f}, avg_edge_index_{avg_edge_index/2 :.4f}")
-
-    #before: best_acc = 0.0
-    best_acc = float("-inf")  #after: allow a first checkpoint with 0% accuracy.
-    data_size = len(dataset)
-    print(f'The total num of dataset is {data_size}')
-
-
-    #save path for model
-    # before 
-    #if not os.path.isdir('checkpoint'):
-    #    os.mkdir('checkpoint')
-    #if not os.path.isdir(os.path.join('checkpoint', data_args.dataset_name)):
-    #    os.mkdir(os.path.join('checkpoint', f"{data_args.dataset_name}"))
-    # Ensure the selected checkpoint directory exists
-    # after
-    os.makedirs(ckpt_dir, exist_ok=True)
-
-    early_stop_count = 0
-    data_indices = dataloader['train'].dataset.indices
-    for epoch in range(train_args.max_epochs):
-        acc = []
-        loss_list = []
-        ld_loss_list = []
-        # Prototype projection
-        # before if epoch >= train_args.proj_epochs and epoch % 10 == 0: # to match paper config changed from 10 to 50
-        if model_args.enable_prot and epoch >= train_args.proj_epochs and epoch % 50 == 0: # after
-            gnnNets.eval()
-            for i in range(output_dim * model_args.num_prototypes_per_class):
-                count = 0
-                best_similarity = float("-inf") # from 0 to...:
-                proj_prot=None
-                label = i//model_args.num_prototypes_per_class
-                for j in range(i*10, len(data_indices)):
-                    data = dataset[data_indices[j]]
-                    if data.y == label:
-                        count += 1
-                        coalition, similarity, prot = mcts(data, gnnNets, gnnNets.model.prototype_vectors[i])
-                        if np.isfinite(similarity) and similarity > best_similarity: #change, fix. 
-                            best_similarity = similarity
-                            proj_prot = prot
-                    if count >= 10:
-                        if proj_prot is None: # change
-                            raise RuntimeError(f"No valid projection found for prototype {i}") #change 
-                        gnnNets.model.prototype_vectors.data[i] = proj_prot
-                        print('Projection of prototype completed')
-                        break
-
-        gnnNets.train()
-        if epoch < train_args.warm_epochs:
-            warm_only(gnnNets)
-        else:
-            joint(gnnNets)
-        for batch in dataloader['train']:
-            logits, probs, _, _, min_distances = gnnNets(batch)
-            loss = criterion(logits, batch.y)
-            
-            if model_args.enable_prot: #after
-                #cluster loss
-                prototypes_of_correct_class = torch.t(gnnNets.model.prototype_class_identity[:, batch.y].bool()).to(model_args.device)
-                
-                cluster_cost = torch.mean(torch.min(min_distances[prototypes_of_correct_class].reshape(-1, model_args.num_prototypes_per_class), dim=1)[0])
-
-                #separation loss
-                separation_cost = -torch.mean(torch.min(min_distances[~prototypes_of_correct_class].reshape(-1, (output_dim-1)*model_args.num_prototypes_per_class), dim=1)[0])
-
-                #sparsity loss
-                l1_mask = 1 - torch.t(gnnNets.model.prototype_class_identity).to(model_args.device)
-                l1 = (gnnNets.model.last_layer.weight * l1_mask).norm(p=1)
-
-                #diversity loss
-                ld = 0
-                for k in range(output_dim):
-                    p = gnnNets.model.prototype_vectors[k*model_args.num_prototypes_per_class: (k+1)*model_args.num_prototypes_per_class]
-                    p = F.normalize(p, p=2, dim=1)
-                    matrix1 = torch.mm(p, torch.t(p)) - torch.eye(p.shape[0]).to(model_args.device) - 0.3
-                    matrix2 = torch.zeros(matrix1.shape).to(model_args.device)
-                    ld += torch.sum(torch.where(matrix1 > 0, matrix1, matrix2))
-
-                loss = loss + clst*cluster_cost + sep*separation_cost + 5e-4 * l1 + 0.01 * ld # CHANGE: 0.0 to 0.01 to match experimental settings
-            else:
-                ld = torch.tensor(0.0, device=model_args.device)
-
-            # optimization
-            optimizer.zero_grad()
-            loss.backward()
-            torch.nn.utils.clip_grad_value_(gnnNets.parameters(), clip_value=2.0)
-            optimizer.step()
-
-            ## record
-            _, prediction = torch.max(logits, -1)
-            loss_list.append(loss.item())
-            ld_loss_list.append(ld.item())
-            acc.append(prediction.eq(batch.y).cpu().numpy())
-
-        plus_active = plus and epoch >= train_args.sampling_epochs                                      #changes for protgnn+
-        if plus_active:                                                                                 #changes for protgnn+
-            if not plus_started:                                                                        #changes for protgnn+
-                plus_started = True                                                                     #changes for protgnn+
-                #before: best_acc, early_stop_count = 0.0, 0
-                best_acc, early_stop_count = float("-inf"), 0  #after: always save the first sampler checkpoint.
-                sanity_check_masking(gnnNets, next(iter(dataloader['train'])))                          #changes for protgnn+
-                print(f"Sampler phase started at epoch {epoch}")                                        #changes for protgnn+
-            s_loss = train_sampler_epoch(gnnNets, sampler, sampler_opt, dataloader['train'],            #changes for protgnn+
-                                        model_args.budget, model_args.lambda_b,                         #changes for protgnn+
-                                        model_args.budget_undirected)                                   #changes for protgnn+
-            print(f"Sampler Epoch:{epoch} | Loss: {s_loss:.4f}")                                        #changes for protgnn+
-        
-        
-        
-        # report train msg
-        append_record("Epoch {:2d}, loss: {:.3f}, acc: {:.3f}".format(epoch, np.average(loss_list), np.concatenate(acc, axis=0).mean()))
-        print(f"Train Epoch:{epoch}  |Loss: {np.average(loss_list):.3f} | Ld: {np.average(ld_loss_list):.3f} | "
-              f"Acc: {np.concatenate(acc, axis=0).mean():.3f}")
-
-        # report eval msg
-        eval_state = evaluate_GC(dataloader['eval'], gnnNets, criterion, sampler if plus_active else None) #changes for protgnn+
-        print(f"Eval Epoch: {epoch} | Loss: {eval_state['loss']:.3f} | Acc: {eval_state['acc']:.3f}")
-        append_record("Eval epoch {:2d}, loss: {:.3f}, acc: {:.3f}".format(epoch, eval_state['loss'], eval_state['acc']))
-
-        # only save the best model
-        is_best = (eval_state['acc'] > best_acc)
-
-        if eval_state['acc'] > best_acc:
-            early_stop_count = 0
-        else:
-            early_stop_count += 1
-
-        #before: if early_stop_count > train_args.early_stopping:
-        if early_stop_count > train_args.early_stopping and (not plus or plus_started):  #after
+    loaders = get_dataloader(dataset, train_args.batch_size, data_split_ratio=data_args.data_split_ratio,
+                             seed=data_args.seed)
+    split_ids = {role: np.asarray(loader.dataset.indices, dtype=np.int64) for role, loader in loaders.items()}
+    if not np.array_equal(np.sort(np.concatenate(list(split_ids.values()))), np.arange(len(dataset))):
+        raise ValueError("The split must partition the dataset exactly once")
+    np.savez_compressed(folder / "split_indices.npz", **split_ids)
+    print(f"Loaded {len(dataset)} graphs. Split sizes: { {k: len(v) for k,v in split_ids.items()} }", flush=True)
+    model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
+    model.to_device()
+    optimizer = Adam(model.parameters(), lr=train_args.learning_rate, weight_decay=train_args.weight_decay)
+    plus = model_args.enable_prot and model_args.enable_prot_plus
+    if plus and train_args.max_epochs <= train_args.sampling_epochs:
+        raise ValueError("ProtGNN+ needs epochs after the sampler warm-up")
+    sampler = sampler_opt = None
+    if plus:
+        dim = model.model.prototype_vectors.size(1)
+        sampler = ConditionalSubgraphSampler(dim, dim).to(model.device)
+        sampler_opt = torch.optim.SGD(sampler.parameters(), lr=train_args.sampler_lr)
+    best = None
+    stale = 0
+    completed = 0
+    if recovery:
+        model.load_state_dict(recovery["net"])
+        optimizer.load_state_dict(recovery["optimizer"])
+        if plus:
+            sampler.load_state_dict(recovery["sampler"])
+            sampler_opt.load_state_dict(recovery["sampler_optimizer"])
+        best, stale, completed = recovery["best"], recovery["stale"], recovery["epoch"]
+        restore_rng(recovery["rng"])
+    segment_start = segment_start if segment_start is not None else time.perf_counter()
+    for epoch in range(completed + 1, train_args.max_epochs + 1):
+        if best is not None and stale >= train_args.early_stopping:
             break
+        loss, diversity, acc = train_graph_epoch(model, loaders["train"], optimizer, clst, sep)
+        if model_args.enable_prot and epoch > train_args.proj_epochs and epoch % train_args.projection_period == 0:
+            projected = project_prototypes(loaders["train"].dataset, model)
+            write_json(folder / f"projection_{epoch}.json", projected)
+        active = plus and epoch > train_args.sampling_epochs
+        if active:
+            if epoch == train_args.sampling_epochs + 1:
+                # A fixed training batch checks masking without advancing the shuffled loader.
+                check = Batch.from_data_list([loaders["train"].dataset[i] for i in range(train_args.batch_size)])
+                sanity_check_masking(model, check)
+            sampler_loss = train_sampler_epoch(model, sampler, sampler_opt, loaders["train"],
+                                               model_args.budget, model_args.lambda_b, model_args.budget_undirected)
+            if not math.isfinite(sampler_loss):
+                raise FloatingPointError("Nonfinite sampler loss")
+            print(f"Sampler Epoch:{epoch} | Loss: {sampler_loss:.9g}")
+        val = graph_scores(model, loaders["eval"], sampler if active else None)
+        print(f"Train Epoch:{epoch} | Loss: {loss:.8g} | Div: {diversity:.5g} | Acc: {acc:.6f}")
+        print(f"Eval Epoch: {epoch} | Loss: {val['loss']:.8g} | Acc: {val['acc']:.6f} | Ties: {val['tied_logits']}", flush=True)
+        eligible = not plus or active
+        if eligible and (best is None or val["acc"] > best["acc"]):
+            best = {"epoch": epoch, "acc": val["acc"], "net": cpu_weights(model),
+                    "sampler": cpu_weights(sampler) if active else None}
+            stale = 0
+            atomic_save(folder / f"{model_args.model_name}_best.pth", best)
+        elif eligible:
+            stale += 1
+        weights = {"epoch": epoch, "acc": val["acc"], "net": model.state_dict(),
+                   "sampler": sampler.state_dict() if plus else None}
+        if epoch == 1 or epoch % train_args.save_epoch == 0:
+            atomic_save(folder / f"{model_args.model_name}_latest.pth", weights)
+        sys.stdout.flush()
+        atomic_save(folder / "recovery.pth", {
+            **weights, "run_id": run_id, "optimizer": optimizer.state_dict(),
+            "sampler_optimizer": sampler_opt.state_dict() if plus else None, "rng": rng_state(),
+            "best": best, "stale": stale, "log_offset": (folder / "train.log").stat().st_size,
+            "elapsed_seconds": elapsed_before + time.perf_counter() - segment_start})
+        completed = epoch
+        if (folder / "PAUSE_AFTER_EPOCH").exists():
+            raise SystemExit("Paused at a completed checkpoint")
+    if best is None:
+        raise RuntimeError("No validation checkpoint from the target phase")
+    atomic_save(folder / f"{model_args.model_name}_best.pth", best)
+    model.load_state_dict(best["net"])
+    if plus:
+        sampler.load_state_dict(best["sampler"])
+    test = graph_scores(model, loaders["test"], sampler if plus else None)
+    print(f"Best validation epoch: {best['epoch']}, test: {test['correct']}/{test['graphs']} = {test['acc']:.6f}")
+    return {"test_acc": test["acc"], "test_loss": test["loss"], "test": test, "best_epoch": best["epoch"],
+            "validation_acc": best["acc"], "completed_epochs": completed}
 
-        if is_best:
-            best_acc = eval_state['acc']
-            early_stop_count = 0
-        if is_best or epoch % train_args.save_epoch == 0:
-            save_best(ckpt_dir, epoch, gnnNets, model_args.model_name, eval_state['acc'],
-                        is_best, sampler if plus_active else None) #changes: protgnn+
-
-    print(f"The best validation accuracy is {best_acc}.")
-    # report test msg
-    #checkpoint = torch.load(os.path.join(ckpt_dir, f'{model_args.model_name}_best.pth')) #before
-    checkpoint = torch.load(os.path.join(ckpt_dir, f'{model_args.model_name}_best.pth'), weights_only=False) #after
-    gnnNets.update_state_dict(checkpoint['net'])
-    #addition for protgnn+
-    if plus_started: 
-        sampler.load_state_dict(checkpoint['sampler'])
-    test_state, _, _ = test_GC(dataloader['test'], gnnNets, criterion, sampler if plus_started else None) #added sampler
-    
-    print(f"Test: | Loss: {test_state['loss']:.3f} | Acc: {test_state['acc']:.3f}")
-    append_record("loss: {:.3f}, acc: {:.3f}".format(test_state['loss'], test_state['acc']))
-    return {"test_acc": test_state["acc"], "test_loss": test_state["loss"]} #addition
 
 
 def evaluate_GC(eval_dataloader, gnnNets, criterion, sampler=None):         #addition for protgnn+
@@ -542,4 +482,3 @@ if __name__ == '__main__':
     args = parser.parse_args()
     train_GC(args.clst, args.sep)
     
-

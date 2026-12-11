@@ -8,7 +8,8 @@ import os.path as osp
 from torch_geometric.datasets import MoleculeNet
 from torch_geometric.utils import dense_to_sparse
 from torch.utils.data import random_split, Subset
-from torch_geometric.data import Data, InMemoryDataset, DataLoader
+from torch_geometric.data import Data, InMemoryDataset
+from torch_geometric.loader import DataLoader
 
 
 def undirected_graph(data):

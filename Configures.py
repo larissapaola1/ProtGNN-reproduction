@@ -27,8 +27,8 @@ class GATParser():# hyper-parameter for gat model
 class ModelParser():
     def __init__(self):
         super().__init__()
-        #self.device: int = torch.device('cpu') #before
-        self.device: int = torch.device('cpu')  #after
+        self.device_id = 0
+        self.device = torch.device('cpu')
         self.model_name: str = 'gcn'
         self.checkpoint: str = './checkpoint'
         self.concate: bool = False                     # whether to concate the gnn features before mlp
@@ -54,11 +54,8 @@ class ModelParser():
             
 
     def process_args(self) -> None:
-        # self.device = torch.device('cpu')
-        if torch.cuda.is_available():
-            self.device = torch.device('cuda', self.device_id)
-        else:
-            pass
+        self.device = (torch.device('cuda', self.device_id)
+                       if torch.cuda.is_available() else torch.device('cpu'))
 
 
 class MCTSParser(DataParser, ModelParser):
@@ -99,6 +96,7 @@ class TrainParser():
                        'prototype_vectors': 3e-3}      # the learning rates of the joint training optimizer
         self.warm_epochs = 10                          
         self.proj_epochs = 100                         # the epoch to start mcts
+        self.projection_period = 50
         self.sampling_epochs = 100                     # the epoch to start sampling edges
         self.nearest_graphs = 10                       # number of graphs in projection
         self.sampler_lr = 0.005                        # my choice; the paper only says "SGD"
@@ -107,6 +105,7 @@ class TrainParser():
 
 data_args = DataParser()
 model_args = ModelParser()
+model_args.process_args()
 mcts_args = MCTSParser()
 reward_args = RewardParser()
 train_args = TrainParser()

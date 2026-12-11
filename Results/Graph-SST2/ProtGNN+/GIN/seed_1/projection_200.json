@@ -1,0 +1,148 @@
+[
+  {
+    "prototype": 0,
+    "class": 0,
+    "graph_id": 564,
+    "nodes": [
+      3,
+      4,
+      5,
+      10,
+      12,
+      13,
+      14
+    ],
+    "similarity": 9.58439638765185e-09
+  },
+  {
+    "prototype": 1,
+    "class": 0,
+    "graph_id": 564,
+    "nodes": [
+      3,
+      4,
+      5,
+      10,
+      12,
+      13,
+      14
+    ],
+    "similarity": 9.707115999901816e-09
+  },
+  {
+    "prototype": 2,
+    "class": 0,
+    "graph_id": 4233,
+    "nodes": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "similarity": 4.746766180119266e-08
+  },
+  {
+    "prototype": 3,
+    "class": 0,
+    "graph_id": 564,
+    "nodes": [
+      3,
+      4,
+      5,
+      10,
+      12,
+      13,
+      14
+    ],
+    "similarity": 9.584332438805632e-09
+  },
+  {
+    "prototype": 4,
+    "class": 0,
+    "graph_id": 24671,
+    "nodes": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      14,
+      16,
+      18
+    ],
+    "similarity": 1.1306876501748775e-07
+  },
+  {
+    "prototype": 5,
+    "class": 1,
+    "graph_id": 8825,
+    "nodes": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      14,
+      15
+    ],
+    "similarity": 7.136736979163061e-09
+  },
+  {
+    "prototype": 6,
+    "class": 1,
+    "graph_id": 30713,
+    "nodes": [
+      0
+    ],
+    "similarity": 8.166845866242056e-09
+  },
+  {
+    "prototype": 7,
+    "class": 1,
+    "graph_id": 8825,
+    "nodes": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      14,
+      15
+    ],
+    "similarity": 7.13679870756323e-09
+  },
+  {
+    "prototype": 8,
+    "class": 1,
+    "graph_id": 8825,
+    "nodes": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      14,
+      15
+    ],
+    "similarity": 7.136685464814718e-09
+  },
+  {
+    "prototype": 9,
+    "class": 1,
+    "graph_id": 18189,
+    "nodes": [
+      0,
+      5,
+      7,
+      9,
+      10,
+      16
+    ],
+    "similarity": 6.90429580174623e-09
+  }
+]

@@ -1,0 +1,9 @@
+# Versions used on the RTX 5090 Laptop. Install the cu130 PyTorch build first.
+torch==2.13.0
+torch-geometric==2.8.1
+numpy==2.5.4
+networkx==3.7
+scipy==1.18.1
+scikit-learn==1.7.1
+matplotlib==3.10.9
+tqdm==4.70.1

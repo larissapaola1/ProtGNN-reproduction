@@ -1,3 +1,4 @@
+from models.prototype_math import similarity as prototype_similarity, squared_distances
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -67,12 +68,15 @@ class GCNNet(nn.Module):
                                     bias=False)  # do not use bias
         assert (self.num_prototypes % output_dim == 0)
         # a onehot indication matrix for each prototype's class identity
-        self.prototype_class_identity = torch.zeros(self.num_prototypes,
-                                                    output_dim)
+        self.register_buffer(
+            "prototype_class_identity",
+            torch.zeros(self.num_prototypes, output_dim),
+            persistent=False,
+        )
         for j in range(self.num_prototypes):
             self.prototype_class_identity[j, j // model_args.num_prototypes_per_class] = 1
         # initialize the last layer
-        #before: self.set_last_layer_incorrect_connection(incorrect_strength=-0.5)
+
         #after: use the paper's 1/0 initialization for new ProtGNN+ runs.
         use_protgnn_plus = self.enable_prot and getattr(model_args, "enable_prot_plus", False)
         self.set_last_layer_incorrect_connection(incorrect_strength=0.0 if use_protgnn_plus else -0.5)
@@ -91,15 +95,13 @@ class GCNNet(nn.Module):
             + incorrect_class_connection * negative_one_weights_locations)
 
     def prototype_distances(self, x):
-        xp = torch.mm(x, torch.t(self.prototype_vectors))
-        distance = -2 * xp + torch.sum(x ** 2, dim=1, keepdim=True) + torch.t(
-            torch.sum(self.prototype_vectors ** 2, dim=1, keepdim=True))
-        similarity = torch.log((distance+1) / (distance + self.epsilon))
+        distance = squared_distances(x, self.prototype_vectors)
+        similarity = prototype_similarity(distance, self.epsilon)
         return similarity, distance
 
     def prototype_subgraph_distances(self, x, prototype):
         distance = torch.norm(x - prototype, p=2, dim=1, keepdim=True) ** 2
-        similarity = torch.log((distance + 1) / (distance + self.epsilon))
+        similarity = prototype_similarity(distance, self.epsilon)
         return similarity, distance
 
     #before: def forward(self, data, protgnn_plus=False, similarity=None):
@@ -192,12 +194,15 @@ class GCNNet_NC(nn.Module):
                                     bias=False)  # do not use bias
         assert (self.num_prototypes % output_dim == 0)
         # a onehot indication matrix for each prototype's class identity
-        self.prototype_class_identity = torch.zeros(self.num_prototypes,
-                                                    output_dim)
+        self.register_buffer(
+            "prototype_class_identity",
+            torch.zeros(self.num_prototypes, output_dim),
+            persistent=False,
+        )
         for j in range(self.num_prototypes):
             self.prototype_class_identity[j, j // model_args.num_prototypes_per_class] = 1
         # initialize the last layer
-        self.set_last_layer_incorrect_connection(incorrect_strength=-0.5)
+        self.set_last_layer_incorrect_connection(incorrect_strength=0.0)
 
     def set_last_layer_incorrect_connection(self, incorrect_strength):
         '''
@@ -213,15 +218,13 @@ class GCNNet_NC(nn.Module):
             + incorrect_class_connection * negative_one_weights_locations)
 
     def prototype_distances(self, x):
-        xp = torch.mm(x, torch.t(self.prototype_vectors))
-        distance = -2 * xp + torch.sum(x ** 2, dim=1, keepdim=True) + torch.t(
-            torch.sum(self.prototype_vectors ** 2, dim=1, keepdim=True))
-        similarity = torch.log((distance + 1) / (distance + self.epsilon))
+        distance = squared_distances(x, self.prototype_vectors)
+        similarity = prototype_similarity(distance, self.epsilon)
         return similarity, distance
 
     def prototype_subgraph_distances(self, x, prototype):
         distance = torch.norm(x - prototype, p=2, dim=1, keepdim=True) ** 2
-        similarity = torch.log((distance + 1) / (distance + self.epsilon))
+        similarity = prototype_similarity(distance, self.epsilon)
         return similarity, distance
 
     def forward(self, data):
