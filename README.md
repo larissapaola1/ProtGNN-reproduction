@@ -28,7 +28,7 @@ Paper: [ProtGNN: Towards Self-Explaining Graph Neural Networks](https://arxiv.or
 - Prototype layer enabled; `m = 5` prototypes per class.
 - Loss weights: `λ₁ = 0.10` for cluster loss, `λ₂ = 0.05` for separation loss, and `λ₃ = 0.01` for diversity loss.
 - Diversity threshold: `s_max = 0.3`.
-- Prototype projection: starts at epoch `T_p = 100`, then repeats every `τ = 50` epochs.
+- Prototype projection: `T_p = 100` and `τ = 50`. Algorithm 1 requires `t > T_p`, so the first projection is at epoch 150.
 - MCTS projection: `λ = 5`, 20 iterations, at most 10 child expansions per node, and `N_min = 5`.
 
 ### ProtGNN+
@@ -42,28 +42,16 @@ Paper: [ProtGNN: Towards Self-Explaining Graph Neural Networks](https://arxiv.or
 
 ## 2. Running experiments
 
-1. Open `Results/run_experiments.py` and choose the experiment by editing these constants near the top:
-   ```python
-   DATASET = "HIV"                    # e.g. "MUTAG", "bbbp", "Graph-SST2"
-   MODEL = "GCN"                      # "GCN", "GAT", or "GIN"
-   SEEDS = [1, 2, 3]
-   RUN_STEPS = ["ProtGNN"]            # "Original" or "ProtGNN"
-   ```
-   Use `RUN_STEPS = ["Original", "ProtGNN"]` to run both. ProtGNN+ is not fully implemented in this reproduction.
+Run from the repository root with the project environment activated:
 
-2. From the repository root, with the project environment activated, run:
-   ```bash
-   PYTHONPATH=. python3 ./Results/run_experiments.py
-   ```
+```bash
+python Results/run_experiments.py --dataset Graph-SST2 --model GIN \
+  --variants 'ProtGNN+' --seeds 1 2 3 --max-epochs 500 \
+  --results-dir Results_protgnn_plus_corrected
+python Results/collect_results.py --results-dir Results_protgnn_plus_corrected
+```
 
-3. Find each run’s log and checkpoints under `Results/<DATASET>/<VARIANT>/<MODEL>/seed_<SEED>/`. The runner also writes `summary.csv` and `summary.json` in the model folder. For example, the current HIV run writes under `Results/HIV/ProtGNN/GCN/`.
-
-4. To print the collected accuracy and runtime tables after runs finish, run:
-   ```bash
-   python3 ./Results/collect_results.py
-   ```
-
-   For a first-time HIV run, PyG downloads/processes the dataset under `datasets/`. BA-Shape is node classification; the runner selects `train_NC()` for it, and its node-classification model support differs from the graph-classification models.
+The runner accepts `--dataset`, `--model`, `--variants`, and `--seeds` independently. Use `--data-dir` to point to a shared datasets directory. Logs and checkpoints are stored under `<results-dir>/<dataset>/<variant>/<model>/seed_<seed>/`.
 
 ### Projections visualizer
 
@@ -148,11 +136,10 @@ It saves prototype subgraph images and `projection_manifest.json` under `project
 
 ## 4. Reproduction limits and deviations
 
-- The runner currently uses three seeds like the paper. Randomness might give different results.
-- `Results/run_experiments.py` runs only the dataset, backbone, and variants selected in its constants. Its current selection is `HIV`, `GCN`, and `ProtGNN`; edit the constants to run other combinations.
-- **ProtGNN+ is not fully implemented.** `ModelParser` and `TrainParser` do not define active ProtGNN+ sampling flags, and `train_GC` does not run the conditional subgraph-sampling training loop. The `hasattr` checks in the runner do not activate a real module; `warm_epochs=200` alone does not reproduce ProtGNN+.
-- The paper’s three-layer edge learner, SGD update for Eq. (14), and budget constraint are not wired into `train_GC`. Do not report ProtGNN+ accuracy or timing as reproduced until that training path is implemented.
-- Check each ProtGNN log for “Projection of prototype completed.” If early stopping ends a run before epoch 100, its prototypes were not projected.
+- The default seeds are 1, 2, and 3. The paper reports three runs on random splits.
+- ProtGNN+ supports graph classification. BA-Shapes node classification supports Original and ProtGNN, including node-level MCTS projection for ProtGNN. The node-level ProtGNN+ sampler is still missing.
+- The runner trains to the epoch cap with early stopping disabled. It selects the final checkpoint by validation accuracy. For ProtGNN+, only epochs after sampler warm-up are eligible.
+- Check for `projection_150.json` in the run directory to confirm that the first scheduled projection completed.
 - Runtime currently measures the full `train_GC` call, including data loading, training, projection, test evaluation, and checkpoint writing. Use the same timing method and machine for every method you compare.
 
 ## ProtGNN projection for disconnected BBBP graphs
@@ -375,3 +362,33 @@ This supports visualization of earlier 100-dimensional GAT ProtGNN+
 checkpoints. Start new 128-dimensional GAT ProtGNN+ training in a separate
 results directory because the old optimizer and model state have different
 tensor shapes.
+
+### Visualization checkpoint device
+
+`projections/projections.py` loads the checkpoint on CPU and now moves the
+restored model to the device used by its input graphs before running MCTS.
+
+```python
+# before: model.eval() ran directly after restoring the CPU checkpoint.
+model.to_device()  # after: align model weights and graph inputs.
+model.eval()
+```
+
+### t-SNE and prototype cosine charts
+
+`Results/tsne.py` restores the graph-level plotting script from the
+`tsne_update` revision. It uses pooled graph embeddings and the checkpoint's
+prototype vectors in a joint t-SNE. The cosine heatmap uses the original
+prototype vectors. It accepts a separate results directory and dataset
+directory so saved 500-epoch runs can be plotted directly.
+
+```bash
+python Results/tsne.py --dataset MUTAG --model GCN --seed 1 --checkpoint best \
+  --results-dir /path/to/Results_mac_MUTAG_ProtGNN_500 --data-dir /path/to/datasets
+```
+
+The figures are written under `<results-dir>/charts/<dataset>/<model>/seed_<seed>/`.
+The title shows the checkpoint's epoch and the saved test accuracy when
+the checkpoint is the one evaluated in the final test. For a checkpoint
+that predates the first MCTS projection, the title also identifies that stage.
+Gray heatmap cells mark undefined cosine similarity for zero prototype vectors.

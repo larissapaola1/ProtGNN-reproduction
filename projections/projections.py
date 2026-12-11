@@ -50,6 +50,8 @@ model_args.enable_prot_plus = VARIANT == "ProtGNN+" and (
 )  # after: keep the original GAT architecture for older 100-dimensional checkpoints
 model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
 model.update_state_dict(checkpoint["net"])
+# before: the CPU checkpoint was restored without moving the model.
+model.to_device()  # after: match the device used by graph inputs.
 model.eval()
 
 splits = get_dataloader(
