@@ -1,4 +1,6 @@
-# ProtGNN reproduction: research plan
+# Initial research plan
+
+This plan records the questions the team wrote down before the experiments. The completed sampler, sensitivity sweeps and new datasets are indexed in the [project overview](README.md). The proposed seed counts and timing study below describe the original scope.
 
 Paper: *ProtGNN: Towards Self-Explaining Graph Neural Networks* (Zhang et al., AAAI 2022), arXiv:2112.00911
 

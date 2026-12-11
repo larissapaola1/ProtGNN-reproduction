@@ -14,7 +14,9 @@ PROJECT_ROOT = (
 # before: the collector searched only the repository's Results directory.
 parser = argparse.ArgumentParser(description="Print experiment accuracy and runtime summaries.")
 parser.add_argument("--results-dir", type=Path, default=PROJECT_ROOT / "experiments")
-RESULTS_ROOT = parser.parse_args().results_dir.resolve()  # after
+parser.add_argument("--read-only", action="store_true", help="Print tables without writing summary files.")
+args = parser.parse_args()
+RESULTS_ROOT = args.results_dir.resolve()
 
 TEST_PATTERN = re.compile(
     r"Test:\s*\|\s*Loss:\s*([0-9.eE+-]+)\s*\|\s*Acc:\s*([0-9.eE+-]+)"
@@ -128,7 +130,7 @@ for (dataset, variant, model), runs in sorted(rows_by_group.items()):
 
     out_dir = RESULTS_ROOT / dataset / variant / model
     # The paper runner owns its summaries, including completion and validation metadata.
-    if (dataset, variant, model) not in result_groups:
+    if not args.read_only and (dataset, variant, model) not in result_groups:
         summary = {
             "dataset": dataset,
             "variant": variant,

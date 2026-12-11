@@ -14,14 +14,15 @@ Each axis varies one parameter while holding all others at baseline:
   m=5, clst=0.10, sep=0.05, div=0.01, smax=0.30, proto_seed=42
 
 Usage:
-    python experiments/sensitivity_analysis.py
+    python experiments/sensitivity_analysis.py --results-dir Results/rebuild/sensitivity
 
 Output:
-    experiments/sensitivity/<axis>/<param>/seed_<N>/train.log
-    experiments/sensitivity/<axis>/<param>/summary.json
-    experiments/sensitivity/all_results.json
+    <results-dir>/<axis>/<param>/seed_<N>/train.log
+    <results-dir>/<axis>/<param>/summary.json
+    <results-dir>/all_results.json
 """
 
+import argparse
 import json
 import os
 import random
@@ -66,7 +67,7 @@ SEP_VALUES       = [0.0, 0.01, 0.05, 0.10, 0.20]
 DIV_VALUES       = [0.0, 0.001, 0.01, 0.05, 0.10]
 PROTO_SEEDS      = [0, 7, 42, 123, 999]
 
-OUT_ROOT = SCRIPT_DIR / "sensitivity"
+DEFAULT_OUTPUT = PROJECT_ROOT / "Results" / "rebuild" / "sensitivity"
 
 # ---------------------------------------------------------------------------
 # Chemical property tables for MUTAG
@@ -342,7 +343,7 @@ def _build_mutag(feature_fn, cache_root):
 # Generic sweep runner
 # ---------------------------------------------------------------------------
 
-def run_sweep(axis_label, configs, feature_fn=None, feat_cache_root=None):
+def run_sweep(output_dir, axis_label, configs, feature_fn=None, feat_cache_root=None):
     """
     configs: list of dicts with keys:
         param_label, num_prototypes, clst, sep, div, smax, proto_seed
@@ -367,7 +368,7 @@ def run_sweep(axis_label, configs, feature_fn=None, feat_cache_root=None):
             data_args.dataset_name = DATASET
             train_args.max_epochs  = 500
 
-            out_dir = OUT_ROOT / axis_label / label / f"seed_{ds}"
+            out_dir = output_dir / axis_label / label / f"seed_{ds}"
             out_dir.mkdir(parents=True, exist_ok=True)
             train_args.save_dir = str(out_dir)
             log_path = out_dir / "train.log"
@@ -398,7 +399,7 @@ def run_sweep(axis_label, configs, feature_fn=None, feat_cache_root=None):
             records.append(rec); all_records.append(rec)
 
         summary = save_summary(
-            OUT_ROOT / axis_label / label,
+            output_dir / axis_label / label,
             ("param_label", label),
             records,
             extra={k: cfg.get(k, BASELINE[k])
@@ -415,51 +416,52 @@ def run_sweep(axis_label, configs, feature_fn=None, feat_cache_root=None):
 # Main
 # ---------------------------------------------------------------------------
 
-def main():
-    OUT_ROOT.mkdir(parents=True, exist_ok=True)
+def main(output_dir=DEFAULT_OUTPUT):
+    output_dir.mkdir(parents=True, exist_ok=True)
     all_records = []
 
     # Axis 1: number of prototypes
     print("\n=== Axis 1: number of prototypes ===")
-    all_records += run_sweep("num_prototypes", [
+    all_records += run_sweep(output_dir, "num_prototypes", [
         {"param_label": f"m={m}", "num_prototypes": m}
         for m in PROTOTYPE_COUNTS
     ])
 
     # Axis 2: cluster loss weight
     print("\n=== Axis 2: cluster loss weight (lambda1) ===")
-    all_records += run_sweep("lambda1_clst", [
+    all_records += run_sweep(output_dir, "lambda1_clst", [
         {"param_label": f"clst={v}", "clst": v}
         for v in CLST_VALUES
     ])
 
     # Axis 3: separation loss weight
     print("\n=== Axis 3: separation loss weight (lambda2) ===")
-    all_records += run_sweep("lambda2_sep", [
+    all_records += run_sweep(output_dir, "lambda2_sep", [
         {"param_label": f"sep={v}", "sep": v}
         for v in SEP_VALUES
     ])
 
     # Axis 4: diversity loss weight
     print("\n=== Axis 4: diversity loss weight (lambda3) ===")
-    all_records += run_sweep("lambda3_div", [
+    all_records += run_sweep(output_dir, "lambda3_div", [
         {"param_label": f"div={v}", "div": v}
         for v in DIV_VALUES
     ])
 
     # Axis 5: prototype initialisation seed
     print("\n=== Axis 5: prototype initialisation seed ===")
-    all_records += run_sweep("proto_seed", [
+    all_records += run_sweep(output_dir, "proto_seed", [
         {"param_label": f"proto_seed={s}", "proto_seed": s}
         for s in PROTO_SEEDS
     ])
 
     # Axis 6: feature vector configurations
     print("\n=== Axis 6: feature vector configurations ===")
-    feat_cache = OUT_ROOT / "feature_vectors" / "_cache"
+    feat_cache = output_dir / "feature_vectors" / "_cache"
     feat_cache.mkdir(parents=True, exist_ok=True)
     for feat_name, feat_fn in FEATURE_CONFIGS.items():
         all_records += run_sweep(
+            output_dir,
             "feature_vectors",
             [{"param_label": feat_name}],
             feature_fn      = feat_fn,
@@ -467,7 +469,7 @@ def main():
         )
 
     # Write consolidated output
-    all_path = OUT_ROOT / "all_results.json"
+    all_path = output_dir / "all_results.json"
     all_path.write_text(json.dumps(all_records, indent=2), encoding="utf-8")
     print(f"\nAll results written to {all_path}")
 
@@ -475,7 +477,7 @@ def main():
     print("\n--- Summary ---")
     print(f"{'Axis':<30} {'Param':<38} {'Mean Acc':>10} {'Std':>8}")
     print("-" * 90)
-    for axis_dir in sorted(OUT_ROOT.iterdir()):
+    for axis_dir in sorted(output_dir.iterdir()):
         if not axis_dir.is_dir() or axis_dir.name.startswith("_"):
             continue
         for param_dir in sorted(axis_dir.iterdir()):
@@ -492,4 +494,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Run the six MUTAG sensitivity sweeps.")
+    parser.add_argument("--results-dir", type=Path, default=DEFAULT_OUTPUT, help="Directory for new runs.")
+    main(parser.parse_args().results_dir)
