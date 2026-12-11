@@ -1,0 +1,151 @@
+[
+  {
+    "prototype": 0,
+    "class": 0,
+    "graph_id": 18,
+    "nodes": [
+      0,
+      2,
+      6,
+      7,
+      8,
+      9
+    ],
+    "similarity": 0.020964376628398895
+  },
+  {
+    "prototype": 1,
+    "class": 0,
+    "graph_id": 134,
+    "nodes": [
+      0,
+      1,
+      2,
+      10
+    ],
+    "similarity": 0.008753086440265179
+  },
+  {
+    "prototype": 2,
+    "class": 0,
+    "graph_id": 1,
+    "nodes": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "similarity": 0.02133331634104252
+  },
+  {
+    "prototype": 3,
+    "class": 0,
+    "graph_id": 134,
+    "nodes": [
+      0,
+      1,
+      2,
+      10
+    ],
+    "similarity": 0.00871522631496191
+  },
+  {
+    "prototype": 4,
+    "class": 0,
+    "graph_id": 38,
+    "nodes": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "similarity": 0.02231188863515854
+  },
+  {
+    "prototype": 5,
+    "class": 1,
+    "graph_id": 168,
+    "nodes": [
+      0,
+      1,
+      2,
+      12
+    ],
+    "similarity": 0.08500909060239792
+  },
+  {
+    "prototype": 6,
+    "class": 1,
+    "graph_id": 126,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20
+    ],
+    "similarity": 0.05421309918165207
+  },
+  {
+    "prototype": 7,
+    "class": 1,
+    "graph_id": 168,
+    "nodes": [
+      0,
+      1,
+      2,
+      12
+    ],
+    "similarity": 0.06066809222102165
+  },
+  {
+    "prototype": 8,
+    "class": 1,
+    "graph_id": 168,
+    "nodes": [
+      0,
+      1,
+      2,
+      12
+    ],
+    "similarity": 0.05355318635702133
+  },
+  {
+    "prototype": 9,
+    "class": 1,
+    "graph_id": 78,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.023554187268018723
+  }
+]

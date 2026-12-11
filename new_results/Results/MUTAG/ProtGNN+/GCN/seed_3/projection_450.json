@@ -1,0 +1,154 @@
+[
+  {
+    "prototype": 0,
+    "class": 0,
+    "graph_id": 75,
+    "nodes": [
+      2,
+      3,
+      9
+    ],
+    "similarity": 0.01593625918030739
+  },
+  {
+    "prototype": 1,
+    "class": 0,
+    "graph_id": 75,
+    "nodes": [
+      2,
+      3,
+      9
+    ],
+    "similarity": 0.016513532027602196
+  },
+  {
+    "prototype": 2,
+    "class": 0,
+    "graph_id": 154,
+    "nodes": [
+      1,
+      2,
+      3
+    ],
+    "similarity": 0.008714709430932999
+  },
+  {
+    "prototype": 3,
+    "class": 0,
+    "graph_id": 75,
+    "nodes": [
+      2,
+      3,
+      9
+    ],
+    "similarity": 0.01617758721113205
+  },
+  {
+    "prototype": 4,
+    "class": 0,
+    "graph_id": 38,
+    "nodes": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14
+    ],
+    "similarity": 0.14264853298664093
+  },
+  {
+    "prototype": 5,
+    "class": 1,
+    "graph_id": 78,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.027042163535952568
+  },
+  {
+    "prototype": 6,
+    "class": 1,
+    "graph_id": 78,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.02258453518152237
+  },
+  {
+    "prototype": 7,
+    "class": 1,
+    "graph_id": 78,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.021540477871894836
+  },
+  {
+    "prototype": 8,
+    "class": 1,
+    "graph_id": 120,
+    "nodes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      19,
+      21,
+      22,
+      24
+    ],
+    "similarity": 0.039910219609737396
+  },
+  {
+    "prototype": 9,
+    "class": 1,
+    "graph_id": 53,
+    "nodes": [
+      1,
+      2,
+      3,
+      14,
+      15,
+      16
+    ],
+    "similarity": 0.02081773802638054
+  }
+]

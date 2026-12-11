@@ -1,0 +1,75 @@
+{
+  "dataset": "MUTAG",
+  "variant": "Original",
+  "model": "GIN",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "requested_seeds": [
+    1,
+    2,
+    3
+  ],
+  "complete": true,
+  "runs": [
+    {
+      "test_acc": 0.9,
+      "test_loss": 0.2848150968551636,
+      "test": {
+        "loss": 0.2848150968551636,
+        "acc": 0.9,
+        "correct": 18,
+        "tied_logits": 0,
+        "graphs": 20
+      },
+      "best_epoch": 59,
+      "validation_acc": 1.0,
+      "completed_epochs": 500,
+      "seed": 1,
+      "run_id": "cb9be48dabebadbb6f7121021131e91fb27027abd6d3b00688df4ef96bc218c5",
+      "log_file": "seed_1/train.log",
+      "runtime_seconds": 212.059316707775
+    },
+    {
+      "test_acc": 0.75,
+      "test_loss": 0.5503247737884521,
+      "test": {
+        "loss": 0.5503247737884521,
+        "acc": 0.75,
+        "correct": 15,
+        "tied_logits": 0,
+        "graphs": 20
+      },
+      "best_epoch": 23,
+      "validation_acc": 1.0,
+      "completed_epochs": 500,
+      "seed": 2,
+      "run_id": "0327723a2db38e6c767f6668ff7464d0038eb9cfa46aa1c0d53d7c1bfcea4349",
+      "log_file": "seed_2/train.log",
+      "runtime_seconds": 189.16936245188117
+    },
+    {
+      "test_acc": 0.6,
+      "test_loss": 0.8264741897583008,
+      "test": {
+        "loss": 0.8264741897583008,
+        "acc": 0.6,
+        "correct": 12,
+        "tied_logits": 0,
+        "graphs": 20
+      },
+      "best_epoch": 4,
+      "validation_acc": 0.8888888888888888,
+      "completed_epochs": 500,
+      "seed": 3,
+      "run_id": "6d678afb169f2376cbcc4aa66e5ac0a71906aa5658190e3572c77e786bb9e67b",
+      "log_file": "seed_3/train.log",
+      "runtime_seconds": 173.09834077954292
+    }
+  ],
+  "mean_acc": 0.75,
+  "std_acc": 0.15000000000000002,
+  "mean_runtime_seconds": 191.44233997973302
+}

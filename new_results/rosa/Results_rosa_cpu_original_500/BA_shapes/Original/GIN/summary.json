@@ -1,0 +1,45 @@
+{
+  "dataset": "BA_shapes",
+  "variant": "Original",
+  "model": "GIN",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "requested_seeds": [
+    1,
+    2,
+    3
+  ],
+  "complete": true,
+  "runs": [
+    {
+      "test_acc": 0.8714285714285714,
+      "test_loss": 0.3799050748348236,
+      "seed": 1,
+      "run_id": "52f0d99776433ecb2f09c65a0dce84878f5afffa3ecfe16d53d7661ea5dad7b1",
+      "log_file": "seed_1/train.log",
+      "runtime_seconds": 29.924789829179645
+    },
+    {
+      "test_acc": 0.9428571428571428,
+      "test_loss": 0.20272977650165558,
+      "seed": 2,
+      "run_id": "7b423d1fda4ac7bed4a4efe225c165f801e1897a95f92350aacacfe68ceb2750",
+      "log_file": "seed_2/train.log",
+      "runtime_seconds": 10.89448372926563
+    },
+    {
+      "test_acc": 0.8571428571428571,
+      "test_loss": 0.33274009823799133,
+      "seed": 3,
+      "run_id": "1cd6695c98bd5d0c8e57dc9bb17cce2334ec3c69b64ab02453bc90e2dd49a37b",
+      "log_file": "seed_3/train.log",
+      "runtime_seconds": 23.815864684060216
+    }
+  ],
+  "mean_acc": 0.8904761904761904,
+  "std_acc": 0.045922146480918836,
+  "mean_runtime_seconds": 21.545046080835164
+}

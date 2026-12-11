@@ -1,0 +1,8 @@
+{
+  "test_acc": 0.8714285714285714,
+  "test_loss": 0.3799050748348236,
+  "seed": 1,
+  "run_id": "52f0d99776433ecb2f09c65a0dce84878f5afffa3ecfe16d53d7661ea5dad7b1",
+  "log_file": "seed_1/train.log",
+  "runtime_seconds": 29.924789829179645
+}

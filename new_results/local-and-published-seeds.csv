@@ -1,0 +1,23 @@
+source,dataset,variant,backbone,seed,status,test_accuracy,best_epoch,completed_epochs,runtime_seconds,artifact
+github,Graph-SST2,ProtGNN+,GIN,1,finished,0.8692362598144183,240,340,70149.2309731,github/549e3fc/Results/Graph-SST2/ProtGNN+/GIN/seed_1/result.json
+mac,Graph-SST2,ProtGNN,GCN,1,finished,0.8987865810135618,68,500,18046.24544320797,mac/Results_mac_ProtGNN_500/Graph-SST2/ProtGNN/GCN/seed_1/result.json
+mac,Graph-SST2,ProtGNN,GCN,2,finished,0.8979300499643112,90,500,22074.811441999977,mac/Results_mac_ProtGNN_500/Graph-SST2/ProtGNN/GCN/seed_2/result.json
+mac,Graph-SST2,ProtGNN,GCN,3,checkpoint evaluated; training stopped during epoch 500 projection,0.8915060670949322,61,499,,mac/Results_mac_ProtGNN_500/Graph-SST2/ProtGNN/GCN/seed_3/best_checkpoint_audit.json
+mac,MUTAG,ProtGNN,GAT,1,finished,0.8,150,500,175.96784299996216,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GAT/seed_1/result.json
+mac,MUTAG,ProtGNN,GAT,2,finished,0.7,15,500,166.67357270797947,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GAT/seed_2/result.json
+mac,MUTAG,ProtGNN,GAT,3,finished,0.6,44,500,186.31105575000402,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GAT/seed_3/result.json
+mac,MUTAG,ProtGNN,GCN,1,finished,0.75,82,500,102.64529100002255,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GCN/seed_1/result.json
+mac,MUTAG,ProtGNN,GCN,2,finished,0.8,180,500,115.99573262501508,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GCN/seed_2/result.json
+mac,MUTAG,ProtGNN,GCN,3,finished,0.6,20,500,122.72318320802879,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GCN/seed_3/result.json
+mac,MUTAG,ProtGNN,GIN,1,finished,0.65,134,500,132.95925754203927,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GIN/seed_1/result.json
+mac,MUTAG,ProtGNN,GIN,2,finished,0.8,207,500,137.40547720796894,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GIN/seed_2/result.json
+mac,MUTAG,ProtGNN,GIN,3,finished,0.65,59,500,178.92187120800372,mac/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GIN/seed_3/result.json
+mac,bbbp,ProtGNN,GAT,1,finished,0.7414634146341463,1,500,2727.997366750031,mac/Results_500epochs_components/bbbp/ProtGNN/GAT/seed_1/result.json
+mac,bbbp,ProtGNN,GAT,2,finished,0.7170731707317073,1,500,3048.442654167011,mac/Results_500epochs_components/bbbp/ProtGNN/GAT/seed_2/result.json
+mac,bbbp,ProtGNN,GAT,3,finished,0.7463414634146341,1,500,2853.596890207962,mac/Results_500epochs_components/bbbp/ProtGNN/GAT/seed_3/result.json
+mac,bbbp,ProtGNN,GCN,1,finished,0.7414634146341463,192,500,2051.5309329169686,mac/Results_500epochs_components/bbbp/ProtGNN/GCN/seed_1/result.json
+mac,bbbp,ProtGNN,GCN,2,finished,0.7658536585365854,368,500,2681.370109500014,mac/Results_500epochs_components/bbbp/ProtGNN/GCN/seed_2/result.json
+mac,bbbp,ProtGNN,GCN,3,finished,0.751219512195122,273,500,2452.349752957991,mac/Results_500epochs_components/bbbp/ProtGNN/GCN/seed_3/result.json
+mac,bbbp,ProtGNN,GIN,1,finished,0.8585365853658536,255,500,4473.865811042022,mac/Results_500epochs_components/bbbp/ProtGNN/GIN/seed_1/result.json
+mac,bbbp,ProtGNN,GIN,2,finished,0.8634146341463415,268,500,5132.425227291998,mac/Results_500epochs_components/bbbp/ProtGNN/GIN/seed_2/result.json
+mac,bbbp,ProtGNN,GIN,3,finished,0.848780487804878,307,500,4814.746217542037,mac/Results_500epochs_components/bbbp/ProtGNN/GIN/seed_3/result.json

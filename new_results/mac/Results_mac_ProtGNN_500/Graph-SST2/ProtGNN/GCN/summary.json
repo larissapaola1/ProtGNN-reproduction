@@ -1,0 +1,56 @@
+{
+  "dataset": "Graph-SST2",
+  "variant": "ProtGNN",
+  "model": "GCN",
+  "seeds": [
+    1,
+    2
+  ],
+  "requested_seeds": [
+    1,
+    2,
+    3
+  ],
+  "complete": false,
+  "runs": [
+    {
+      "test_acc": 0.8987865810135618,
+      "test_loss": 0.6931428981456988,
+      "test": {
+        "loss": 0.6931428981456988,
+        "acc": 0.8987865810135618,
+        "correct": 6296,
+        "tied_logits": 0,
+        "graphs": 7005
+      },
+      "best_epoch": 68,
+      "validation_acc": 0.9036264991433467,
+      "completed_epochs": 500,
+      "seed": 1,
+      "run_id": "77a11e08345cd089cf87cfc630a10d2c50b62188da206923e57ee1bf56037a46",
+      "log_file": "seed_1/train.log",
+      "runtime_seconds": 18046.24544320797
+    },
+    {
+      "test_acc": 0.8979300499643112,
+      "test_loss": 0.6931443814121766,
+      "test": {
+        "loss": 0.6931443814121766,
+        "acc": 0.8979300499643112,
+        "correct": 6290,
+        "tied_logits": 0,
+        "graphs": 7005
+      },
+      "best_epoch": 90,
+      "validation_acc": 0.9016276413478013,
+      "completed_epochs": 500,
+      "seed": 2,
+      "run_id": "e6eb5f6ec66bdba01c175b7a35f26133b3b6743f00a3f6ea4c620b6a8fed5611",
+      "log_file": "seed_2/train.log",
+      "runtime_seconds": 22074.811441999977
+    }
+  ],
+  "mean_acc": 0.8983583154889365,
+  "std_acc": 0.0006056589132218868,
+  "mean_runtime_seconds": 20060.528442603973
+}

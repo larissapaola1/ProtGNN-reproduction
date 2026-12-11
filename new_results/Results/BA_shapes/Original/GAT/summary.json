@@ -1,0 +1,45 @@
+{
+  "dataset": "BA_shapes",
+  "variant": "Original",
+  "model": "GAT",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "requested_seeds": [
+    1,
+    2,
+    3
+  ],
+  "complete": true,
+  "runs": [
+    {
+      "test_acc": 0.4714285714285714,
+      "test_loss": 1.3117297887802124,
+      "seed": 1,
+      "run_id": "d229d61217bc919193a8b83d9ce9082940270a471f167fea3c036ac420499804",
+      "log_file": "seed_1/train.log",
+      "runtime_seconds": 56.611303569749
+    },
+    {
+      "test_acc": 0.35714285714285715,
+      "test_loss": 1.348653793334961,
+      "seed": 2,
+      "run_id": "9778970ed8b95c69b9e3e79f420d85c30563ef0b87b9e1db3fa559ada016163e",
+      "log_file": "seed_2/train.log",
+      "runtime_seconds": 39.82483872305602
+    },
+    {
+      "test_acc": 0.44285714285714284,
+      "test_loss": 1.292030930519104,
+      "seed": 3,
+      "run_id": "5a559bad586970c0366ef7dabca2971682d6ca5bebf1560e658bcb2c69c90e95",
+      "log_file": "seed_3/train.log",
+      "runtime_seconds": 36.01420918200165
+    }
+  ],
+  "mean_acc": 0.4238095238095238,
+  "std_acc": 0.05947617141331807,
+  "mean_runtime_seconds": 44.15011715826889
+}

@@ -1,0 +1,34 @@
+
+[2026-12-10 17:27:47] BBBP ProtGNN GIN (seeds 1 2 3, max epochs 500)
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Starting ProtGNN / GIN / seed 1 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GIN/seed_1/train.log
+Completed seed 1: test 0.8585
+Starting ProtGNN / GIN / seed 2 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GIN/seed_2/train.log
+Completed seed 2: test 0.8634
+Starting ProtGNN / GIN / seed 3 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GIN/seed_3/train.log
+Completed seed 3: test 0.8488
+[2026-12-10 22:21:28] GIN completed
+
+[2026-12-10 22:21:28] BBBP ProtGNN GAT (seeds 1 2 3, max epochs 500)
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Starting ProtGNN / GAT / seed 1 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GAT/seed_1/train.log
+Completed seed 1: test 0.7415
+Starting ProtGNN / GAT / seed 2 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GAT/seed_2/train.log
+Completed seed 2: test 0.7171
+Starting ProtGNN / GAT / seed 3 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GAT/seed_3/train.log
+Completed seed 3: test 0.7463
+[2026-12-11 00:48:49] GAT completed
+
+[2026-12-11 00:48:49] BBBP ProtGNN GCN (seeds 1 2 3, max epochs 500)
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Starting ProtGNN / GCN / seed 1 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GCN/seed_1/train.log
+Completed seed 1: test 0.7415
+Starting ProtGNN / GCN / seed 2 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GCN/seed_2/train.log
+Completed seed 2: test 0.7659
+Starting ProtGNN / GCN / seed 3 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GCN/seed_3/train.log
+Completed seed 3: test 0.7512
+[2026-12-11 02:48:36] GCN completed
+[2026-12-11 02:48:36] Queue finished (exit status 0)

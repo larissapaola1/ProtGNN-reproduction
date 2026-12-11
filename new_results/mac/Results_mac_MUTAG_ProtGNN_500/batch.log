@@ -1,0 +1,32 @@
+
+Fri Dec 11 01:20:04 CET 2026  MUTAG ProtGNN GCN
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Starting ProtGNN / GCN / seed 1 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GCN/seed_1/train.log
+Completed seed 1: test 0.7500
+Starting ProtGNN / GCN / seed 2 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GCN/seed_2/train.log
+Completed seed 2: test 0.8000
+Starting ProtGNN / GCN / seed 3 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GCN/seed_3/train.log
+Completed seed 3: test 0.6000
+
+Fri Dec 11 01:25:48 CET 2026  MUTAG ProtGNN GIN
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Starting ProtGNN / GIN / seed 1 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GIN/seed_1/train.log
+Completed seed 1: test 0.6500
+Starting ProtGNN / GIN / seed 2 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GIN/seed_2/train.log
+Completed seed 2: test 0.8000
+Starting ProtGNN / GIN / seed 3 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GIN/seed_3/train.log
+Completed seed 3: test 0.6500
+
+Fri Dec 11 01:33:20 CET 2026  MUTAG ProtGNN GAT
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Starting ProtGNN / GAT / seed 1 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GAT/seed_1/train.log
+Completed seed 1: test 0.8000
+Starting ProtGNN / GAT / seed 2 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GAT/seed_2/train.log
+Completed seed 2: test 0.7000
+Starting ProtGNN / GAT / seed 3 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_MUTAG_ProtGNN_500/MUTAG/ProtGNN/GAT/seed_3/train.log
+Completed seed 3: test 0.6000
+
+Fri Dec 11 01:42:11 CET 2026  Batch finished with status 0

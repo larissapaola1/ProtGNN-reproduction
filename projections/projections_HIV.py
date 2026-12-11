@@ -35,7 +35,7 @@ model_args.enable_prot = True
 dataset = get_dataset(data_args.dataset_dir, DATASET, task=data_args.task)
 model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
 checkpoint_path = (
-    PROJECT_ROOT / "Results" / DATASET / VARIANT / MODEL
+    PROJECT_ROOT / "experiments" / DATASET / VARIANT / MODEL
     / f"seed_{SEED}" / f"{MODEL.lower()}_latest.pth"
 )
 if not checkpoint_path.is_file():

@@ -1,0 +1,5 @@
+/rosa/slurm-*.out
+/rosa-transfer-paths.txt
+*.pid
+experiment.lock
+PAUSE_AFTER_EPOCH

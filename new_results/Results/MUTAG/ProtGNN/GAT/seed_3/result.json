@@ -1,0 +1,18 @@
+{
+  "test_acc": 0.6,
+  "test_loss": 0.6523844718933105,
+  "test": {
+    "loss": 0.6523844718933105,
+    "acc": 0.6,
+    "correct": 12,
+    "tied_logits": 0,
+    "graphs": 20
+  },
+  "best_epoch": 44,
+  "validation_acc": 0.7777777777777778,
+  "completed_epochs": 500,
+  "seed": 3,
+  "run_id": "413a1ba336eefd0e276212d9e2254ba36b946a109f6390c88a9df1bdf3113a95",
+  "log_file": "seed_3/train.log",
+  "runtime_seconds": 186.31105575000402
+}

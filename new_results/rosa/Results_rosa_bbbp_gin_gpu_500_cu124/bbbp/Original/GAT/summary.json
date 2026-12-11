@@ -1,0 +1,75 @@
+{
+  "dataset": "bbbp",
+  "variant": "Original",
+  "model": "GAT",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "requested_seeds": [
+    1,
+    2,
+    3
+  ],
+  "complete": true,
+  "runs": [
+    {
+      "test_acc": 0.8341463414634146,
+      "test_loss": 0.4193732540781905,
+      "test": {
+        "loss": 0.4193732540781905,
+        "acc": 0.8341463414634146,
+        "correct": 171,
+        "tied_logits": 0,
+        "graphs": 205
+      },
+      "best_epoch": 449,
+      "validation_acc": 0.896551724137931,
+      "completed_epochs": 500,
+      "seed": 1,
+      "run_id": "18eb79826fef3d538ff1a260b54560f3cd487574febe23d20fa94cfdc8588093",
+      "log_file": "seed_1/train.log",
+      "runtime_seconds": 987.7203060239553
+    },
+    {
+      "test_acc": 0.8097560975609757,
+      "test_loss": 0.5232887081983613,
+      "test": {
+        "loss": 0.5232887081983613,
+        "acc": 0.8097560975609757,
+        "correct": 166,
+        "tied_logits": 0,
+        "graphs": 205
+      },
+      "best_epoch": 469,
+      "validation_acc": 0.8620689655172413,
+      "completed_epochs": 500,
+      "seed": 2,
+      "run_id": "97155ccc8ab0acf810a0000d442646f74988a4e446916f7f4e60d027607c3258",
+      "log_file": "seed_2/train.log",
+      "runtime_seconds": 1290.3617546330206
+    },
+    {
+      "test_acc": 0.8195121951219512,
+      "test_loss": 0.4514709705259742,
+      "test": {
+        "loss": 0.4514709705259742,
+        "acc": 0.8195121951219512,
+        "correct": 168,
+        "tied_logits": 0,
+        "graphs": 205
+      },
+      "best_epoch": 36,
+      "validation_acc": 0.8719211822660099,
+      "completed_epochs": 500,
+      "seed": 3,
+      "run_id": "d3030cd1ca11d3e8a0d9f3c47ab92eed4c0dbf3492bce74731d96855d326ee2d",
+      "log_file": "seed_3/train.log",
+      "runtime_seconds": 1063.8285534470342
+    }
+  ],
+  "mean_acc": 0.8211382113821138,
+  "std_acc": 0.012276153553285731,
+  "mean_runtime_seconds": 1113.9702047013368
+}

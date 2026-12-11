@@ -34,7 +34,7 @@ dataset = get_dataset(data_args.dataset_dir, DATASET, task=data_args.task)
 model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
 
 checkpoint_path = (
-    PROJECT_ROOT / "Results" / DATASET / VARIANT / MODEL
+    PROJECT_ROOT / "experiments" / DATASET / VARIANT / MODEL
     / f"seed_{SEED}" / f"{MODEL.lower()}_best.pth"
 )
 checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)

@@ -1,0 +1,138 @@
+[
+  {
+    "prototype": 0,
+    "class": 0,
+    "graph_id": 69,
+    "nodes": [
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.009486095979809761
+  },
+  {
+    "prototype": 1,
+    "class": 0,
+    "graph_id": 69,
+    "nodes": [
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.009319719858467579
+  },
+  {
+    "prototype": 2,
+    "class": 0,
+    "graph_id": 69,
+    "nodes": [
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.009316336363554
+  },
+  {
+    "prototype": 3,
+    "class": 0,
+    "graph_id": 69,
+    "nodes": [
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.009353427216410637
+  },
+  {
+    "prototype": 4,
+    "class": 0,
+    "graph_id": 174,
+    "nodes": [
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      17,
+      19
+    ],
+    "similarity": 0.03768482804298401
+  },
+  {
+    "prototype": 5,
+    "class": 1,
+    "graph_id": 53,
+    "nodes": [
+      2,
+      3,
+      9,
+      10,
+      15,
+      16
+    ],
+    "similarity": 0.016017384827136993
+  },
+  {
+    "prototype": 6,
+    "class": 1,
+    "graph_id": 120,
+    "nodes": [
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24
+    ],
+    "similarity": 0.12103628367185593
+  },
+  {
+    "prototype": 7,
+    "class": 1,
+    "graph_id": 62,
+    "nodes": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "similarity": 0.009240033105015755
+  },
+  {
+    "prototype": 8,
+    "class": 1,
+    "graph_id": 62,
+    "nodes": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "similarity": 0.00911563728004694
+  },
+  {
+    "prototype": 9,
+    "class": 1,
+    "graph_id": 62,
+    "nodes": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "similarity": 0.008639638312160969
+  }
+]

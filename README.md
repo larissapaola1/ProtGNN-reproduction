@@ -42,25 +42,27 @@ Paper: [ProtGNN: Towards Self-Explaining Graph Neural Networks](https://arxiv.or
 
 ## 2. Running experiments
 
-1. Open `Results/run_experiments.py` and choose the experiment by editing these constants near the top:
+The [reproduction results archive](new_results/) contains the saved run outputs and plots.
+
+1. Open `experiments/run_experiments.py` and choose the experiment by editing these constants near the top:
    ```python
-   DATASET = "HIV"                    # e.g. "MUTAG", "bbbp", "Graph-SST2"
-   MODEL = "GCN"                      # "GCN", "GAT", or "GIN"
+   DATASET = "bbbp"                   # e.g. "MUTAG", "HIV", "Graph-SST2"
+   MODEL = "GIN"                      # "GCN", "GAT", or "GIN"
    SEEDS = [1, 2, 3]
    RUN_STEPS = ["ProtGNN"]            # "Original" or "ProtGNN"
    ```
-   Use `RUN_STEPS = ["Original", "ProtGNN"]` to run both. ProtGNN+ is not fully implemented in this reproduction.
+   Use `RUN_STEPS = ["Original", "ProtGNN"]` to run both. You can also select the dataset, model, variants, seeds, and epoch cap with CLI flags. Run `python3 experiments/run_experiments.py --help` to see the options.
 
 2. From the repository root, with the project environment activated, run:
    ```bash
-   PYTHONPATH=. python3 ./Results/run_experiments.py
+   PYTHONPATH=. python3 ./experiments/run_experiments.py
    ```
 
-3. Find each run’s log and checkpoints under `Results/<DATASET>/<VARIANT>/<MODEL>/seed_<SEED>/`. The runner also writes `summary.csv` and `summary.json` in the model folder. For example, the current HIV run writes under `Results/HIV/ProtGNN/GCN/`.
+3. Find each run’s log and checkpoints under `experiments/<DATASET>/<VARIANT>/<MODEL>/seed_<SEED>/`. The runner also writes `summary.csv` and `summary.json` in the model folder. The default BBBP run writes under `experiments/bbbp/ProtGNN/GIN/`.
 
 4. To print the collected accuracy and runtime tables after runs finish, run:
    ```bash
-   python3 ./Results/collect_results.py
+   python3 ./experiments/collect_results.py
    ```
 
    For a first-time HIV run, PyG downloads/processes the dataset under `datasets/`. BA-Shape is node classification; the runner selects `train_NC()` for it, and its node-classification model support differs from the graph-classification models.
@@ -94,11 +96,11 @@ It saves prototype subgraph images and `projection_manifest.json` under `project
    - **BEFORE:** The code used 10 rollouts.
    - **FIX:** Set 20 iterations, `c_puct=5` (the paper’s MCTS `λ`), up to 10 child expansions, and `N_min=5`; the rollout count controls the MCTS loop.
 
-5. **Seeded graph-classification splits** (`Results/run_experiments.py:78`; `models/train_gnns.py:115–119`)
+5. **Seeded graph-classification splits** (`experiments/run_experiments.py:78`; `models/train_gnns.py:115–119`)
    - **BEFORE:** The loader used its default split seed of 5 for every run.
    - **FIX:** Pass the selected run seed to `get_dataloader`, so each recorded seed determines its split.
 
-6. **Per-run checkpoints** (`Results/run_experiments.py:81`; `models/train_gnns.py:125–129, 150–158`)
+6. **Per-run checkpoints** (`experiments/run_experiments.py:81`; `models/train_gnns.py:125–129, 150–158`)
    - **BEFORE:** Runs for the same dataset could overwrite each other’s checkpoints.
    - **FIX:** Set and create a separate checkpoint folder for each run, with the dataset folder as a fallback for standalone training.
 
@@ -106,27 +108,24 @@ It saves prototype subgraph images and `projection_manifest.json` under `project
    - **BEFORE:** `train_GC` printed test results but returned no metrics to the runner.
    - **FIX:** Return test accuracy and loss so `run_experiments.py` can store them in summaries.
 
-8. **Early-stopping patience** (`Configures.py:90`)
-   - **BEFORE:** Patience was 80 epochs.
-   - **FIX:** Set it to 100 to give training a chance to reach the first projection at epoch 100. The paper does not specify patience, so this is a reproduction choice.
+8. **Early stopping** (`experiments/run_experiments.py`)
+   - The experiment runner disables early stopping and selects the checkpoint by validation accuracy.
 
-9. **Maximum training epochs** (`Results/run_experiments.py:56–59`)
-   - **BEFORE:** The runner could use a different epoch limit.
-   - **FIX:** Set `train_args.max_epochs = 500`, matching the paper’s maximum; early stopping can still end a run sooner.
+9. **Maximum training epochs** (`experiments/run_experiments.py`)
+   - The runner defaults to 500 epochs per seed. Use `--max-epochs` to set a smaller cap.
 
-10. **Variant configuration** (`Results/run_experiments.py:30–53`)
-   - **BEFORE:** The runner did not consistently select the intended Original and ProtGNN settings.
-   - **FIX:** Set `enable_prot=False` for Original and `enable_prot=True` for ProtGNN; set ProtGNN+ warm-up to 200 epochs. ProtGNN+ sampling itself remains unimplemented, as described below.
+10. **Variant configuration** (`experiments/run_experiments.py`)
+   - Original uses the backbone classifier. ProtGNN uses prototype similarities. For graph classification, ProtGNN+ also trains the conditional sampler after 200 warm-up epochs.
 
-11. **Per-run training runtime** (`Results/run_experiments.py:82–90, 104–108, 112–130`)
+11. **Per-run training runtime** (`experiments/run_experiments.py:82–90, 104–108, 112–130`)
    - **BEFORE:** Elapsed runtime was not recorded in each run’s results.
    - **FIX:** Time the full `train_GC` call and save per-seed runtime and its mean.
 
-12. **Efficiency-results table** (`Results/collect_results.py:29–48, 63–71, 88–119, 141–158, 188–214`)
+12. **Efficiency-results table** (`experiments/collect_results.py:29–48, 63–71, 88–119, 141–158, 188–214`)
    - **BEFORE:** The collector printed only accuracy results.
    - **FIX:** Read stored runtimes and print a runtime table below the accuracy table; older runs without timing data show “no timing data.”
 
-13. **t-SNE dependency** (`Results/tsne.py:6, 126`)
+13. **t-SNE dependency** (`experiments/tsne.py:6, 126`)
    - **BEFORE:** Running t-SNE failed if scikit-learn was not installed.
    - **FIX:** Install it with `pip install scikit-learn`. It still needs to be added to `requirements.txt` for repeatable setup on another machine.
 
@@ -149,10 +148,9 @@ It saves prototype subgraph images and `projection_manifest.json` under `project
 ## 4. Reproduction limits and deviations
 
 - The runner currently uses three seeds like the paper. Randomness might give different results.
-- `Results/run_experiments.py` runs only the dataset, backbone, and variants selected in its constants. Its current selection is `HIV`, `GCN`, and `ProtGNN`; edit the constants to run other combinations.
-- **ProtGNN+ is not fully implemented.** `ModelParser` and `TrainParser` do not define active ProtGNN+ sampling flags, and `train_GC` does not run the conditional subgraph-sampling training loop. The `hasattr` checks in the runner do not activate a real module; `warm_epochs=200` alone does not reproduce ProtGNN+.
-- The paper’s three-layer edge learner, SGD update for Eq. (14), and budget constraint are not wired into `train_GC`. Do not report ProtGNN+ accuracy or timing as reproduced until that training path is implemented.
-- Check each ProtGNN log for “Projection of prototype completed.” If early stopping ends a run before epoch 100, its prototypes were not projected.
+- The default configuration is BBBP, GIN, and ProtGNN. Pass CLI flags to select another combination.
+- The ProtGNN+ sampler is implemented for graph classification. BA-Shapes uses the separate node-classification training path.
+- In the default schedule, the first prototype projection is at epoch 150. A run with a smaller epoch cap can finish before that step.
 - Runtime currently measures the full `train_GC` call, including data loading, training, projection, test evaluation, and checkpoint writing. Use the same timing method and machine for every method you compare.
 
 ## ProtGNN projection for disconnected BBBP graphs
@@ -192,67 +190,6 @@ from the original molecule.
 +     candidates, key=lambda candidate: (candidate[3], -len(candidate[2]))
 + )
 ```
-
-## Run the experiment matrix on USI Rosa
-
-[`tools/run_rosa.sh`](tools/run_rosa.sh) adds a Slurm array for the datasets
-present in this checkout. Each task uses one dataset, backbone, and variant,
-then runs seeds 1, 2, and 3 sequentially under the runner's existing group lock.
-Each seed has a 500-epoch limit with early stopping disabled.
-
-| Dataset | Original | ProtGNN |
-| --- | --- | --- |
-| BBBP, MUTAG, Graph-SST2, HIV, BA-2Motifs | GCN, GIN, GAT | GCN, GIN, GAT |
-| BA-Shapes | GCN, GIN, GAT | GCN, GIN, GAT |
-
-This gives 36 array tasks and 108 seed runs. To submit only the three
-BA-Shapes ProtGNN groups, use `sbatch --array=31,33,35 tools/run_rosa.sh`.
-Graph-Twitter is absent from the local data and the array. The runner records whether the Graph-SST2 bytes match
-the verified author file in each run's protocol.
-
-Connect to the USI network or VPN and sign in at `rosa.usi.ch`. Transfer the
-current source, including local changes, and the processed dataset folders.
-Create a Linux Python environment on Rosa using a compatible Python and the
-packages in `requirements.txt`. For GPU jobs, install a PyTorch CUDA build
-compatible with the allocated GPU and driver. Keep CPU and GPU results in
-separate directories because the runner records the device and package versions
-in the checkpoint protocol. See the [USI Rosa guide](https://www.ci.inf.usi.ch/research/resources/).
-
-From the repository root on Rosa, with the environment active:
-
-```bash
-bash tools/run_rosa.sh --list
-sinfo
-PROTGNN_MAX_EPOCHS=1 PROTGNN_RESULTS_DIR="$PWD/Results_rosa_smoke" \
-    sbatch --array=1 tools/run_rosa.sh
-sbatch tools/run_rosa.sh
-squeue -u "$USER"
-```
-
-Wait for the smoke job before submitting the full array. The default asks
-for four CPUs and 16 GB per task, a 24-hour wall-time limit, and up to four
-concurrent tasks. Adjust these Slurm options to your allocation. To use a
-GPU, check the partition and resource names with `sinfo`, then use the
-appropriate flags, for example:
-
-```bash
-PROTGNN_REQUIRE_CUDA=1 PROTGNN_RESULTS_DIR="$PWD/Results_rosa_gpu" \
-    sbatch --partition=gpu --gres=gpu:1 --array=1%1 tools/run_rosa.sh
-```
-
-This runs one full BBBP ProtGNN group to validate CUDA, including projection.
-Use `--array=0-35%2` for the full GPU array after the pilot. ProtGNN's search
-also uses CPU time and can take much longer than a normal training epoch.
-
-Slurm output goes to `slurm-protgnn-<job>_<task>.out`. Per-seed logs and
-checkpoints go under `Results_rosa/<dataset>/<variant>/<model>/seed_<seed>`
-by default, with a summary CSV and JSON in each model folder. For interrupted
-graph-classification runs, resubmit the same task with the same environment
-and results directory to reuse completed seeds and resume from the last
-recovery checkpoint. BA-Shapes can reuse completed seeds, but interrupted
-node-classification seeds restart. A half-finished prototype projection is
-repeated on resume. Use `PROTGNN_DATA_DIR`, `PROTGNN_RESULTS_DIR`, or
-`PROTGNN_PYTHON` to select a different data path, output path, or interpreter.
 
 ### BA-Shapes ProtGNN changes by file
 
@@ -309,8 +246,3 @@ cluster_cost, separation_cost, diversity = prototype_costs(
 )
 loss = loss + 0.1 * cluster_cost + 0.1 * separation_cost + 0.001 * diversity
 ```
-
-**`tools/run_rosa.sh`** removes the GIN/GAT exclusion and extends
-`#SBATCH --array=0-33%4` to `#SBATCH --array=0-35%4`. The BA-Shapes jobs
-use its supplied node masks and learn node prototypes. MCTS graph projection
-runs in the graph-classification path only.

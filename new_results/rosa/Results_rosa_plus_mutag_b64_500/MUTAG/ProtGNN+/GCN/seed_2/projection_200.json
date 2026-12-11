@@ -1,0 +1,150 @@
+[
+  {
+    "prototype": 0,
+    "class": 0,
+    "graph_id": 155,
+    "nodes": [
+      2,
+      3,
+      9,
+      10,
+      11
+    ],
+    "similarity": 0.013899281620979309
+  },
+  {
+    "prototype": 1,
+    "class": 0,
+    "graph_id": 155,
+    "nodes": [
+      2,
+      3,
+      9,
+      10,
+      11
+    ],
+    "similarity": 0.01341395266354084
+  },
+  {
+    "prototype": 2,
+    "class": 0,
+    "graph_id": 174,
+    "nodes": [
+      1,
+      2,
+      10,
+      11,
+      21
+    ],
+    "similarity": 0.01305810920894146
+  },
+  {
+    "prototype": 3,
+    "class": 0,
+    "graph_id": 174,
+    "nodes": [
+      2,
+      3,
+      8,
+      9,
+      14
+    ],
+    "similarity": 0.013040583580732346
+  },
+  {
+    "prototype": 4,
+    "class": 0,
+    "graph_id": 69,
+    "nodes": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      9,
+      11,
+      12,
+      13
+    ],
+    "similarity": 0.02826155349612236
+  },
+  {
+    "prototype": 5,
+    "class": 1,
+    "graph_id": 62,
+    "nodes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "similarity": 0.030020952224731445
+  },
+  {
+    "prototype": 6,
+    "class": 1,
+    "graph_id": 62,
+    "nodes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "similarity": 0.030637098476290703
+  },
+  {
+    "prototype": 7,
+    "class": 1,
+    "graph_id": 161,
+    "nodes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23
+    ],
+    "similarity": 0.08912228047847748
+  },
+  {
+    "prototype": 8,
+    "class": 1,
+    "graph_id": 62,
+    "nodes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "similarity": 0.030050203204154968
+  },
+  {
+    "prototype": 9,
+    "class": 1,
+    "graph_id": 62,
+    "nodes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "similarity": 0.03097434528172016
+  }
+]

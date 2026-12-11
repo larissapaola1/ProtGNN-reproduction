@@ -1,0 +1,19 @@
+
+Fri Dec 11 01:22:27 CET 2026  Graph-SST2 ProtGNN GCN
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Starting ProtGNN / GCN / seed 1 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_ProtGNN_500/Graph-SST2/ProtGNN/GCN/seed_1/train.log
+Completed seed 1: test 0.8988
+Starting ProtGNN / GCN / seed 2 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_ProtGNN_500/Graph-SST2/ProtGNN/GCN/seed_2/train.log
+Completed seed 2: test 0.8979
+Starting ProtGNN / GCN / seed 3 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_ProtGNN_500/Graph-SST2/ProtGNN/GCN/seed_3/train.log
+
+Fri Dec 11 15:56:21 CET 2026  Graph-SST2 ProtGNN GCN
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Completed seed 1: test 0.8988
+Completed seed 2: test 0.8979
+Starting ProtGNN / GCN / seed 3 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_ProtGNN_500/Graph-SST2/ProtGNN/GCN/seed_3/train.log
+/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Graph Deep Learning/Results_mac_ProtGNN_500/restart-20261211-155621.sh: line 15: 49964 Terminated: 15          "$python" -B -u Results/run_experiments.py --dataset "$dataset" --model "$model" --variants ProtGNN --seeds 1 2 3 --max-epochs 500 --data-dir "$repo/datasets" --results-dir "$output"
+
+Fri Dec 11 20:36:09 CET 2026  Batch finished with status 143

@@ -1,5 +1,0 @@
-
-[2026-12-10 17:27:47] BBBP ProtGNN GIN (seeds 1 2 3, max epochs 500)
-/Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
-  warnings.warn(
-Starting ProtGNN / GIN / seed 1 on cpu: /Users/paolalarissahernandezllamas/Documents/Documentos - Paola’s MacBook Pro/Fall 26/Generative AI/Working/ProtGNN/Results_500epochs_components/bbbp/ProtGNN/GIN/seed_1/train.log
