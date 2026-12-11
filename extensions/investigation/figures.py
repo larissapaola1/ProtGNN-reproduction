@@ -1,5 +1,4 @@
 """Render bridge examples from saved systems without writing into any results archive."""
-from shutil import copyfile
 
 import numpy as np
 import pandas as pd
@@ -14,13 +13,9 @@ def bridge_case(folder, figures, graphs, rows, success):
     candidates = rows[(rows.task == "query swaps") & (rows.model == "ProtGNN") & (rows.both_correct == success)]
     chosen = candidates.sort_values(["degree_matched", "seed", "pair_id"], ascending=[False, True, True])
     row = next(chosen.itertuples())
-    subdir = f"query_models/ProtGNN/seed_{row.seed}"
-    (figures / subdir).mkdir(parents=True, exist_ok=True)
-    for filename in ("best.pth", "training_exemplars.csv"):
-        copyfile(folder / subdir / filename, figures / subdir / filename)
     name = "query_swap_" + ("success" if success else "failure")
     terms, changed_edges, cases = [], [], []
-    make_case(figures, graphs, name, row, True, True, terms, changed_edges, cases)
+    make_case(folder, graphs, name, row, True, True, terms, changed_edges, cases, output_dir=figures)
     for saved_name, records, keys, fields in [
         ("margin_contributions", terms, ["member", "unit"], ["weight_difference", "activation", "contribution", "margin"]),
         ("edge_perturbations", changed_edges, ["member", "edge"], ["margin_effect", "components_after"]),

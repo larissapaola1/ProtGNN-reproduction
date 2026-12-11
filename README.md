@@ -1,14 +1,12 @@
-> **Reproduction copy.** This is a reproduction of ProtGNN for Graph Deep Learning.
-> Original repo: https://github.com/zaixizhang/ProtGNN
-# ProtGNN experimental settings and reproduction changes
+# ProtGNN reproduction and extensions
 
-This README first lists the settings reported in the paper, then explains how this reproduction applies them. Line numbers refer to the current code and may shift after edits.
+This Graph Deep Learning project reproduces [ProtGNN](https://arxiv.org/pdf/2112.00911) and extends the [authors’ implementation](https://github.com/zaixizhang/ProtGNN).
 
-Paper: [ProtGNN: Towards Self-Explaining Graph Neural Networks](https://arxiv.org/pdf/2112.00911)
+## Extension experiments on `new-datasets`
 
-## Extension experiments
+Start with the [executed notebook](notebooks/protgnn_extensions.ipynb). It tests whether ProtGNN can identify a bridge, classify a CIFAR-10 image represented as a graph, and detect a change in scripted answers under review.
 
-The executed notebook investigates bridges, CIFAR-10 images and scripted answers under review. The corrected runs use the group's protocol at commit `398bf7e`. The results include the original runs, matched comparisons across three seeds, per-example predictions and instructions to repeat the studies. [Notebook](notebooks/protgnn_extensions.ipynb) · [Corrected results and commands](Results/Corrected-Extensions/README.md) · [Historical results](Results/Extension-Summary/README.md)
+The [results and reproduction commands](Results/Corrected-Extensions/README.md) cover the corrected protocol and all three seeds. The [historical comparison](Results/Extension-Summary/README.md) records the earlier protocol.
 
 ## 1. Experimental settings reported in the paper
 
@@ -44,30 +42,15 @@ The executed notebook investigates bridges, CIFAR-10 images and scripted answers
 - The paper says SGD is used to optimize the sampling objective in Eq. (14).
 
 
-## 2. Running experiments
+## 2. Running the group experiments
 
-1. Open `Results/run_experiments.py` and choose the experiment by editing these constants near the top:
-   ```python
-   DATASET = "HIV"                    # e.g. "MUTAG", "bbbp", "Graph-SST2"
-   MODEL = "GCN"                      # "GCN", "GAT", or "GIN"
-   SEEDS = [1, 2, 3]
-   RUN_STEPS = ["ProtGNN"]            # "Original" or "ProtGNN"
-   ```
-   Use `RUN_STEPS = ["Original", "ProtGNN"]` to run both. ProtGNN+ is not fully implemented in this reproduction.
+The extension notebook and its commands are linked above. For the group's paper benchmarks, run the CLI from the repository root. The default on this branch is BBBP, GIN, ProtGNN and seeds 1–3. Give a separate output directory for a new run.
 
-2. From the repository root, with the project environment activated, run:
-   ```bash
-   PYTHONPATH=. python3 ./Results/run_experiments.py
-   ```
+```bash
+python Results/run_experiments.py --dataset bbbp --model GIN --variants ProtGNN --seeds 1 2 3 --results-dir Results/rebuild/paper
+```
 
-3. Find each run’s log and checkpoints under `Results/<DATASET>/<VARIANT>/<MODEL>/seed_<SEED>/`. The runner also writes `summary.csv` and `summary.json` in the model folder. For example, the current HIV run writes under `Results/HIV/ProtGNN/GCN/`.
-
-4. To print the collected accuracy and runtime tables after runs finish, run:
-   ```bash
-   python3 ./Results/collect_results.py
-   ```
-
-   For a first-time HIV run, PyG downloads/processes the dataset under `datasets/`. BA-Shape is node classification; the runner selects `train_NC()` for it, and its node-classification model support differs from the graph-classification models.
+The runner accepts `Original`, `ProtGNN` and `ProtGNN+`. The help description still names an earlier Graph-SST2 run. The command above sets the dataset, model and variant explicitly. Each seed writes its log and selected checkpoint under `<results-dir>/<dataset>/<variant>/<model>/seed_<seed>/`. The model folder contains the per-seed summary. [Group runner](Results/run_experiments.py)
 
 ### Projections visualizer
 
@@ -80,7 +63,9 @@ python3 ./projections/projections.py
 It saves prototype subgraph images and `projection_manifest.json` under `projections/results/<DATASET>/<VARIANT>/<MODEL>/seed_<SEED>/`. The current plotter supports MUTAG; HIV needs dataset-specific plotting support.
 
 
-## 3. Changes made in this reproduction: how we did it
+## 3. Earlier group changes
+
+The following notes and line references describe the group's earlier snapshot. Its sampler, projection schedule and runner later changed. [Original group notes at `02571fb`](https://github.com/larissapaola1/ProtGNN-reproduction/blob/02571fbd18d66f14e63a6d80658f382d94930d87/README.md)
 
 1. **Diversity-loss weight and threshold** (`models/train_gnns.py:208–217`)
    - **BEFORE:** The diversity-loss multiplier was `0.00`.
@@ -150,12 +135,8 @@ It saves prototype subgraph images and `projection_manifest.json` under `project
    - **BEFORE:** The wrapper expected four values, but GAT/GIN node-classification models return three (logits, probabilities, embeddings), causing an unpacking `ValueError`.
    - **FIX:** Accept either three or four values and use an empty prototype-distance list when the model returns three, allowing the Original node-classification path to continue.
 
-## 4. Reproduction limits and deviations
+## 4. Interpreting runs on this branch
 
-- The runner currently uses three seeds like the paper. Randomness might give different results.
-- `Results/run_experiments.py` runs only the dataset, backbone, and variants selected in its constants. Its current selection is `HIV`, `GCN`, and `ProtGNN`; edit the constants to run other combinations.
-- **ProtGNN+ is not fully implemented.** `ModelParser` and `TrainParser` do not define active ProtGNN+ sampling flags, and `train_GC` does not run the conditional subgraph-sampling training loop. The `hasattr` checks in the runner do not activate a real module; `warm_epochs=200` alone does not reproduce ProtGNN+.
-- The paper’s three-layer edge learner, SGD update for Eq. (14), and budget constraint are not wired into `train_GC`. Do not report ProtGNN+ accuracy or timing as reproduced until that training path is implemented.
-- Check each ProtGNN log for “Projection of prototype completed.” If early stopping ends a run before epoch 100, its prototypes were not projected.
-- Runtime currently measures the full `train_GC` call, including data loading, training, projection, test evaluation, and checkpoint writing. Use the same timing method and machine for every method you compare.
-
+- The group CLI defaults to 500 epochs with early stopping disabled. It selects the earliest checkpoint with the highest eligible validation accuracy. The Atlas and pilot runners set their own training budgets. [Trainer](models/train_gnns.py) · [Extension schedules and runtimes](Results/Corrected-Extensions/README.md)
+- Graph-level projection runs after epoch 100 at multiples of 50. The first eligible epoch is 150. Compare the selected epoch with the saved `projection_<epoch>.json` files when interpreting exemplars. [Projection code](models/train_gnns.py)
+- ProtGNN+ includes a conditional sampler for the current input. The group CLI enables it after the 200-epoch warm-up when that variant is selected. The bridge, CIFAR and behavioural extensions use the plain GCN and ProtGNN heads. [Sampler](models/protgnn_plus.py) · [Variant settings](Results/run_experiments.py)

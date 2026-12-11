@@ -3,3 +3,10 @@ datasets/
 __pycache__/
 .DS_Store
 add-ons/
+
+# Local notebook runs and optional Atlas training-resume snapshots
+/Results/rebuild/
+/notebooks/protgnn_extensions.replay.ipynb
+.ipynb_checkpoints/
+.pytest_cache/
+/Results/Corrected-Extensions/Atlas-Repeat/*/GCN/seed_*/recovery.pth

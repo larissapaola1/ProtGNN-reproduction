@@ -50,8 +50,10 @@ def fit(run, df, data, splits, seed, proto, epochs, batch_size, device):
     synchronize(device)
     start = time.perf_counter()
     history, audit, encoder_hash, _ = fit_development(
-        data, splits["train"], splits["val"], 10, seed, proto, epochs, batch_size, .005, device,
-        run / "gcn_best.pth", run / "training.log")
+        data, splits["train"], splits["val"], classes=10, seed=seed, proto=proto,
+        epochs=epochs, batch_size=batch_size, lr=0.005, device=device,
+        weights=run / "gcn_best.pth", log=run / "training.log",
+    )
     history.to_csv(run / "curves.csv", index=False)
     net, ckpt = restore(run, proto, device)
     synchronize(device)

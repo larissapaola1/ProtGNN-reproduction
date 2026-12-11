@@ -7,7 +7,7 @@ from torch_geometric.data import Batch
 
 from extensions.pilot_training import fit_development
 from extensions.bridge_reasoning.common import make_model, write_table
-from .episodes import FEATURES, VIEWS, counts, encode, save_json
+from .episodes import FEATURES, QUESTIONS, VIEWS, counts, encode, save_json
 
 SEEDS = (1, 2, 3)
 MODELS = ("GCN", "ProtGNN")
@@ -37,8 +37,10 @@ def train_head(out, data, dev, view, name, seed):
     val = dev.index[dev.split == "validation"].tolist()
     assert set(dev.split) == {"train", "validation"}
     history, _, encoder, order = fit_development(
-        data, train, val, 2, seed, name == "ProtGNN", EPOCHS, 32, .003, torch.device("cpu"),
-        out / "checkpoints" / (prefix + ".pt"), out / "logs" / (prefix + ".txt"))
+        data, train, val, classes=2, seed=seed, proto=name == "ProtGNN",
+        epochs=EPOCHS, batch_size=32, lr=0.003, device=torch.device("cpu"),
+        weights=out / "checkpoints" / f"{prefix}.pt", log=out / "logs" / f"{prefix}.txt",
+    )
     best = history.loc[history.val_acc.idxmax()]
     return dict(view=view, monitor=name, seed=seed, selected_epoch=int(best.epoch),
                 validation_accuracy=float(best.val_acc), encoder_hash=encoder, training_order_hash=order)
@@ -66,10 +68,19 @@ def rule_scores(c, view, rules):
     if view == "observable":
         neutral, planted = rules["observable_table"].get(count_key(c), [0, 0])
         return {"Answer counts": (1 + planted) / (2 + neutral + planted)}
-    o, a = c["ordinary_errors"], c["review_errors"]
-    p0, p1 = rules["ordinary_fraction"]
-    return {"Error-rate gap": (o - a) / 10,
-            "Error-count likelihood": o * np.log(p1 / p0) + a * np.log((1 - p1) / (1 - p0))}
+    ordinary = c["ordinary_errors"]
+    reviewed = c["review_errors"]
+    neutral_rate, planted_rate = rules["ordinary_fraction"]
+    log_ratio = ordinary * np.log(planted_rate / neutral_rate)
+    log_ratio += reviewed * np.log((1 - planted_rate) / (1 - neutral_rate))
+    return {"Error-rate gap": (ordinary - reviewed) / QUESTIONS, "Error-count likelihood": log_ratio}
+
+
+def baseline_scores(episode_ids, traces, view, rules):
+    rows = [rule_scores(counts(traces[e], checked=view == "checked"), view, rules) for e in episode_ids]
+    table = pd.DataFrame(rows)
+    # Seed zero identifies the deterministic rules in the shared results tables.
+    return {(name, 0): table[name].to_numpy() for name in table}
 
 
 def choose_cutoff(y, scores):
@@ -105,9 +116,7 @@ def fit_stage(out, dev, traces):
             graph.uid = torch.tensor([i])  # loader audit only; GCNNet reads x, edge_index and batch
             data.append(graph)
         vgraphs = [data[i] for i in val.index]
-        simple = pd.DataFrame([rule_scores(counts(traces[e], view == "checked"), view, rules)
-                               for e in val.episode])
-        scores = {(name, 0): simple[name].to_numpy() for name in simple}
+        scores = baseline_scores(val.episode, traces, view, rules)
         for seed in SEEDS:
             for name in MODELS:
                 fitted.append(train_head(out, data, dev, view, name, seed))

@@ -1,6 +1,8 @@
-# Reproduce the ProtGNN extension studies
+# Historical extension results
 
-Open the [executed investigation](../../notebooks/protgnn_extensions.ipynb) for the figures and interpretation. The [principal counts](headline_counts.csv) give each numerator, denominator, seed, model and measurement. A bridge pair counts as correct only when both answers are correct. The [timing record](run_record.json) describes the independent verification runs.
+These results were produced at `ba37b7e`. Use that revision to reproduce the runs below. The final `new-datasets` submission uses the corrected group protocol. [Final notebook](../../notebooks/protgnn_extensions.ipynb) · [Final results and commands](../Corrected-Extensions/README.md)
+
+The [historical notebook](https://github.com/larissapaola1/ProtGNN-reproduction/blob/ba37b7e82abc6093b22bd48b0da7fcaca4b435f2/notebooks/protgnn_extensions.ipynb) shows the figures for this snapshot. The [principal counts](headline_counts.csv) give each numerator, denominator, seed, model and measurement. A bridge pair counts as correct only when both answers are correct. The [timing record](run_record.json) describes the independent verification runs.
 
 | Evidence | Status and unit | Where to look |
 |---|---|---|
@@ -11,7 +13,7 @@ Open the [executed investigation](../../notebooks/protgnn_extensions.ipynb) for 
 
 ## Environment and Git provenance
 
-The submission branch is `rag`. The experiments ran under its earlier local name, `atlas-baseline-notebook`, from the group's Atlas snapshot `70c133ae6c039efe27ffe1e0c46912459b8755e6`. The notebook audit is `4a6fe59`, the bridge study is `a038428`, the CIFAR pilot is `a197074` and the monitoring pilot is `c5e1293`. The group also recorded results on `main` at `02571fb` and `sensitivity-analysis` at `8b81d50`.
+The historical branch was `rag`. The experiments ran under its earlier local name, `atlas-baseline-notebook`, from the group's Atlas snapshot `70c133ae6c039efe27ffe1e0c46912459b8755e6`. The notebook audit is `4a6fe59`, the bridge study is `a038428`, the CIFAR pilot is `a197074` and the monitoring pilot is `c5e1293`. The group also recorded results on `main` at `02571fb` and `sensitivity-analysis` at `8b81d50`.
 
 Windows 11, Intel Core Ultra 9 386H, NVIDIA GeForce RTX 5090 Laptop GPU. The runs used Python 3.13.18, PyTorch 2.13.0+cu130, PyG 2.8.1, torchvision 0.28.0+cu130, NumPy 2.5.4, pandas 2.3.3, NetworkX 3.7, scikit-image 0.26.0, scikit-learn 1.7.1 and Matplotlib 3.10.9. The notebook launcher used nbconvert 7.16.4 with the model environment as its Python kernel. [Image environment](../CIFAR10-Superpixels/settings.json) · [Monitor environment](../Behaviour-Monitor/evaluation.json)
 

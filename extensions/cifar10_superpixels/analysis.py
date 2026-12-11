@@ -1,5 +1,4 @@
 """Paired test scores and two traced decisions from the selected checkpoints."""
-import json
 import time
 
 import numpy as np

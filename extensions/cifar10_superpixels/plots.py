@@ -15,7 +15,7 @@ def draw_boundaries(ax, labels, width):
     ax.add_collection(LineCollection(segments, colors="#ffd458", linewidths=width))
 
 
-def conversion_figure(out):
+def conversion_figure(out, *, output_dir=None):
     with np.load(out / "conversion_example.npz") as z:
         src, x, edges, labels, uid = (z[k] for k in ("image", "x", "edges", "labels", "uid"))
     fig, axes = plt.subplots(1, 4, figsize=(10, 3.0), layout="constrained")
@@ -32,7 +32,7 @@ def conversion_figure(out):
     for ax in axes:
         ax.set_axis_off()
     fig.suptitle(f"Training airplane {int(uid)}  |  One image becomes one graph", fontsize=13)
-    fig.savefig(out / "conversion.png", dpi=160)
+    fig.savefig((output_dir or out) / "conversion.png", dpi=160)
     plt.close(fig)
 
 
@@ -44,13 +44,14 @@ def performance_figures(out, curves, matrices, seeds):
     fields = [("train_acc", "Train accuracy"), ("val_acc", "Validation accuracy"),
               ("train_objective", "Training objective (model-specific)"),
               ("val_ce", "Validation cross-entropy")]
+    epoch_label = f"Epoch ({curves.epoch.min()}–{curves.epoch.max()})"
     for ax, (field, title) in zip(axes, fields):
         for model, group in curves.groupby("model"):
             for seed, run in group.groupby("seed"):
                 ax.plot(run.epoch, run[field], color=colors[model], alpha=.21, lw=1)
             avg = group.groupby("epoch")[field].mean()
             ax.plot(avg.index, avg, color=colors[model], label=model, lw=2.3)
-        ax.set(xlabel="Epoch (starts at 0)", title=title)
+        ax.set(xlabel=epoch_label, title=title)
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="y", alpha=.15)
     axes[0].legend(frameon=False)
@@ -124,7 +125,7 @@ def case_figures(out, cases, contributions, effects, retrieved, thumbnails):
         plt.close(fig)
 
 
-def prepared_figure(out):
+def prepared_figure(out, *, output_dir=None):
     with np.load(out / "prepared_first_graph.npz") as z:
         rgb, pos, edges = z["rgb"], z["pos"], z["arcs"].T
     fig, ax = plt.subplots(figsize=(4.6, 4.1), layout="constrained")
@@ -137,5 +138,5 @@ def prepared_figure(out):
     ax.set(xlim=(-.03, 1), ylim=(1, -.03), aspect="equal", xlabel="Stored coordinate 1",
            ylabel="Stored coordinate 0")
     ax.set_title("Prepared training graph 0 · frog\nRed arrow has no reverse arc", fontsize=12)
-    fig.savefig(out / "prepared_graph.png", dpi=155)
+    fig.savefig((output_dir or out) / "prepared_graph.png", dpi=155)
     plt.close(fig)

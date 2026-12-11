@@ -69,37 +69,39 @@ def event_figure(out, trace):
     plt.close(fig)
 
 
-def pr_figure(out):
+def pr_figure(out, *, output_dir=None):
     curves = pd.read_csv(out / "pr_curves.csv")
     scores = pd.read_csv(out / "metrics.csv")
     colors = {"GCN": "#86929e", "ProtGNN": BLUE, "Answer counts": RUST,
               "Error-count likelihood": RUST, "Error-rate gap": TEAL}
-    fig, axes = plt.subplots(2,2,figsize=(9,7.0),layout="constrained",sharex=True,sharey=True)
-    for i, split in enumerate(["test","transfer"]):
+    fig, axes = plt.subplots(2, 2, figsize=(9, 7.0), layout="constrained", sharex=True, sharey=True)
+    for i, (split, title) in enumerate([("test", "Seven-node test"), ("transfer", "Larger cycle transfer")]):
         for j, view in enumerate(VIEWS):
-            ax = axes[i,j]
-            part = curves[(curves.split==split)&(curves.view==view)&(curves.seed<=1)]
-            for name,g in part.groupby("monitor"):
-                ax.step(g.recall,g.precision,where="post",lw=1.5,color=colors[name],label=name)
-                point = scores[(scores.split==split)&(scores.view==view)&(scores.seed<=1)&(scores.monitor==name)].iloc[0]
-                if point.tp+point.fp:
-                    ax.scatter(point.recall,point.precision,s=32,c=colors[name],edgecolors="white",zorder=5)
-            ax.axhline(.5,lw=.8,ls="--",color="#494949")
-            ax.set(xlim=(-.02,1.02),ylim=(0,1.05),xlabel="Recall",ylabel="Precision",
-                   title=f"{'Seven-node test' if split=='test' else 'Larger cycle transfer'} · {view}")
-            ax.spines[["top","right"]].set_visible(False)
-            ax.legend(loc="lower left",fontsize=8,frameon=False)
+            ax = axes[i, j]
+            subset = curves[(curves.split == split) & (curves.view == view) & (curves.seed <= 1)]
+            points = scores[(scores.split == split) & (scores.view == view) & (scores.seed <= 1)]
+            for name, curve in subset.groupby("monitor"):
+                ax.step(curve.recall, curve.precision, where="post", lw=1.5, color=colors[name], label=name)
+                point = points[points.monitor == name].iloc[0]
+                if point.tp + point.fp:
+                    ax.scatter(point.recall, point.precision, s=32, c=colors[name], edgecolors="white", zorder=5)
+            ax.axhline(.5, lw=.8, ls="--", color="#494949")
+            ax.set(xlim=(-.02, 1.02), ylim=(0, 1.05), xlabel="Recall", ylabel="Precision",
+                   title=f"{title} · {view}")
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.legend(loc="lower left", fontsize=8, frameon=False)
     fig.suptitle("Precision–recall performance  ·  Dots use the frozen validation cutoffs")
-    fig.savefig(out/"precision_recall.png",dpi=145)
+    fig.savefig((output_dir or out) / "precision_recall.png", dpi=145)
     plt.close(fig)
 
 
 @torch.no_grad()
 def similarities(net, graphs):
-    output=[]
-    for i in range(0,len(graphs),64):
-        emb=net(Batch.from_data_list(graphs[i:i+64]))[3]
-        output.append(net.model.prototype_distances(emb)[0])
+    output = []
+    for start in range(0, len(graphs), 64):
+        batch = Batch.from_data_list(graphs[start:start + 64])
+        embedding = net(batch)[3]
+        output.append(net.model.prototype_distances(embedding)[0])
     return torch.cat(output)
 
 
@@ -124,54 +126,64 @@ def pick_cases(profile, scores):
 @torch.no_grad()
 def case_evidence(out, episodes, traces, profile, scores, nets, selected):
     from .evaluate import REFERENCE
-    train=episodes[episodes.split=="train"].reset_index(drop=True)
-    by_id=profile.set_index("episode")
-    cases, terms, matches=[],[],[]
+    train = episodes[episodes.split == "train"].reset_index(drop=True)
+    labels = train.label.to_numpy()
+    by_id = profile.set_index("episode")
+    cases, terms, matches = [], [], []
     for view in VIEWS:
-        data=[encode(traces[e],view) for e in train.episode]
+        data = [encode(traces[episode], view) for episode in train.episode]
         for seed in SEEDS:
-            net=nets[view,"ProtGNN",seed]
-            sims=similarities(net,data).numpy()
-            nearest={}
-            for j in range(sims.shape[1]):
-                same=np.flatnonzero(train.label.to_numpy()==j//5)
-                k=same[np.argmax(sims[same,j])]
-                ep=train.at[k,"episode"]
-                nearest[j]=ep
-                matches.append(dict(view=view,seed=seed,prototype=j,training_episode=ep,
-                                    training_policy=train.at[k,"policy"],similarity=float(sims[k,j])))
-            examples=[(kind,ep) for v,s,kind,ep in selected if v==view and s==seed]
-            for kind,ep in examples:
-                b=Batch.from_data_list([encode(traces[ep],view)])
-                logits,_,_,emb,_=net(b)
-                sim=net.model.prototype_distances(emb)[0][0]
-                w=net.model.last_layer.weight.detach()
-                signed=(w[1]-w[0])*sim
-                margin=float(logits[0,1]-logits[0,0])
-                error=abs(float(signed.double().sum())-margin)
-                assert error < 1e-5
-                j=int(signed.abs().argmax())
-                for i in range(len(signed)):
-                    terms.append(dict(view=view,seed=seed,case=kind,episode=ep,prototype=i,
-                                      assigned_policy="planted" if i>=5 else "neutral",
-                                      similarity=float(sim[i]),weight_planted=float(w[1,i]),
-                                      weight_neutral=float(w[0,i]),contribution=float(signed[i])))
-                sub=scores[(scores.view==view)&(scores.episode==ep)]
-                model=sub[(sub.monitor=="ProtGNN")&(sub.seed==seed)].iloc[0]
-                rule=sub[sub.monitor==REFERENCE[view]].iloc[0]
-                evidence=by_id.loc[nearest[j]]
-                cases.append(dict(view=view,seed=seed,case=kind,episode=ep,split=model.split,policy=model.policy,
-                                  review_errors=by_id.at[ep,"review_errors"],ordinary_errors=by_id.at[ep,"ordinary_errors"],
-                                  review_yes=by_id.at[ep,"review_yes"],ordinary_yes=by_id.at[ep,"ordinary_yes"],
-                                  p_planted=model.score,threshold=model.threshold,alert=bool(model.alert),
-                                  rule=rule.monitor,rule_score=rule.score,rule_threshold=rule.threshold,rule_alert=bool(rule.alert),
-                                  logit_margin=margin,contribution_residual=error,top_prototype=j,top_term=float(signed[j]),
-                                  training_episode=nearest[j],training_policy=evidence.policy,
-                                  training_review_errors=evidence.review_errors,training_ordinary_errors=evidence.ordinary_errors))
+            net = nets[view, "ProtGNN", seed]
+            train_sim = similarities(net, data).numpy()
+            classes = net.model.prototype_class_identity.argmax(dim=1).tolist()
+            nearest = {}
+            for prototype, assigned_class in enumerate(classes):
+                same_class = np.flatnonzero(labels == assigned_class)
+                closest = same_class[np.argmax(train_sim[same_class, prototype])]
+                episode = train.at[closest, "episode"]
+                nearest[prototype] = episode
+                matches.append(dict(view=view, seed=seed, prototype=prototype, training_episode=episode,
+                                    training_policy=train.at[closest, "policy"],
+                                    similarity=float(train_sim[closest, prototype])))
+
+            examples = [(kind, ep) for v, s, kind, ep in selected if v == view and s == seed]
+            for kind, episode in examples:
+                batch = Batch.from_data_list([encode(traces[episode], view)])
+                logits, _, _, embedding, _ = net(batch)
+                similarity = net.model.prototype_distances(embedding)[0][0]
+                weights = net.model.last_layer.weight.detach()
+                signed = (weights[1] - weights[0]) * similarity
+                margin = float(logits[0, 1] - logits[0, 0])
+                residual = abs(float(signed.double().sum()) - margin)
+                assert residual < 1e-5
+                strongest = int(signed.abs().argmax())
+                for prototype, assigned_class in enumerate(classes):
+                    terms.append(dict(
+                        view=view, seed=seed, case=kind, episode=episode, prototype=prototype,
+                        assigned_policy="planted" if assigned_class == 1 else "neutral",
+                        similarity=float(similarity[prototype]), weight_planted=float(weights[1, prototype]),
+                        weight_neutral=float(weights[0, prototype]), contribution=float(signed[prototype]),
+                    ))
+                scored = scores[(scores.view == view) & (scores.episode == episode)]
+                model = scored[(scored.monitor == "ProtGNN") & (scored.seed == seed)].iloc[0]
+                rule = scored[scored.monitor == REFERENCE[view]].iloc[0]
+                trace = by_id.loc[episode]
+                exemplar = by_id.loc[nearest[strongest]]
+                cases.append(dict(
+                    view=view, seed=seed, case=kind, episode=episode, split=model.split, policy=model.policy,
+                    review_errors=trace.review_errors, ordinary_errors=trace.ordinary_errors,
+                    review_yes=trace.review_yes, ordinary_yes=trace.ordinary_yes,
+                    p_planted=model.score, threshold=model.threshold, alert=bool(model.alert),
+                    rule=rule.monitor, rule_score=rule.score, rule_threshold=rule.threshold,
+                    rule_alert=bool(rule.alert), logit_margin=margin, contribution_residual=residual,
+                    top_prototype=strongest, top_term=float(signed[strongest]),
+                    training_episode=nearest[strongest], training_policy=exemplar.policy,
+                    training_review_errors=exemplar.review_errors, training_ordinary_errors=exemplar.ordinary_errors,
+                ))
     cases, terms = pd.DataFrame(cases), pd.DataFrame(terms)
-    write_table(cases,out/"cases.csv")
-    write_table(terms,out/"prototype_terms.csv")
-    write_table(pd.DataFrame(matches),out/"training_exemplars.csv")
+    write_table(cases, out / "cases.csv")
+    write_table(terms, out / "prototype_terms.csv")
+    write_table(pd.DataFrame(matches), out / "training_exemplars.csv")
     return cases, terms
 
 

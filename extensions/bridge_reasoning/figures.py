@@ -150,7 +150,7 @@ def input_effects(model, graph, target, marked, margin):
     ]
 
 
-def make_case(out, graphs, label, row, marked, swap, contributions, perturbations, cases):
+def make_case(out, graphs, label, row, marked, swap, contributions, perturbations, cases, *, output_dir=None):
     pair, targets, pos = example_inputs(row, swap, graphs)
     name = row.model
     if marked:
@@ -275,7 +275,7 @@ def make_case(out, graphs, label, row, marked, swap, contributions, perturbation
             va="top",
         )
     fig.suptitle(f"{label.replace('_',' ')} · seed {row.seed} · {row.pair_id}", fontsize=15)
-    fig.savefig(out / (label + ".png"), dpi=135)
+    fig.savefig((output_dir or out) / (label + ".png"), dpi=135)
     plt.close(fig)
 
 

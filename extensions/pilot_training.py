@@ -23,6 +23,7 @@ def ids_hash(ids):
 
 class AuditedLoader(DataLoader):
     """Record the membership and order of the IDs actually submitted to the model."""
+
     def __init__(self, graphs, indices, split, batch_size, seed, audit):
         super().__init__(Subset(graphs, indices), batch_size=batch_size, shuffle=split == "train",
                          generator=torch.Generator().manual_seed(seed))
@@ -43,6 +44,7 @@ class AuditedLoader(DataLoader):
 
 
 def fit_development(graphs, train, val, classes, seed, proto, epochs, batch_size, lr, device, weights, log):
+    """Fit on the supplied indices and save the first best validation checkpoint."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -54,18 +56,19 @@ def fit_development(graphs, train, val, classes, seed, proto, epochs, batch_size
         "train": AuditedLoader(data, range(len(train)), "train", batch_size, seed, audit),
         "eval": AuditedLoader(data, range(len(train), len(data)), "val", batch_size, seed, audit),
     }
-    with TemporaryDirectory() as scratch, \
-         patch.multiple(model_args, model_name="gcn", device=device, enable_prot=proto, enable_prot_plus=False), \
-         patch.object(train_args, "save_dir", scratch, create=True), \
-         patch.multiple(train_args, max_epochs=epochs, early_stopping=epochs,
-                        learning_rate=lr, batch_size=batch_size):
+    with (
+        TemporaryDirectory() as scratch,
+        patch.multiple(model_args, model_name="gcn", device=device, enable_prot=proto, enable_prot_plus=False),
+        patch.object(train_args, "save_dir", scratch, create=True),
+        patch.multiple(train_args, max_epochs=epochs, early_stopping=epochs, learning_rate=lr, batch_size=batch_size),
+    ):
         net = GnnNets(data[0].num_node_features, classes, model_args)
         digest = hashlib.sha256()
         for value in net.model.gnn_layers.state_dict().values():
             digest.update(value.detach().cpu().numpy().tobytes())
         train_log = Path(scratch) / "train.log"
         with train_log.open("w", encoding="utf-8") as stream, redirect_stdout(stream):
-            result = train_gnns.train_GC(.10, .05, development=(data, loaders, net))
+            result = train_gnns.train_GC(clst=0.10, sep=0.05, development=(data, loaders, net))
         copyfile(train_log, log)
         copyfile(Path(scratch) / "gcn_best.pth", weights)
     history = pd.DataFrame(result["history"])

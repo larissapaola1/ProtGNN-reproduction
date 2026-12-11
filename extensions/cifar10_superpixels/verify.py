@@ -3,8 +3,9 @@ import numpy as np
 import pandas as pd
 import torch
 
+from extensions.pilot_training import ids_hash
 from .data import CLASSES, REPLAY_ATOL, convert, image_hash, load_graphs, sources, write_json
-from .train import ids_hash, predict, restore
+from .train import predict, restore
 
 
 def verify(out, cache, seeds):

@@ -16,10 +16,13 @@ Atlas exemplars were retrieved after selection. Three of the 15 bridge-class tra
 
 ## Reproduce
 
-Run from the repository root. The notebook uses the saved predictions, images, weights and episode traces. Use the Python environment recorded in [run_record.json](run_record.json). The historical group Atlas checkpoint files were trained on macOS with PyTorch 2.14.1. The corrected extensions ran on Windows with PyTorch 2.13.0+cu130, PyG 2.8.1, an Intel Core Ultra 9 386H and an RTX 5090 Laptop GPU.
+Run from the repository root in a Python 3.13 environment. The notebook replays the saved weights and draws its figures from committed data. It runs on CPU without downloading CIFAR or retraining. The command below saves `notebooks/protgnn_extensions.replay.ipynb` alongside the submitted notebook so its relative links work.
+
+The original group Atlas checkpoints used macOS and PyTorch 2.14.1. The extension fits used Windows, an Intel Core Ultra 9 386H and an RTX 5090 Laptop GPU for CIFAR. For the recorded GPU configuration, install the matching PyTorch 2.13.0 and torchvision 0.28.0 wheels with CUDA 13.0 support before installing the other dependencies. [Extension requirements](../../extensions/requirements.txt) · [Measured versions and runtimes](run_record.json)
 
 ```powershell
-python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=240 --inplace notebooks/protgnn_extensions.ipynb
+python -m pip install -r extensions/requirements.txt
+python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=240 --ExecutePreprocessor.record_timing=False --output-dir notebooks --output protgnn_extensions.replay.ipynb notebooks/protgnn_extensions.ipynb
 python -m pytest -q tests
 ```
 
@@ -33,7 +36,7 @@ python -m extensions.cifar10_superpixels.run --data-root "$cache" --output "$out
 python -m extensions.behaviour_monitor.run --bridge-results "$out/Bridge-Reasoning" --output "$out/Behaviour-Monitor" --replay-cuda
 ```
 
-The Atlas repeat trains all four variants from scratch. The optional second image run repeats all six fits and compares predictions on the same official test IDs. Then rebuild the summary and precision tables.
+The Atlas repeat trains all four variants from scratch. Each fit writes a validation-selected checkpoint and a latest checkpoint used to compare projection timing. The trainer also writes a local `recovery.pth` to resume interrupted training. The optional second image run repeats all six fits and compares predictions on the same official test IDs. Then rebuild the summary and precision tables.
 
 ```powershell
 python -m extensions.atlas_bridges.run --output "$out/Atlas-Repeat"

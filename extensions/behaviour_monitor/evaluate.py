@@ -10,7 +10,7 @@ from sklearn.metrics import average_precision_score, precision_recall_curve
 
 from extensions.bridge_reasoning.common import write_table
 from .episodes import VIEWS, counts, encode, save_json, shuffle_reviews, visible_hash
-from .fit import MODELS, SEEDS, predict, restore, rule_scores
+from .fit import MODELS, SEEDS, baseline_scores, predict, restore
 
 SHUFFLES = 32
 SHUFFLE_SEED = 9017
@@ -50,9 +50,7 @@ def predict_heldout(episodes, traces, rules, frozen, nets, shuffle_id):
     blocks = []
     for view in VIEWS:
         data = [encode(traces[e], view) for e in episodes.episode]
-        simple = pd.DataFrame([rule_scores(counts(traces[e], view == "checked"), view, rules)
-                               for e in episodes.episode])
-        scores = {(name, 0): simple[name].to_numpy() for name in simple}
+        scores = baseline_scores(episodes.episode, traces, view, rules)
         for seed in SEEDS:
             for name in MODELS:
                 scores[name, seed] = predict(nets[view, name, seed], data)

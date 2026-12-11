@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-from Configures import model_args, train_args
+from Configures import model_args
 from models import GnnNets
 from .atlas import add_cue, load_graphs
 from .audit import audit_predictions, score_predictions
