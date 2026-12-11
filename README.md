@@ -67,6 +67,25 @@ The [reproduction results archive](new_results/) contains the saved run outputs 
 
    For a first-time HIV run, PyG downloads/processes the dataset under `datasets/`. BA-Shape is node classification; the runner selects `train_NC()` for it, and its node-classification model support differs from the graph-classification models.
 
+### ProtGNN+ and embedding plots
+
+Use `--variants 'ProtGNN+'` to enable graph-level conditional sampling. Graph
+classification with GAT uses eight 16-channel attention heads for ProtGNN+,
+giving 128-dimensional node embeddings and prototypes for the sampler.
+Original and regular ProtGNN retain the existing GAT width.
+
+```bash
+python experiments/run_experiments.py --dataset Graph-SST2 --model GIN \
+  --variants 'ProtGNN+' --results-dir /path/to/graph-sst2-plus
+python experiments/collect_results.py --results-dir /path/to/graph-sst2-plus
+python experiments/tsne.py --dataset MUTAG --model GAT --seed 1 --checkpoint best \
+  --variant 'ProtGNN+' --results-dir new_results/Results
+```
+
+The plotting script saves a joint t-SNE and a prototype cosine heatmap.
+It can visualize historical 100-dimensional GAT ProtGNN+ checkpoints.
+Use a fresh results directory to train the 128-dimensional version.
+
 ### Projections visualizer
 
 After training a ProtGNN run, set `DATASET`, `MODEL`, `VARIANT = "ProtGNN"`, and `SEED` in `projections/projections.py` to match its checkpoint. From the repository root, run:

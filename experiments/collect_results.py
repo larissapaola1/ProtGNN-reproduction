@@ -1,3 +1,4 @@
+import argparse
 import csv
 import json
 import re
@@ -10,7 +11,10 @@ PROJECT_ROOT = (
     if Path(__file__).resolve().parent.name == "experiments"
     else Path(__file__).resolve().parent
 )
-RESULTS_ROOT = PROJECT_ROOT / "experiments"
+# before: the collector searched only the repository's Results directory.
+parser = argparse.ArgumentParser(description="Print experiment accuracy and runtime summaries.")
+parser.add_argument("--results-dir", type=Path, default=PROJECT_ROOT / "experiments")
+RESULTS_ROOT = parser.parse_args().results_dir.resolve()  # after
 
 TEST_PATTERN = re.compile(
     r"Test:\s*\|\s*Loss:\s*([0-9.eE+-]+)\s*\|\s*Acc:\s*([0-9.eE+-]+)"
@@ -195,7 +199,7 @@ for (dataset, variant, model), runs in sorted(rows_by_group.items()):
     })
 
 if not table_rows:
-    print("No experiment scores found under experiments/.")
+    print(f"No experiment scores found under {RESULTS_ROOT}.")
 else:
     headers = (
         ["Dataset", "Variant", "Model", "Seeds Done"]

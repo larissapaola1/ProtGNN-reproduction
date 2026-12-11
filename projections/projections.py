@@ -1,5 +1,6 @@
 import sys
 import json
+import math
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -21,7 +22,7 @@ MODEL = "GCN"           # "GCN", "GAT", or "GIN"
 VARIANT = "ProtGNN"
 SEED = 1
 
-if VARIANT != "ProtGNN":
+if VARIANT not in ("ProtGNN", "ProtGNN+"):
     raise ValueError("This script needs a ProtGNN checkpoint with learned prototypes.")
 
 projection_records = []
@@ -31,14 +32,21 @@ model_args.model_name = MODEL.lower()
 model_args.enable_prot = True
 
 dataset = get_dataset(data_args.dataset_dir, DATASET, task=data_args.task)
-model = GnnNets(dataset.num_node_features, int(dataset.num_classes), model_args)
-
 checkpoint_path = (
     PROJECT_ROOT / "experiments" / DATASET / VARIANT / MODEL
     / f"seed_{SEED}" / f"{MODEL.lower()}_best.pth"
 )
 checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-model.update_state_dict(checkpoint["net"])
+state = checkpoint["net"]
+num_classes = int(dataset.num_classes)
+prototype_vectors = state["model.prototype_vectors"]
+model_args.num_prototypes_per_class = prototype_vectors.size(0) // num_classes
+model_args.enable_prot_plus = VARIANT == "ProtGNN+" and (
+    model_args.model_name != "gat" or prototype_vectors.size(1) == 128
+)
+model = GnnNets(dataset.num_node_features, num_classes, model_args)
+model.update_state_dict(state)
+model.to_device()
 model.eval()
 
 splits = get_dataloader(
@@ -74,11 +82,11 @@ for proto_idx in range(int(dataset.num_classes) * model_args.num_prototypes_per_
             continue
 
         coalition, similarity, _ = mcts(
-            graph_data, model, model.model.prototype_vectors[proto_idx]
+            graph_data, model, model.model.prototype_vectors[proto_idx].detach()
         )
         matching_graphs += 1
 
-        if best is None or similarity > best[0]:
+        if math.isfinite(similarity) and (best is None or similarity > best[0]):
             best = (similarity, graph_idx, graph_data, coalition)
 
         if matching_graphs == 10:

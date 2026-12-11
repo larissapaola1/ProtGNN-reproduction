@@ -130,10 +130,9 @@ def _check_masking_outputs(gnnNets, batch):
 class ConditionalSubgraphSampler(nn.Module):
     """The edge MLP reported in Table 4.
 
-    For the paper's GCN/GIN setup, all three inputs are 128-dimensional,
-    giving the reported 384 -> 64 -> 8 -> 1 architecture. ``node_embedding_dim``
-    remains explicit so this module can also run with this repository's
-    100-dimensional multi-head GAT encoder.
+    The paper uses three 128-dimensional inputs, giving a
+    384 -> 64 -> 8 -> 1 architecture. The input sizes remain explicit
+    for compatibility with earlier 100-dimensional GAT samplers.
     """
 
     def __init__(self, node_embedding_dim=128, prototype_dim=128):

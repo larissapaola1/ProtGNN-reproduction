@@ -128,10 +128,12 @@ def main():
         raise FileNotFoundError("Supply the authors' processed Graph-SST2 data.pt with --data-dir")
     fingerprint = code_hash()
     aliases_file = Path(__file__).with_name("source_fingerprint_aliases.json")
-    legacy_fingerprint = None
+    compatible_fingerprints = ()
     if aliases_file.is_file():
-        legacy_fingerprint = json.loads(aliases_file.read_text(encoding="utf-8")).get(fingerprint)
+        compatible_fingerprints = json.loads(aliases_file.read_text(encoding="utf-8")).get(fingerprint, ())
     for variant in args.variants:
+        # Earlier GAT ProtGNN+ checkpoints used a different tensor shape.
+        legacy_fingerprints = () if variant == "ProtGNN+" and args.model == "GAT" else compatible_fingerprints
         configure_variant(variant)
         folder = args.results_dir.resolve() / args.dataset / variant / args.model
         folder.mkdir(parents=True, exist_ok=True)
@@ -170,9 +172,9 @@ def main():
                 properties = seed_dir / "protocol.json"
                 if properties.exists():
                     saved_protocol = json.loads(properties.read_text(encoding="utf-8"))
-                    if legacy_fingerprint and saved_protocol.get("source_sha256") == legacy_fingerprint:
-                        # Keep the original run ID for the verified folder migration.
-                        protocol["source_sha256"] = legacy_fingerprint
+                    saved_fingerprint = saved_protocol.get("source_sha256")
+                    if saved_fingerprint in legacy_fingerprints:
+                        protocol["source_sha256"] = saved_fingerprint
                     if saved_protocol != protocol:
                         raise RuntimeError(f"Existing protocol in {seed_dir} differs. Select another results directory.")
                 run_id = hashlib.sha256(json.dumps(protocol, sort_keys=True).encode()).hexdigest()
