@@ -2,7 +2,7 @@ arXiv:2112.00911v1 | MUTAG | ProtGNN+ | GCN | seed 1
 PyTorch 2.6.0+cu124 | cuda:0 | NVIDIA A100-PCIE-40GB
 Fresh initialization
 Loaded 188 graphs. Split sizes: {'train': 150, 'eval': 18, 'test': 20}
-/home/hernap/ProtGNN/.venv-plus-cu124/lib/python3.11/site-packages/torch_geometric/utils/_scatter.py:91: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+<project>/.venv-plus-cu124/lib/python3.11/site-packages/torch_geometric/utils/_scatter.py:91: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
   warnings.warn(
 Train Epoch:1 | Loss: 1.8485608 | Div: 17.029 | Acc: 0.600000
 Eval Epoch: 1 | Loss: 0.69046217 | Acc: 0.555556 | Ties: 0

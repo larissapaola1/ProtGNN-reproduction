@@ -1,9 +1,0 @@
-source,dataset,variant,backbone,evaluated_seeds,timed_seeds,finished_seeds,mean_test_percent,sample_sd_percent,mean_runtime_minutes
-github,Graph-SST2,ProtGNN+,GIN,1,1,1,86.9236,,1169.1538
-mac,Graph-SST2,ProtGNN,GCN,3,2,2,89.6074,0.3979,334.3421
-mac,MUTAG,ProtGNN,GAT,3,3,3,70.0000,10.0000,2.9386
-mac,MUTAG,ProtGNN,GCN,3,3,3,71.6667,10.4083,1.8965
-mac,MUTAG,ProtGNN,GIN,3,3,3,70.0000,8.6603,2.4960
-mac,bbbp,ProtGNN,GAT,3,3,3,73.4959,1.5681,47.9446
-mac,bbbp,ProtGNN,GCN,3,3,3,75.2846,1.2276,39.9181
-mac,bbbp,ProtGNN,GIN,3,3,3,85.6911,0.7451,80.1169

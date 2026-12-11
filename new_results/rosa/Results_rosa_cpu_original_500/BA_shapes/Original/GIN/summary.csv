@@ -1,4 +1,0 @@
-seed,best_epoch,validation_acc,test_acc,runtime_seconds,log_file
-1,,,0.8714285714285714,29.924789829179645,seed_1/train.log
-2,,,0.9428571428571428,10.89448372926563,seed_2/train.log
-3,,,0.8571428571428571,23.815864684060216,seed_3/train.log

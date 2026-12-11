@@ -1,9 +1,9 @@
 arXiv:2112.00911v1 | hiv | Original | GAT | seed 1
 PyTorch 2.6.0+cu124 | cpu | None
 Fresh initialization
-/home/hernap/ProtGNN/load_dataset.py:329: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+<project>/load_dataset.py:329: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
   dataset.data.x = dataset.data.x.float()
-/home/hernap/ProtGNN/load_dataset.py:331: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+<project>/load_dataset.py:331: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
   dataset.data.y = dataset.data.y.squeeze().long()
 Loaded 41120 graphs. Split sizes: {'train': 32896, 'eval': 4112, 'test': 4112}
 Train Epoch:1 | Loss: 0.16791079 | Div: 0 | Acc: 0.964373
