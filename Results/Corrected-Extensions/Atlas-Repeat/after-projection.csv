@@ -1,0 +1,2 @@
+variant,seed,epoch,observed_acc,masked_acc,aligned_acc,reversed_acc,balanced_acc,prediction_flip,nearest_proto_flip
+ProtGNN-Cue,1,220,0.6395348837209303,0.6395348837209303,0.6395348837209303,0.6162790697674418,0.5,0.023255813953488372,0.9534883720930233

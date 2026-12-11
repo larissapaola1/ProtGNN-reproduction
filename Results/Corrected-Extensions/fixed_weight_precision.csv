@@ -1,0 +1,22 @@
+task,seed,n,similarities,ratio_zeros,stable_zeros,changed_classes,maximum_probability_difference
+Atlas clean test,1,86,860,0,0,0,2.682209014892578e-07
+Edge-query test,1,2626,26260,0,0,0,8.940696716308594e-07
+CIFAR test,1,1000,50000,0,0,0,2.980232238769531e-07
+Monitor observable test,1,64,640,0,0,0,1.1920928955078125e-07
+Monitor observable transfer,1,48,480,0,0,0,8.940696716308594e-08
+Monitor checked test,1,64,640,0,0,0,1.1920928955078125e-07
+Monitor checked transfer,1,48,480,0,0,0,1.1920928955078125e-07
+Atlas clean test,2,86,860,0,0,0,1.7881393432617188e-07
+Edge-query test,2,2181,21810,0,0,0,6.854534149169922e-07
+CIFAR test,2,1000,50000,0,0,0,5.364418029785156e-07
+Monitor observable test,2,64,640,0,0,0,8.940696716308594e-08
+Monitor observable transfer,2,48,480,0,0,0,1.1920928955078125e-07
+Monitor checked test,2,64,640,0,0,0,1.1920928955078125e-07
+Monitor checked transfer,2,48,480,0,0,0,1.1920928955078125e-07
+Atlas clean test,3,86,860,0,0,0,1.7881393432617188e-07
+Edge-query test,3,2277,22770,0,0,0,6.556510925292969e-07
+CIFAR test,3,1000,50000,0,0,0,4.172325134277344e-07
+Monitor observable test,3,64,640,0,0,0,8.940696716308594e-08
+Monitor observable transfer,3,48,480,0,0,0,8.940696716308594e-08
+Monitor checked test,3,64,640,0,0,0,1.1920928955078125e-07
+Monitor checked transfer,3,48,480,0,0,0,8.940696716308594e-08

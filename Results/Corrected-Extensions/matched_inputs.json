@@ -1,0 +1,22 @@
+{
+  "Bridge-Reasoning/topologies.csv": 1119,
+  "Bridge-Reasoning/cycle_pairs.csv": 512,
+  "Bridge-Reasoning/edge_queries.csv": 13358,
+  "Bridge-Reasoning/query_splits.csv": 3357,
+  "CIFAR10-Superpixels/split_manifest.csv": 7000,
+  "CIFAR10-Superpixels/conversion_stats.csv": 7000,
+  "Behaviour-Monitor/episodes.csv": 360,
+  "Behaviour-Monitor/responses.csv": 7200,
+  "Behaviour-Monitor/graph_pools.csv": 485,
+  "Behaviour-Monitor/question_bank.csv": 5372,
+  "CIFAR10-Superpixels/seed_1/gcn/loader_audit.csv": 81,
+  "CIFAR10-Superpixels/seed_1/protgnn/loader_audit.csv": 81,
+  "CIFAR10-Superpixels/seed_2/gcn/loader_audit.csv": 81,
+  "CIFAR10-Superpixels/seed_2/protgnn/loader_audit.csv": 81,
+  "CIFAR10-Superpixels/seed_3/gcn/loader_audit.csv": 81,
+  "CIFAR10-Superpixels/seed_3/protgnn/loader_audit.csv": 81,
+  "monitor_training_orders": 12,
+  "CIFAR10-Superpixels/graphs.npz": "all features, edges, offsets and pixel maps match",
+  "Atlas-Bridges/graphs.csv": 853,
+  "Atlas-Bridges/splits.csv": 2559
+}

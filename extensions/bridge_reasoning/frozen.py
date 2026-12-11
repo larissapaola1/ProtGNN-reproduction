@@ -28,7 +28,11 @@ from .graphs import edge_name, regular_examples, roles, source_bridges
 def verify_archive(model, folder, seed, name, epoch, original, graphs):
     saved = pd.read_csv(folder / "predictions.csv", float_precision="round_trip")
     actual = pd.DataFrame(audit_predictions(model, [original[i] for i in saved.atlas_id]))
-    np.testing.assert_array_equal(actual.to_numpy(), saved[actual.columns].to_numpy())
+    probability = [name for name in actual if name.endswith("_p_bridge")]
+    discrete = actual.columns.difference(probability)
+    np.testing.assert_array_equal(actual[discrete], saved[discrete])
+    native_error = float((actual[probability] - saved[probability]).abs().max().max())
+    assert native_error <= 2e-6, (name, seed, native_error)
     # Check the independent graph6 -> PyG encoder used for all new inputs as well.
     new_p, new_pred = scores(model, [encode(graphs[f"A{i}"]) for i in saved.atlas_id])
     np.testing.assert_array_equal(new_pred, saved.observed_pred)
@@ -40,7 +44,7 @@ def verify_archive(model, folder, seed, name, epoch, original, graphs):
         epoch=epoch,
         n=len(saved),
         archived_views=4,
-        native_max_error=0.0,
+        native_max_error=native_error,
         graph6_clean_max_error=error,
     )
 

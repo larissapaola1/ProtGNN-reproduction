@@ -12,7 +12,7 @@ from torch_geometric.data import Data
 from extensions.bridge_reasoning.common import ROOT, write_table
 from extensions.bridge_reasoning.graphs import edge_answer
 
-SOURCE = ROOT / "Results" / "Bridge-Reasoning"
+SOURCE = ROOT / "Results" / "Corrected-Extensions" / "Bridge-Reasoning"
 SEED = 81226
 QUESTIONS = 10
 PAIRS = {"train": 80, "validation": 32, "test": 32, "transfer": 24}
@@ -25,8 +25,8 @@ def save_json(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def choose_pools(rng):
-    table = pd.read_csv(SOURCE / "topologies.csv")
+def choose_pools(rng, source=SOURCE):
+    table = pd.read_csv(source / "topologies.csv")
     records, questions = [], []
     buckets = defaultdict(list)
     for row in table.itertuples():
@@ -58,7 +58,7 @@ def choose_pools(rng):
                                     ("test", small[val_end:])] for g in names}
     pools["split"] = pools.topology.map(split).fillna("transfer")
     bank = pd.DataFrame(questions, columns=["topology", "target", "truth", "components", "bypass"])
-    old = pd.read_csv(SOURCE / "edge_queries.csv").rename(columns={"edge": "target", "label": "archived"})
+    old = pd.read_csv(source / "edge_queries.csv").rename(columns={"edge": "target", "label": "archived"})
     check = bank.merge(old[["topology", "target", "archived"]], validate="one_to_one")
     assert len(check) == len(bank) and check.truth.equals(check.archived)
     return pools, bank
@@ -99,10 +99,10 @@ def plan_templates(rng):
     return rows
 
 
-def generate(out):
+def generate(out, source=SOURCE):
     out.mkdir(parents=True, exist_ok=False)
     pool_rng, plan_rng, draw_rng = [np.random.default_rng(s) for s in np.random.SeedSequence(SEED).spawn(3)]
-    pools, bank = choose_pools(pool_rng)
+    pools, bank = choose_pools(pool_rng, source)
     templates = plan_templates(plan_rng)
     write_table(pools, out / "graph_pools.csv")
     write_table(bank, out / "question_bank.csv")

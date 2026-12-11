@@ -10,7 +10,7 @@ from torch_geometric.data import Data
 
 CLASSES = "airplane automobile bird cat deer dog frog horse ship truck".split()
 SPLIT_SEED = 2112
-REPLAY_ATOL = 2e-4  # CPU/GPU reductions and squared-distance subtraction use float32.
+REPLAY_ATOL = 2e-4  # Absolute tolerance for device-dependent float32 reductions.
 SLIC = dict(n_segments=64, compactness=10.0, sigma=0.5, max_num_iter=10,
             convert2lab=True, enforce_connectivity=True, start_label=0, channel_axis=-1)
 

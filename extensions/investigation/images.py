@@ -9,6 +9,7 @@ from torch_geometric.data import Batch
 
 from extensions.cifar10_superpixels.data import CLASSES, image_hash, load_graphs
 from extensions.cifar10_superpixels.train import restore
+from my_mcts import GraphSearch
 from .bridge import compare
 
 
@@ -73,6 +74,10 @@ def image_cases(folder, predictions):
     for record in retrieved:
         assert manifest.loc[record["uid"], "split"] == "train"
         assert all(0 <= node < record["nodes_total"] for node in record["nodes"])
+        region = GraphSearch(by_id[record["uid"]]).induced(tuple(record["nodes"]))
+        vector = net(Batch.from_data_list([region]))[3]
+        similarity = net.model.prototype_distances(vector)[0][0, record["prototype"]].item()
+        np.testing.assert_allclose(similarity, record["subgraph_similarity"], rtol=1e-5, atol=2e-7)
     for case in cases.itertuples():
         available = predictions[(predictions.model == "ProtGNN") & (predictions.seed == case.seed)
                                 & (predictions.correct == (case.case == "correct"))]

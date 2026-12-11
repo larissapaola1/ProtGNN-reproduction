@@ -19,17 +19,18 @@ def settings(out, device):
     packages = ["torch", "torchvision", "torch-geometric", "scikit-image", "numpy",
                 "pandas", "matplotlib", "scikit-learn", "networkx"]
     data.write_json(out / "settings.json", dict(
-        baseline_commit="a038428c36edd79da7c41968930fc0d7eb89abaa",
+        baseline_commit="398bf7eca53da2c9be3a5d7371e493b01d1faea8",
         benchmark_source_commit="b6c407712fa576e9699555e1e035d1e327ccae6c",
         python=platform.python_version(), packages={p: version(p) for p in packages},
         device=str(device), gpu=torch.cuda.get_device_name() if device.type == "cuda" else None,
         cpu_threads=2, seeds=SEEDS, epochs=EPOCHS, batch_size=128, learning_rate=.005,
         optimizer="Adam", weight_decay=0, encoder=[128, 128, 128], pooling="max",
-        checkpoint="first strict maximum of validation accuracy", warm_epochs=10,
-        first_projection_epoch=100, projection_interval=50, completed_projections=0,
-        prototypes_per_class=5, cluster=.10, separation=.05, off_class_l1=.0005, diversity=.01,
+        checkpoint="first strict maximum of validation accuracy", warm_epochs=0,
+        first_projection_epoch=150, projection_interval=50, completed_projections=0,
+        prototypes_per_class=5, cluster=.10, separation=.05, off_class_l1=0, off_class_initial_weight=0, mcts_exploration=5, diversity=.01,
         exemplar_candidates_per_shown_prototype=2, shortlist="top whole-graph similarity in assigned class",
-        exemplar_rollouts=3, exemplar_expand_children=3, exemplar_min_nodes=5, exemplar_max_nodes=10,
+        exemplar_rollouts=3, exemplar_expand_children=3, search_stops_at_nodes=5,
+        exemplar_selection="highest similarity among visited connected subgraphs, including the entire image",
         case_seed=1, case_rule="lowest official test index for each correctness outcome",
         input_ablation="replace all five standardized features of one region by zero; keep its edges"))
 

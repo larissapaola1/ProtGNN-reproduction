@@ -1,0 +1,15 @@
+{
+  "seed": 1,
+  "model": "ProtGNN",
+  "epochs": 40,
+  "batch_size": 128,
+  "device": "cuda",
+  "n_test": 1000,
+  "best_epoch": 29,
+  "val_accuracy": 0.379,
+  "accuracy": 0.366,
+  "macro_f1": 0.3543896600583465,
+  "train_val_test_seconds": 18.247362199996132,
+  "replay_seconds": 0.04121350002242252,
+  "encoder_hash": "1080134bf08072f14f49599d26d57fa238d4b580a1727f6061736e3a021a7b85"
+}

@@ -125,9 +125,9 @@ def explain(out, raw_root, df, graphs, preds, seed=1, candidates=2, rollouts=3, 
             matches.append(dict(case=name, prototype=j, uid=int(candidate.uid),
                                 source_split=candidate.source_split, image_id=int(candidate.image_id),
                                 assigned_class=CLASSES[j // 5], full_similarity=candidate.full_similarity,
-                                masked_similarity=r["similarity"], seconds=r["seconds"], nodes=r["nodes"],
+                                subgraph_similarity=r["similarity"], seconds=r["seconds"], nodes=r["nodes"],
                                 nodes_total=graphs[k].num_nodes, eligible_training_images=len(candidate_rows)))
-        best = max(matches, key=lambda row: (row["masked_similarity"], -row["uid"]))
+        best = max(matches, key=lambda row: (row["subgraph_similarity"], -row["uid"]))
         for match in matches:
             match["selected"] = match is best
             retrieved.append(match)

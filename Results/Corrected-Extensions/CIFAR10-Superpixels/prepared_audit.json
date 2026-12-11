@@ -1,0 +1,203 @@
+{
+  "train": {
+    "count": 45000,
+    "keys": [
+      "edge_attr",
+      "edge_index",
+      "pos",
+      "x",
+      "y"
+    ],
+    "ranges": {
+      "x": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "pos": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.96875,
+          0.96875
+        ]
+      ],
+      "edge_attr": [
+        [
+          0.0096282958984375
+        ],
+        [
+          1.0
+        ]
+      ]
+    },
+    "first_label": 6,
+    "first_nodes": 110,
+    "first_arcs": 880,
+    "first_reciprocated": 708,
+    "first_shapes": {
+      "y": [
+        1
+      ],
+      "x": [
+        110,
+        3
+      ],
+      "pos": [
+        110,
+        2
+      ],
+      "edge_index": [
+        2,
+        880
+      ],
+      "edge_attr": [
+        880
+      ]
+    },
+    "raw_label_sequence_matches": true
+  },
+  "val": {
+    "count": 5000,
+    "keys": [
+      "edge_attr",
+      "edge_index",
+      "pos",
+      "x",
+      "y"
+    ],
+    "ranges": {
+      "x": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "pos": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.96875,
+          0.96875
+        ]
+      ],
+      "edge_attr": [
+        [
+          0.0064239501953125
+        ],
+        [
+          1.0
+        ]
+      ]
+    },
+    "first_label": 6,
+    "first_nodes": 123,
+    "first_arcs": 984,
+    "first_reciprocated": 790,
+    "first_shapes": {
+      "y": [
+        1
+      ],
+      "x": [
+        123,
+        3
+      ],
+      "pos": [
+        123,
+        2
+      ],
+      "edge_index": [
+        2,
+        984
+      ],
+      "edge_attr": [
+        984
+      ]
+    },
+    "raw_label_sequence_matches": true
+  },
+  "test": {
+    "count": 10000,
+    "keys": [
+      "edge_attr",
+      "edge_index",
+      "pos",
+      "x",
+      "y"
+    ],
+    "ranges": {
+      "x": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "pos": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.96875,
+          0.96875
+        ]
+      ],
+      "edge_attr": [
+        [
+          0.00959014892578125
+        ],
+        [
+          1.0
+        ]
+      ]
+    },
+    "first_label": 3,
+    "first_nodes": 118,
+    "first_arcs": 944,
+    "first_reciprocated": 758,
+    "first_shapes": {
+      "y": [
+        1
+      ],
+      "x": [
+        118,
+        3
+      ],
+      "pos": [
+        118,
+        2
+      ],
+      "edge_index": [
+        2,
+        944
+      ],
+      "edge_attr": [
+        944
+      ]
+    },
+    "raw_label_sequence_matches": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "frozen_rules_sha256": "2527cd33f7247cdd69ebff0e3e8464c70cbb468eb84a36d9565b71c33fb48d73",
+  "shuffles": 32,
+  "shuffle_seed": 9017,
+  "paired_bootstrap": 1000,
+  "bootstrap_seed": 5521,
+  "baseline_commit": "398bf7eca53da2c9be3a5d7371e493b01d1faea8",
+  "python": "3.13.18",
+  "packages": {
+    "torch": "2.13.0+cu130",
+    "torch-geometric": "2.8.1",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "networkx": "3.7",
+    "scikit-learn": "1.7.1",
+    "matplotlib": "3.10.9"
+  },
+  "device": "CPU",
+  "primary_neural_seed": 1,
+  "trained_seeds": [
+    1,
+    2,
+    3
+  ],
+  "training_epochs": 60,
+  "batch_size": 32,
+  "adam_lr": 0.003,
+  "warm_epochs": 0,
+  "off_class_l1": 0,
+  "first_projection_epoch": 150
+}

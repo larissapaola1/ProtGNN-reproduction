@@ -13,7 +13,8 @@ from Configures import model_args
 from models import GnnNets
 
 ROOT = Path(__file__).resolve().parents[2]
-ATLAS = ROOT / "Results" / "Atlas-Bridges"
+ATLAS = ROOT / "Results" / "Atlas-Bridges-paper-faithful"
+ATLAS_COMMIT = "398bf7eca53da2c9be3a5d7371e493b01d1faea8"
 SEEDS = (1, 2, 3)
 MODELS = ("GCN", "ProtGNN")
 ATOL = 1e-4  # Absolute float32 tolerance for the full layer traces.

@@ -161,11 +161,11 @@ def evaluate(out):
     from importlib.metadata import version
     save_json(out / "evaluation.json", dict(frozen_rules_sha256=digest, shuffles=SHUFFLES,
               shuffle_seed=SHUFFLE_SEED, paired_bootstrap=1000, bootstrap_seed=5521,
-              baseline_commit="a197074b20e8b575fcb714a32a7ee5ee7a3e89e9",
+              baseline_commit="398bf7eca53da2c9be3a5d7371e493b01d1faea8",
               python=platform.python_version(), packages={p:version(p) for p in
               ["torch","torch-geometric","numpy","pandas","networkx","scikit-learn","matplotlib"]},
               device="CPU", primary_neural_seed=1, trained_seeds=list(SEEDS),
-              training_epochs=60, batch_size=32, adam_lr=.003, warm_epochs=10, first_projection_epoch=100))
+              training_epochs=60, batch_size=32, adam_lr=.003, warm_epochs=0, off_class_l1=0, first_projection_epoch=150))
     print(metrics[(metrics.monitor == "ProtGNN") & (metrics.seed == 1) & (metrics.shuffle == 0)]
           [["split","view","tp","fp","fn","tn","ap"]].to_string(index=False))
 

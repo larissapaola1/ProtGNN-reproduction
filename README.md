@@ -8,7 +8,7 @@ Paper: [ProtGNN: Towards Self-Explaining Graph Neural Networks](https://arxiv.or
 
 ## Extension experiments
 
-Can ProtGNN recognise a bridge, classify a photograph from its colour regions, or detect a change in answers under review? The executed notebook follows all three experiments. The results index links the predictions, checkpoints and commands to reproduce each one. [Open the notebook](notebooks/protgnn_extensions.ipynb) · [Results and reproduction commands](Results/Extension-Summary/README.md)
+The executed notebook investigates bridges, CIFAR-10 images and scripted answers under review. The corrected runs use the group's protocol at commit `398bf7e`. The results include the original runs, matched comparisons across three seeds, per-example predictions and instructions to repeat the studies. [Notebook](notebooks/protgnn_extensions.ipynb) · [Corrected results and commands](Results/Corrected-Extensions/README.md) · [Historical results](Results/Extension-Summary/README.md)
 
 ## 1. Experimental settings reported in the paper
 

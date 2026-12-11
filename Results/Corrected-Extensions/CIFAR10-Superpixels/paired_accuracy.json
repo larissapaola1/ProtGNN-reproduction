@@ -1,0 +1,10 @@
+{
+  "protgnn_minus_gcn": -0.041333333333333326,
+  "interval_95": [
+    -0.064,
+    -0.01933333333333333
+  ],
+  "draws": 3000,
+  "unit": "test image, stratified by class; model seeds fixed",
+  "seed": 2112
+}

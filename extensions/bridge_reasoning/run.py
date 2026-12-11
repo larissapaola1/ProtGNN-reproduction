@@ -13,7 +13,7 @@ import torch
 import torch_geometric
 
 from . import analysis, edge_query, figures, frozen, prepare
-from .common import ATLAS, ATOL, DIRECTION_TOL, SEEDS
+from .common import ATLAS, ATLAS_COMMIT, ATOL, DIRECTION_TOL, SEEDS
 
 
 def write_settings(out):
@@ -23,7 +23,8 @@ def write_settings(out):
             path = ATLAS / variant / "GCN" / f"seed_{seed}" / "gcn_best.pth"
             weights[path.relative_to(ATLAS).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     values = dict(
-        atlas_commit="70c133ae6c039efe27ffe1e0c46912459b8755e6",
+        atlas_commit=ATLAS_COMMIT,
+        atlas_results=ATLAS.name,
         notebook_start_commit="4a6fe59169302708c187d018a84d1613aeab6e6a",
         seeds=list(SEEDS),
         archived_checkpoint_sha256=weights,

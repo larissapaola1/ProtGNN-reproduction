@@ -1,21 +1,11 @@
 """Fit the group's existing GCN and ProtGNN on development episodes only."""
-import hashlib
-import random
-from contextlib import ExitStack, redirect_stdout
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
-
 import numpy as np
 import pandas as pd
 import torch
 from sklearn.metrics import average_precision_score
-from torch.utils.data import Subset
 from torch_geometric.data import Batch
-from torch_geometric.loader import DataLoader
 
-from Configures import model_args, train_args, data_args
-from models import train_gnns
+from extensions.pilot_training import fit_development
 from extensions.bridge_reasoning.common import make_model, write_table
 from .episodes import FEATURES, VIEWS, counts, encode, save_json
 
@@ -41,57 +31,17 @@ def restore(out, view, name, seed):
     return model.eval()
 
 
-class Episodes(list):
-    num_classes = 2
-
-    @property
-    def num_node_features(self):
-        return self[0].x.shape[1]
-
-
 def train_head(out, data, dev, view, name, seed):
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
     prefix = f"{view}_{name}_{seed}"
     train = dev.index[dev.split == "train"].tolist()
     val = dev.index[dev.split == "validation"].tolist()
     assert set(dev.split) == {"train", "validation"}
-    order = []
-    class TrainLoader(DataLoader):
-        def __iter__(self):
-            seen = []
-            for batch in super().__iter__():
-                seen.extend(batch.row.tolist())
-                yield batch
-            assert sorted(seen) == sorted(train)
-            order.extend(seen)
-
-    def loaders(dataset, batch_size, **kwargs):
-        assert dataset is data
-        fit = TrainLoader(Subset(data, train), batch_size=batch_size, shuffle=True,
-                          generator=torch.Generator().manual_seed(seed))
-        valid = DataLoader(Subset(data, val), batch_size=batch_size, shuffle=False)
-        # The group's final diagnostic also consumes validation. The held-out sets live elsewhere.
-        return {"train": fit, "eval": valid, "test": valid}
-
-    log = out / "logs" / (prefix + ".txt")
-    with TemporaryDirectory() as tmp, ExitStack() as ctx:
-        ctx.enter_context(patch.multiple(train_gnns, get_dataset=lambda *a, **kw: data,
-                                         get_dataloader=loaders, append_record=lambda s: None))
-        ctx.enter_context(patch.multiple(model_args, enable_prot=name=="ProtGNN", device=torch.device("cpu")))
-        ctx.enter_context(patch.multiple(data_args, dataset_name="Oversight episodes", seed=seed))
-        ctx.enter_context(patch.multiple(train_args, batch_size=32, learning_rate=.003,
-                                         max_epochs=EPOCHS, early_stopping=EPOCHS, save_dir=tmp, create=True))
-        with log.open("w", encoding="utf-8") as stream, redirect_stdout(stream):
-            train_gnns.train_GC(clst=.10, sep=.05)
-        ckpt = torch.load(Path(tmp) / "gcn_best.pth", weights_only=False, map_location="cpu")
-        torch.save(dict(net=ckpt["net"], epoch=int(ckpt["epoch"]), val_accuracy=float(ckpt["acc"])),
-                   out / "checkpoints" / (prefix + ".pt"))
-    assert len(order) == EPOCHS * len(train)
-    return dict(view=view, monitor=name, seed=seed, selected_epoch=int(ckpt["epoch"]),
-                validation_accuracy=float(ckpt["acc"]),
-                training_order_hash=hashlib.sha256(np.asarray(order, dtype="<i4").tobytes()).hexdigest())
+    history, _, encoder, order = fit_development(
+        data, train, val, 2, seed, name == "ProtGNN", EPOCHS, 32, .003, torch.device("cpu"),
+        out / "checkpoints" / (prefix + ".pt"), out / "logs" / (prefix + ".txt"))
+    best = history.loc[history.val_acc.idxmax()]
+    return dict(view=view, monitor=name, seed=seed, selected_epoch=int(best.epoch),
+                validation_accuracy=float(best.val_acc), encoder_hash=encoder, training_order_hash=order)
 
 
 def count_key(c):
@@ -148,11 +98,11 @@ def fit_stage(out, dev, traces):
     rules = fit_rules(train, traces)
     fitted, thresholds, val_rows = [], [], []
     for view in VIEWS:
-        data = Episodes()
+        data = []
         for i, r in enumerate(dev.itertuples()):
             graph = encode(traces[r.episode], view)
             graph.y = torch.tensor([r.label])
-            graph.row = torch.tensor([i])  # loader audit only; GCNNet reads x, edge_index and batch
+            graph.uid = torch.tensor([i])  # loader audit only; GCNNet reads x, edge_index and batch
             data.append(graph)
         vgraphs = [data[i] for i in val.index]
         simple = pd.DataFrame([rule_scores(counts(traces[e], view == "checked"), view, rules)
@@ -163,6 +113,7 @@ def fit_stage(out, dev, traces):
                 fitted.append(train_head(out, data, dev, view, name, seed))
                 net = restore(out, view, name, seed)
                 scores[name, seed] = predict(net, vgraphs)
+            assert fitted[-1]["encoder_hash"] == fitted[-2]["encoder_hash"]
             assert fitted[-1]["training_order_hash"] == fitted[-2]["training_order_hash"]
         for (name, seed), score in scores.items():
             thresholds.append(dict(view=view, monitor=name, seed=seed, **choose_cutoff(val.label, score)))

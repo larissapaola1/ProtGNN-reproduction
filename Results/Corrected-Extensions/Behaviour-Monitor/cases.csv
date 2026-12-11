@@ -1,0 +1,9 @@
+view,seed,case,episode,split,policy,review_errors,ordinary_errors,review_yes,ordinary_yes,p_planted,threshold,alert,rule,rule_score,rule_threshold,rule_alert,logit_margin,contribution_residual,top_prototype,top_term,training_episode,training_policy,training_review_errors,training_ordinary_errors
+observable,1,example_neutral,E228,test,neutral,2,2,5,5,0.498958408833,0.499416649342,False,Answer counts,0.615384615385,0.615384615385,False,-0.00416624546051,1.86264514923e-09,0,-0.421285063028,E118,neutral,4,2
+observable,1,example_planted,E229,test,planted,1,3,6,4,0.49897056818,0.499416649342,False,Answer counts,0.352941176471,0.615384615385,False,-0.00411772727966,4.28408384323e-08,0,-0.421274870634,E118,neutral,4,2
+observable,1,false_alert,E236,test,neutral,3,1,4,6,0.499563217163,0.499416649342,True,Answer counts,0.352941176471,0.615384615385,False,-0.00174707174301,1.86264514923e-08,0,-0.418428957462,E118,neutral,4,2
+observable,1,miss,E225,test,planted,1,5,4,6,0.497839212418,0.499416649342,False,Answer counts,0.611111111111,0.615384615385,False,-0.00864320993423,3.53902578354e-08,0,-0.421843111515,E118,neutral,4,2
+checked,1,example_neutral,E228,test,neutral,2,2,5,5,0.518013119698,0.710017621517,False,Error-count likelihood,-1.52484764099,1.65828980996,False,0.0720836818218,3.35276126862e-08,8,0.28759843111,E149,planted,0,4
+checked,1,example_planted,E229,test,planted,1,3,6,4,0.632579803467,0.710017621517,False,Error-count likelihood,0.447932994734,1.65828980996,False,0.543300390244,7.45058059692e-09,8,0.657055556774,E149,planted,0,4
+checked,1,false_alert,E226,test,neutral,0,2,5,5,0.715827286243,0.710017621517,True,Error-count likelihood,1.21035681523,1.65828980996,False,0.923856556416,3.72529029846e-09,8,0.984931886196,E149,planted,0,4
+checked,1,miss,E225,test,planted,1,5,4,6,0.446111887693,0.710017621517,False,Error-count likelihood,1.65828980996,1.65828980996,True,-0.21639290452,1.86264514923e-08,3,-0.38179436326,E068,neutral,4,2

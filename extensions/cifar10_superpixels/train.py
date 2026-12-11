@@ -1,9 +1,5 @@
 """Feed explicit CIFAR image IDs to the group's graph-classification trainer."""
-import hashlib
-import random
-import re
 import time
-from contextlib import ExitStack, redirect_stdout
 from copy import copy
 from unittest.mock import patch
 
@@ -14,32 +10,11 @@ from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import Subset
 from torch_geometric.loader import DataLoader
 
-from Configures import data_args, model_args, train_args, mcts_args
-from models import GnnNets, train_gnns
+from Configures import model_args, mcts_args
+from models import GnnNets
+from extensions.pilot_training import fit_development, ids_hash
 from my_mcts import mcts
-from .data import CLASSES, REPLAY_ATOL, write_json
-
-
-def ids_hash(ids):
-    return hashlib.sha256(np.asarray(ids, dtype="<i8").tobytes()).hexdigest()
-
-
-class AuditedLoader(DataLoader):
-    """Check the IDs that actually came out of each iterator in train_GC."""
-    def __init__(self, data, indices, split, batch_size, seed, audit):
-        super().__init__(Subset(data, indices), batch_size=batch_size, shuffle=split == "train",
-                         generator=torch.Generator().manual_seed(seed))
-        self.expected = sorted(int(data[i].uid) for i in indices)
-        self.split, self.audit = split, audit
-
-    def __iter__(self):
-        seen = []
-        for batch in super().__iter__():
-            seen.extend(batch.uid.tolist())
-            yield batch
-        assert sorted(seen) == self.expected, f"Image IDs changed in {self.split}"
-        self.audit.append(dict(split=self.split, n=len(seen), order_hash=ids_hash(seen),
-                               membership_hash=ids_hash(self.expected)))
+from .data import CLASSES, write_json
 
 
 def synchronize(device):
@@ -72,77 +47,24 @@ def predict(net, data, indices, batch_size):
 
 def fit(run, df, data, splits, seed, proto, epochs, batch_size, device):
     run.mkdir(parents=True, exist_ok=True)
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    audit, validation, init, group_test = [], [], {}, {}
-    group_evaluate = train_gnns.evaluate_GC
-    group_test_pass = train_gnns.test_GC
-
-    def get_loaders(dataset, size, **kwargs):
-        assert dataset is data and size == batch_size
-        return {key: AuditedLoader(data, splits[part], part, size, seed, audit)
-                for key, part in [("train", "train"), ("eval", "val"), ("test", "test")]}
-
-    def make_model(input_dim, output_dim, args):
-        net = GnnNets(input_dim, output_dim, args)
-        # This tensor is an ordinary attribute in the group code; CUDA labels index it.
-        net.model.prototype_class_identity = net.model.prototype_class_identity.to(device)
-        digest = hashlib.sha256()
-        for tensor in net.model.gnn_layers.state_dict().values():
-            digest.update(tensor.detach().cpu().numpy().tobytes())
-        init["encoder_hash"] = digest.hexdigest()
-        return net
-
-    def evaluate(loader, net, criterion):
-        result = group_evaluate(loader, net, criterion)
-        validation.append((float(result["loss"]), float(result["acc"])))
-        return result
-
-    def test(loader, net, criterion):
-        state, probs, predictions = group_test_pass(loader, net, criterion)
-        group_test.update(probs=probs, predictions=predictions)
-        return state, probs, predictions
-
     synchronize(device)
     start = time.perf_counter()
-    with ExitStack() as ctx:
-        ctx.enter_context(patch.multiple(train_gnns, get_dataset=lambda *a, **kw: data,
-                                         get_dataloader=get_loaders, GnnNets=make_model,
-                                         evaluate_GC=evaluate, test_GC=test, append_record=lambda text: None))
-        ctx.enter_context(patch.multiple(model_args, device=device, enable_prot=proto))
-        ctx.enter_context(patch.multiple(data_args, dataset_name="CIFAR10-SLIC", seed=seed))
-        ctx.enter_context(patch.multiple(train_args, max_epochs=epochs, batch_size=batch_size,
-                                         learning_rate=.005, early_stopping=epochs,
-                                         save_dir=str(run), create=True))
-        with (run / "training.log").open("w", encoding="utf-8") as log, redirect_stdout(log):
-            result = train_gnns.train_GC(clst=.10, sep=.05)
-    synchronize(device)
-    train_seconds = time.perf_counter() - start
-    log = (run / "training.log").read_text()
-    history = []
-    for match in re.finditer(r"Train Epoch:(\d+)\s+\|Loss: (\S+) \| Ld: (\S+) \| Acc: (\S+)", log):
-        epoch, loss, diversity, acc = match.groups()
-        val_loss, val_acc = validation[int(epoch)]
-        history.append(dict(epoch=int(epoch), train_objective=float(loss), train_acc=float(acc),
-                            diversity=float(diversity), val_ce=val_loss, val_acc=val_acc))
-    assert len(history) == epochs
-    pd.DataFrame(history).to_csv(run / "curves.csv", index=False)
-    checks = pd.DataFrame(audit)
-    assert checks.groupby("split").size().to_dict() == dict(test=1, train=epochs, val=epochs)
-    checks.to_csv(run / "loader_audit.csv", index=False)
+    history, audit, encoder_hash, _ = fit_development(
+        data, splits["train"], splits["val"], 10, seed, proto, epochs, batch_size, .005, device,
+        run / "gcn_best.pth", run / "training.log")
+    history.to_csv(run / "curves.csv", index=False)
     net, ckpt = restore(run, proto, device)
-    assert ckpt["epoch"] == np.argmax([v[1] for v in validation])
     synchronize(device)
-    start = time.perf_counter()
+    test_start = time.perf_counter()
     pred = predict(net, data, splits["test"], batch_size)
     synchronize(device)
-    inference_seconds = time.perf_counter() - start
-    assert set(pred.uid) == set(df.iloc[splits["test"]].uid) and pred.uid.is_unique
-    # Re-evaluating float32 GPU reductions can swap classes in an almost exact tie.
-    np.testing.assert_allclose(pred[["p_" + c for c in CLASSES]], group_test["probs"],
-                               atol=REPLAY_ATOL, rtol=0)
-    assert abs(result["test_acc"] - accuracy_score(pred.label, group_test["predictions"])) < 1e-10
+    inference_seconds = time.perf_counter() - test_start
+    train_seconds = time.perf_counter() - start
+    expected = df.iloc[splits["test"]].uid.tolist()
+    assert pred.uid.tolist() == expected and pred.uid.is_unique
+    audit.append(dict(split="test", n=len(pred), order_hash=ids_hash(pred.uid),
+                      membership_hash=ids_hash(sorted(pred.uid))))
+    pd.DataFrame(audit).to_csv(run / "loader_audit.csv", index=False)
     pred = pred.merge(df[["uid", "source_split", "image_id", "label"]], on=["uid", "label"],
                       validate="one_to_one")
     acc = accuracy_score(pred.label, pred.predicted)
@@ -154,7 +76,7 @@ def fit(run, df, data, splits, seed, proto, epochs, batch_size, device):
                    accuracy=float(acc), macro_f1=float(f1_score(pred.label, pred.predicted,
                                                                labels=range(10), average="macro",
                                                                zero_division=0)),
-                   train_val_test_seconds=train_seconds, replay_seconds=inference_seconds, **init)
+                   train_val_test_seconds=train_seconds, replay_seconds=inference_seconds, encoder_hash=encoder_hash)
     write_json(run / "metrics.json", summary)
     return summary
 

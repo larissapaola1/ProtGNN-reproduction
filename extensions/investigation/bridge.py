@@ -62,20 +62,29 @@ def atlas_scores(folder):
             np.testing.assert_allclose(value, getattr(run, key))
         rows.append(dict(variant=run.variant, seed=run.seed, n=len(p), epoch=run.best_epoch,
                          seconds=run.runtime_seconds, **scores))
-    coverage = pd.read_csv(folder / "prototype-coverage.csv")
-    for (variant, seed), group in coverage.groupby(["variant", "seed"]):
-        examples = json.loads((folder / variant / "GCN" / f"seed_{seed}" / "prototypes.json").read_text())
-        training = set(splits[(splits.seed == seed) & (splits.split == "train")].atlas_id)
-        assert all(ex["atlas_id"] in training for ex in examples)
-        for r in group.itertuples():
-            ex = examples[r.prototype]
+    covered = []
+    for run in saved[saved.variant.str.startswith("ProtGNN")].itertuples():
+        folder_seed = folder / run.variant / "GCN" / f"seed_{run.seed}"
+        examples = json.loads((folder_seed / "prototypes.json").read_text())
+        training = set(splits[(splits.seed == run.seed) & (splits.split == "train")].atlas_id)
+        for ex in examples:
+            assert ex["atlas_id"] in training
+            if ex["class"] != 1:
+                continue
             graph = catalogue[ex["atlas_id"]]
             bridges = list(nx.bridges(graph))
+            size = len(ex["nodes"])
             def hits(nodes):
                 return any(u in nodes and v in nodes for u, v in bridges)
-            choices = [s for s in combinations(graph, r.size) if nx.is_connected(graph.subgraph(s))]
-            assert r.atlas_id == ex["atlas_id"] and hits(ex["nodes"]) == r.retains_bridge
-            np.testing.assert_allclose(np.mean([hits(s) for s in choices]), r.random_connected_hit_rate)
+            choices = [s for s in combinations(graph, size) if nx.is_connected(graph.subgraph(s))]
+            covered.append(dict(variant=run.variant, seed=run.seed, prototype=ex["prototype"],
+                                atlas_id=ex["atlas_id"], size=size, retains_bridge=int(hits(ex["nodes"])),
+                                random_connected_hit_rate=np.mean([hits(nodes) for nodes in choices])))
+    coverage = pd.DataFrame(covered)
+    if (folder / "prototype-coverage.csv").exists():
+        compare(coverage, pd.read_csv(folder / "prototype-coverage.csv"), ["variant", "seed", "prototype"],
+                ["atlas_id", "size", "retains_bridge", "random_connected_hit_rate"])
+
     return graphs, splits, pd.DataFrame(rows), coverage
 
 
