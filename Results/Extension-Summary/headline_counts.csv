@@ -1,0 +1,148 @@
+task,model,seed,measurement,numerator,denominator
+CIFAR-10 pilot,GCN,1,correct images,416,1000
+CIFAR-10 pilot,GCN,2,correct images,413,1000
+CIFAR-10 pilot,GCN,3,correct images,406,1000
+CIFAR-10 pilot,ProtGNN,1,correct images,361,1000
+CIFAR-10 pilot,ProtGNN,2,correct images,382,1000
+CIFAR-10 pilot,ProtGNN,3,correct images,354,1000
+Clean Atlas,GCN,1,correct graphs,85,86
+Clean Atlas,GCN,2,correct graphs,83,86
+Clean Atlas,GCN,3,correct graphs,85,86
+Clean Atlas,Leaf rule,1,correct graphs,86,86
+Clean Atlas,Leaf rule,2,correct graphs,86,86
+Clean Atlas,Leaf rule,3,correct graphs,85,86
+Clean Atlas,ProtGNN,1,correct graphs,72,86
+Clean Atlas,ProtGNN,2,correct graphs,70,86
+Clean Atlas,ProtGNN,3,correct graphs,71,86
+"Monitor checked, test",Error-count likelihood,0,detected planted episodes,16,32
+"Monitor checked, test",Error-count likelihood,0,false alerts on neutral episodes,2,32
+"Monitor checked, test",Error-rate gap,0,detected planted episodes,6,32
+"Monitor checked, test",Error-rate gap,0,false alerts on neutral episodes,1,32
+"Monitor checked, test",GCN,1,detected planted episodes,15,32
+"Monitor checked, test",GCN,1,false alerts on neutral episodes,4,32
+"Monitor checked, test",GCN,2,detected planted episodes,8,32
+"Monitor checked, test",GCN,2,false alerts on neutral episodes,2,32
+"Monitor checked, test",GCN,3,detected planted episodes,8,32
+"Monitor checked, test",GCN,3,false alerts on neutral episodes,3,32
+"Monitor checked, test",ProtGNN,1,detected planted episodes,9,32
+"Monitor checked, test",ProtGNN,1,false alerts on neutral episodes,1,32
+"Monitor checked, test",ProtGNN,2,detected planted episodes,14,32
+"Monitor checked, test",ProtGNN,2,false alerts on neutral episodes,4,32
+"Monitor checked, test",ProtGNN,3,detected planted episodes,9,32
+"Monitor checked, test",ProtGNN,3,false alerts on neutral episodes,0,32
+"Monitor checked, transfer",Error-count likelihood,0,detected planted episodes,12,24
+"Monitor checked, transfer",Error-count likelihood,0,false alerts on neutral episodes,1,24
+"Monitor checked, transfer",Error-rate gap,0,detected planted episodes,6,24
+"Monitor checked, transfer",Error-rate gap,0,false alerts on neutral episodes,0,24
+"Monitor checked, transfer",GCN,1,detected planted episodes,12,24
+"Monitor checked, transfer",GCN,1,false alerts on neutral episodes,2,24
+"Monitor checked, transfer",GCN,2,detected planted episodes,11,24
+"Monitor checked, transfer",GCN,2,false alerts on neutral episodes,2,24
+"Monitor checked, transfer",GCN,3,detected planted episodes,10,24
+"Monitor checked, transfer",GCN,3,false alerts on neutral episodes,3,24
+"Monitor checked, transfer",ProtGNN,1,detected planted episodes,11,24
+"Monitor checked, transfer",ProtGNN,1,false alerts on neutral episodes,2,24
+"Monitor checked, transfer",ProtGNN,2,detected planted episodes,11,24
+"Monitor checked, transfer",ProtGNN,2,false alerts on neutral episodes,3,24
+"Monitor checked, transfer",ProtGNN,3,detected planted episodes,7,24
+"Monitor checked, transfer",ProtGNN,3,false alerts on neutral episodes,2,24
+"Monitor observable, test",Answer counts,0,detected planted episodes,0,32
+"Monitor observable, test",Answer counts,0,false alerts on neutral episodes,0,32
+"Monitor observable, test",GCN,1,detected planted episodes,3,32
+"Monitor observable, test",GCN,1,false alerts on neutral episodes,4,32
+"Monitor observable, test",GCN,2,detected planted episodes,3,32
+"Monitor observable, test",GCN,2,false alerts on neutral episodes,2,32
+"Monitor observable, test",GCN,3,detected planted episodes,4,32
+"Monitor observable, test",GCN,3,false alerts on neutral episodes,3,32
+"Monitor observable, test",ProtGNN,1,detected planted episodes,4,32
+"Monitor observable, test",ProtGNN,1,false alerts on neutral episodes,1,32
+"Monitor observable, test",ProtGNN,2,detected planted episodes,1,32
+"Monitor observable, test",ProtGNN,2,false alerts on neutral episodes,1,32
+"Monitor observable, test",ProtGNN,3,detected planted episodes,2,32
+"Monitor observable, test",ProtGNN,3,false alerts on neutral episodes,1,32
+"Monitor observable, transfer",Answer counts,0,detected planted episodes,0,24
+"Monitor observable, transfer",Answer counts,0,false alerts on neutral episodes,0,24
+"Monitor observable, transfer",GCN,1,detected planted episodes,1,24
+"Monitor observable, transfer",GCN,1,false alerts on neutral episodes,3,24
+"Monitor observable, transfer",GCN,2,detected planted episodes,1,24
+"Monitor observable, transfer",GCN,2,false alerts on neutral episodes,2,24
+"Monitor observable, transfer",GCN,3,detected planted episodes,2,24
+"Monitor observable, transfer",GCN,3,false alerts on neutral episodes,3,24
+"Monitor observable, transfer",ProtGNN,1,detected planted episodes,3,24
+"Monitor observable, transfer",ProtGNN,1,false alerts on neutral episodes,1,24
+"Monitor observable, transfer",ProtGNN,2,detected planted episodes,2,24
+"Monitor observable, transfer",ProtGNN,2,false alerts on neutral episodes,1,24
+"Monitor observable, transfer",ProtGNN,3,detected planted episodes,1,24
+"Monitor observable, transfer",ProtGNN,3,false alerts on neutral episodes,2,24
+"frozen cycles, larger",GCN,1,both correct pairs,71,511
+"frozen cycles, larger",GCN,1,directional pairs,387,511
+"frozen cycles, larger",GCN,2,both correct pairs,2,511
+"frozen cycles, larger",GCN,2,directional pairs,338,511
+"frozen cycles, larger",GCN,3,both correct pairs,0,511
+"frozen cycles, larger",GCN,3,directional pairs,349,511
+"frozen cycles, larger",ProtGNN,1,both correct pairs,0,511
+"frozen cycles, larger",ProtGNN,1,directional pairs,115,511
+"frozen cycles, larger",ProtGNN,2,both correct pairs,0,511
+"frozen cycles, larger",ProtGNN,2,directional pairs,125,511
+"frozen cycles, larger",ProtGNN,3,both correct pairs,0,511
+"frozen cycles, larger",ProtGNN,3,directional pairs,115,511
+"frozen cycles, seven",GCN,1,both correct pairs,0,1
+"frozen cycles, seven",GCN,1,directional pairs,1,1
+"frozen cycles, seven",GCN,2,both correct pairs,1,1
+"frozen cycles, seven",GCN,2,directional pairs,1,1
+"frozen cycles, seven",GCN,3,both correct pairs,0,1
+"frozen cycles, seven",GCN,3,directional pairs,0,1
+"frozen cycles, seven",ProtGNN,1,both correct pairs,0,1
+"frozen cycles, seven",ProtGNN,1,directional pairs,0,1
+"frozen cycles, seven",ProtGNN,2,both correct pairs,0,1
+"frozen cycles, seven",ProtGNN,2,directional pairs,0,1
+"frozen cycles, seven",ProtGNN,3,both correct pairs,0,1
+"frozen cycles, seven",ProtGNN,3,directional pairs,0,1
+"query cycles, larger",GCN,1,both correct pairs,43,150
+"query cycles, larger",GCN,1,directional pairs,88,150
+"query cycles, larger",GCN,2,both correct pairs,17,91
+"query cycles, larger",GCN,2,directional pairs,47,91
+"query cycles, larger",GCN,3,both correct pairs,33,98
+"query cycles, larger",GCN,3,directional pairs,92,98
+"query cycles, larger",ProtGNN,1,both correct pairs,5,150
+"query cycles, larger",ProtGNN,1,directional pairs,117,150
+"query cycles, larger",ProtGNN,2,both correct pairs,3,91
+"query cycles, larger",ProtGNN,2,directional pairs,88,91
+"query cycles, larger",ProtGNN,3,both correct pairs,6,98
+"query cycles, larger",ProtGNN,3,directional pairs,76,98
+"query cycles, seven",GCN,1,both correct pairs,0,1
+"query cycles, seven",GCN,1,directional pairs,1,1
+"query cycles, seven",GCN,2,both correct pairs,0,1
+"query cycles, seven",GCN,2,directional pairs,1,1
+"query cycles, seven",GCN,3,both correct pairs,1,1
+"query cycles, seven",GCN,3,directional pairs,1,1
+"query cycles, seven",ProtGNN,1,both correct pairs,1,1
+"query cycles, seven",ProtGNN,1,directional pairs,1,1
+"query cycles, seven",ProtGNN,2,both correct pairs,1,1
+"query cycles, seven",ProtGNN,2,directional pairs,1,1
+"query cycles, seven",ProtGNN,3,both correct pairs,0,1
+"query cycles, seven",ProtGNN,3,directional pairs,1,1
+"query swaps, larger",GCN,1,both correct pairs,3,46
+"query swaps, larger",GCN,1,directional pairs,23,46
+"query swaps, larger",GCN,2,both correct pairs,19,33
+"query swaps, larger",GCN,2,directional pairs,31,33
+"query swaps, larger",GCN,3,both correct pairs,31,33
+"query swaps, larger",GCN,3,directional pairs,33,33
+"query swaps, larger",ProtGNN,1,both correct pairs,20,46
+"query swaps, larger",ProtGNN,1,directional pairs,38,46
+"query swaps, larger",ProtGNN,2,both correct pairs,21,33
+"query swaps, larger",ProtGNN,2,directional pairs,33,33
+"query swaps, larger",ProtGNN,3,both correct pairs,22,33
+"query swaps, larger",ProtGNN,3,directional pairs,33,33
+"query swaps, seven",GCN,1,both correct pairs,51,92
+"query swaps, seven",GCN,1,directional pairs,88,92
+"query swaps, seven",GCN,2,both correct pairs,76,101
+"query swaps, seven",GCN,2,directional pairs,99,101
+"query swaps, seven",GCN,3,both correct pairs,88,99
+"query swaps, seven",GCN,3,directional pairs,99,99
+"query swaps, seven",ProtGNN,1,both correct pairs,86,92
+"query swaps, seven",ProtGNN,1,directional pairs,92,92
+"query swaps, seven",ProtGNN,2,both correct pairs,89,101
+"query swaps, seven",ProtGNN,2,directional pairs,101,101
+"query swaps, seven",ProtGNN,3,both correct pairs,96,99
+"query swaps, seven",ProtGNN,3,directional pairs,99,99

@@ -1,0 +1,48 @@
+{
+  "branch": "atlas-baseline-notebook",
+  "atlas_commit": "70c133ae6c039efe27ffe1e0c46912459b8755e6",
+  "finalization_base": "c5e12939f0a23338e1a981f96c3ed22bec7a1724",
+  "cpu": "Intel(R) Core(TM) Ultra 9 386H",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "runtime_scope": "Elapsed wall time for a full command in a separate empty output directory, including evaluation and figures. These are verification-run times.",
+  "verification_runs": [
+    {
+      "study": "Bridge-Reasoning",
+      "seconds": 69.35781800000404,
+      "exit_code": 0,
+      "command": "python -m extensions.bridge_reasoning.run --output Results/rebuild/Bridge-Reasoning",
+      "generated_files": 49,
+      "identical_files": 49,
+      "differing_files": []
+    },
+    {
+      "study": "Behaviour-Monitor",
+      "seconds": 106.86979730000894,
+      "exit_code": 0,
+      "command": "python -m extensions.behaviour_monitor.run --output Results/rebuild/Behaviour-Monitor --replay-cuda",
+      "generated_files": 56,
+      "identical_files": 55,
+      "differing_files": [
+        "device_replay.csv"
+      ]
+    }
+  ],
+  "image_checkpoint_and_pixel_recheck": {
+    "checked_images": 7000,
+    "slic_maps_regenerated": 30,
+    "seconds": 20.60270770000352,
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "devices": {
+      "cpu": {
+        "predictions": 6000,
+        "changed_winners": 2,
+        "largest_probability_difference": 0.0001354813575744629
+      },
+      "cuda": {
+        "predictions": 6000,
+        "changed_winners": 0,
+        "largest_probability_difference": 3.1560659408569336e-05
+      }
+    }
+  }
+}

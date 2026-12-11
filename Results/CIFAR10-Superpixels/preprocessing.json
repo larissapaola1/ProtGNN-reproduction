@@ -1,0 +1,36 @@
+{
+  "features": [
+    "R",
+    "G",
+    "B",
+    "x",
+    "y"
+  ],
+  "mean": [
+    0.4870987940509115,
+    0.4779458834663976,
+    0.44225602910567785,
+    0.5181735006349517,
+    0.5234275319165045
+  ],
+  "std": [
+    0.2293435749167589,
+    0.22567257134429236,
+    0.24360792106108106,
+    0.2970031391896591,
+    0.2985777134020701
+  ],
+  "fitted_training_nodes": 274933,
+  "split_seed": 2112,
+  "slic": {
+    "n_segments": 64,
+    "compactness": 10.0,
+    "sigma": 0.5,
+    "max_num_iter": 10,
+    "convert2lab": true,
+    "enforce_connectivity": true,
+    "start_label": 0,
+    "channel_axis": -1
+  },
+  "conversion_seconds": 8.298302800001693
+}

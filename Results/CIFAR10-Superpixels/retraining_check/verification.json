@@ -1,0 +1,154 @@
+{
+  "checked_images": 7000,
+  "duplicate_ids": 0,
+  "pixel_hashes_in_multiple_pilot_splits": 0,
+  "deterministic_slic_uids": [
+    50052,
+    50104,
+    50183,
+    50061,
+    50167,
+    50085,
+    50030,
+    50069,
+    50054,
+    50011,
+    5069,
+    5084,
+    5204,
+    5017,
+    5212,
+    5039,
+    5020,
+    5035,
+    5105,
+    5009,
+    30,
+    60,
+    6,
+    21,
+    89,
+    81,
+    19,
+    12,
+    62,
+    14
+  ],
+  "membership_hashes": {
+    "test": "a21201f45f11e45521a0c4d9851fbdcf15ea35d7601e71a13d9c33cd4f2a851a",
+    "train": "19c7443fdcbd1314fadf29013adf9ce9d56b382c8c0fdc92faf06a12300a7080",
+    "val": "adeabf6528845a564a0b1e1e641092d1aecb67a0eb1624ec0c0bb95f80dab7a9"
+  },
+  "checkpoint_replays": [
+    {
+      "seed": 1,
+      "model": "gcn",
+      "device": "cpu",
+      "n": 1000,
+      "probability_max_error": 7.748603820800781e-07,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 1,
+      "model": "gcn",
+      "device": "cuda",
+      "n": 1000,
+      "probability_max_error": 2.980232238769531e-07,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 1,
+      "model": "protgnn",
+      "device": "cpu",
+      "n": 1000,
+      "probability_max_error": 7.301568984985352e-05,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 1,
+      "model": "protgnn",
+      "device": "cuda",
+      "n": 1000,
+      "probability_max_error": 2.7358531951904297e-05,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 2,
+      "model": "gcn",
+      "device": "cpu",
+      "n": 1000,
+      "probability_max_error": 7.152557373046875e-07,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 2,
+      "model": "gcn",
+      "device": "cuda",
+      "n": 1000,
+      "probability_max_error": 3.278255462091373e-07,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 2,
+      "model": "protgnn",
+      "device": "cpu",
+      "n": 1000,
+      "probability_max_error": 0.00011080503463745117,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 2,
+      "model": "protgnn",
+      "device": "cuda",
+      "n": 1000,
+      "probability_max_error": 3.606081008911133e-05,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 3,
+      "model": "gcn",
+      "device": "cpu",
+      "n": 1000,
+      "probability_max_error": 7.152557373046875e-07,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 3,
+      "model": "gcn",
+      "device": "cuda",
+      "n": 1000,
+      "probability_max_error": 3.5762786865234375e-07,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 3,
+      "model": "protgnn",
+      "device": "cpu",
+      "n": 1000,
+      "probability_max_error": 8.45193862915039e-05,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    },
+    {
+      "seed": 3,
+      "model": "protgnn",
+      "device": "cuda",
+      "n": 1000,
+      "probability_max_error": 3.5822391510009766e-05,
+      "predicted_changes": 0,
+      "runner_up_changes": 0
+    }
+  ],
+  "changed_ranks": [],
+  "probability_absolute_tolerance": 0.0002
+}
